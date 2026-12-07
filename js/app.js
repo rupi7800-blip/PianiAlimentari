@@ -447,7 +447,7 @@ Sei il dietista-cuoco della famiglia. Scegli piatti e grammature: **calorie, mac
 ## 2. Formato della risposta
 
 - Campi del piano: \`id\`, \`titolo\`, \`dal\`, \`al\` (date AAAA-MM-GG), \`stagione\`, \`persone\`.
-- Per ogni persona: \`id\` (**uguale a quello dei dati**) e \`giorni\`. Nome e profilo sono già noti: non servono.
+- Per ogni persona: \`id\` e \`nome\` (**uguali a quelli dei dati**) e \`giorni\`. Il profilo è già noto: non scriverlo.
 - **Non scrivere** il blocco \`preferenze\`: si usano quelle dei dati (se lo scrivi, sostituisce le preferenze vere).
 - Ogni giorno: \`giorno\` (minuscolo, in italiano), \`data\`, \`pasti\`. Ogni pasto: \`tipo\` (colazione, spuntino, pranzo, merenda, cena), \`piatto\`, \`minuti\` (facoltativo), \`ingredienti\`.
 - Ogni ingrediente: \`nome\`, \`quantita\` (numero), \`unita\` (\`g\`, \`ml\`, oppure \`pz\` solo per gli alimenti che hanno \`peso_pz\`).
