@@ -484,8 +484,30 @@ function vArchivio() {
     <div class="intest"><h2>Archivio dei piani</h2><span class="mu">${S.indice.piani.length} salvati</span></div>
     ${S.indice.piani.length ? `<div class="elenco-piani">${S.indice.piani.map(v => `
     <div class="piano-riga ${v.id === id ? "attuale" : ""}"><div><h3>${esc(v.titolo)}${v.esempio ? ' <span class="etic t">esempio</span>' : ""}</h3><span class="mu piccolo">${data(v.dal)} – ${data(v.al)} · ${v.persone.map(esc).join(", ")}${v.costo_stimato ? " · " + euro(v.costo_stimato) : ""}</span></div>
-    <div class="formati"><button class="tasto ${v.id === id ? "" : "pieno"}" type="button" data-apri="${esc(v.id)}">${v.id === id ? "In consultazione" : "Apri"}</button>${Object.entries(v.backup || {}).map(([f, u]) => `<a class="tasto" href="${esc(u)}" download>${esc(nomi[f] || f)}</a>`).join("")}</div></div>`).join("")}</div>` : '<div class="vuoto"><h3>Ancora nessun piano</h3><p>Quelli che pubblichi compaiono qui.</p></div>'}`);
+    <div class="formati"><button class="tasto ${v.id === id ? "" : "pieno"}" type="button" data-apri="${esc(v.id)}">${v.id === id ? "In consultazione" : "Apri"}</button>${Object.entries(v.backup || {}).map(([f, u]) => `<a class="tasto" href="${esc(u)}" download>${esc(nomi[f] || f)}</a>`).join("")}<button class="tasto" type="button" data-elimina="${esc(v.id)}">Elimina</button></div></div>`).join("")}</div>` : '<div class="vuoto"><h3>Ancora nessun piano</h3><p>Quelli che pubblichi compaiono qui.</p></div>'}
+    <p class="piccolo ${S.esitoElimina ? "ok" : ""}" id="e-esito" role="status">${esc(S.esitoElimina || "")}</p>`);
+  S.esitoElimina = "";
   document.querySelectorAll("[data-apri]").forEach(b => b.onclick = async () => { await caricaPiano(b.dataset.apri); location.hash = "#/piano"; });
+  document.querySelectorAll("[data-elimina]").forEach(b => b.onclick = async () => {
+    const v = S.indice.piani.find(x => x.id === b.dataset.elimina); if (!v) return;
+    const dire = (m, c = "") => { const e = $("#e-esito"); if (e) { e.textContent = m; e.className = "piccolo " + c; } };
+    if (!leggi("gh_token", "")) return dire("Per eliminare serve il token di GitHub: salvalo nella scheda Carica.", "ko");
+    if (!confirm(`Eliminare definitivamente «${v.titolo}»?\nVengono cancellati dal repository il piano e i suoi file json, pdf ed excel di backup.`)) return;
+    document.querySelectorAll("[data-elimina]").forEach(x => x.disabled = true);
+    dire("Elimino…");
+    let r; try { r = await eliminaPiano(v.id, dire); } catch (e) { r = { ok: false, testo: "Errore di rete: " + e.message }; }
+    if (!r.ok && !r.tolto) { dire(r.testo, "ko"); document.querySelectorAll("[data-elimina]").forEach(x => x.disabled = false); return; }
+    // il piano non è più nell'elenco su GitHub: lo tolgo anche da quello che vedo (il sito pubblicato si aggiorna dopo)
+    S.indice.piani = S.indice.piani.filter(x => x.id !== v.id);
+    S.esitoElimina = r.testo;
+    const lista = S.indice.piani;
+    $("#sel-piano").innerHTML = lista.map(p => `<option value="${esc(p.id)}">${esc(p.titolo)}${p.esempio ? " (esempio)" : ""}</option>`).join("");
+    if (S.piano?.id === v.id) {
+      if (lista.length) await caricaPiano((lista.find(p => !p.esempio) || lista[0]).id);
+      else { S.piano = null; S.voce = null; S.msg = `<div class="vuoto"><h3>Ancora nessun piano</h3><p>Caricalo dalla scheda <a href="#/carica">Carica</a>.</p></div>`; $("#sottotitolo").textContent = ""; }
+    } else $("#sel-piano").value = S.piano?.id || "";
+    disegna();
+  });
   const esito = (t, c = "") => { const e = $("#x-esito"); e.textContent = t; e.className = "piccolo " + c; };
   const prepara = async () => {
     const o = { dal: $("#x-dal").value, giorni: parseInt($("#x-gg").value, 10), persone: [...document.querySelectorAll("#x-pers input:checked")].map(c => c.value), recenti: $("#x-rec").checked, alimenti: $("#x-ali").checked, nota: $("#x-nota").value.trim() };
@@ -508,6 +530,40 @@ async function gh(metodo, percorso, corpo) {
   const r = await fetch(`${API}/repos/${CFG.repo}${percorso ? "/" + percorso : ""}`, { method: metodo, cache: "no-store", headers: { Authorization: "Bearer " + leggi("gh_token", ""), Accept: "application/vnd.github+json", ...(corpo ? { "Content-Type": "application/json" } : {}) }, body: corpo ? JSON.stringify(corpo) : undefined });
   const dati = r.status === 204 ? null : await r.json().catch(() => null);
   return { stato: r.status, dati };
+}
+/* Elimina un piano dal repository: lo toglie dall'indice, poi cancella dati/piani/<id>.json e i backup. */
+async function eliminaPiano(id, avanza = () => {}) {
+  if (!/^[a-z0-9-]+$/.test(id)) return { ok: false, testo: "Id del piano non valido." };
+  const ramo = CFG.ramo, q = `?ref=${ramo}`;
+  const test = await gh("GET", "");
+  if (test.stato === 401) return { ok: false, testo: "GitHub non riconosce il token: salvane uno nuovo nella scheda Carica." };
+  if (test.stato !== 200 || !test.dati?.permissions?.push) return { ok: false, testo: "Il token non può scrivere in questo repository (serve «Contents: Read and write»)." };
+  // 1. indice: rilegge la versione di GitHub e toglie la voce (riprova se nel frattempo è cambiata)
+  let fatto = false;
+  for (let i = 0; i < 3 && !fatto; i++) {
+    const g = await gh("GET", `contents/dati/index.json${q}`);
+    if (g.stato !== 200) return { ok: false, testo: `Non riesco a leggere l'indice su GitHub (${g.stato}).` };
+    let ind; try { ind = JSON.parse(unb64(g.dati.content)); } catch { return { ok: false, testo: "L'indice su GitHub non è leggibile." }; }
+    if (!Array.isArray(ind.piani)) return { ok: false, testo: "L'indice su GitHub non è nel formato atteso." };
+    ind.piani = ind.piani.filter(x => x.id !== id);
+    const r = await gh("PUT", "contents/dati/index.json", { message: `Elimina il piano ${id} dall'indice`, content: b64(JSON.stringify({ ...ind }, null, 1)), sha: g.dati.sha, branch: ramo });
+    if (r.stato === 200 || r.stato === 201) fatto = true;
+    else if (r.stato !== 409 && r.stato !== 422) return { ok: false, testo: `GitHub ha risposto ${r.stato}: ${r.dati?.message || "errore"}` };
+  }
+  if (!fatto) return { ok: false, testo: "L'indice è stato modificato nel frattempo: riprova." };
+  // 2. file del piano e backup
+  const file = [`dati/piani/${id}.json`, ...["json", "pdf", "xlsx"].map(e => `backup/${id}.${e}`), `inbox/${id}.json`, `inbox/${id}.errori.txt`];
+  const rimasti = [];
+  for (const f of file) {
+    avanza(`Elimino ${f}…`);
+    const g = await gh("GET", `contents/${f}${q}`);
+    if (g.stato === 404) continue;
+    if (g.stato !== 200) { rimasti.push(f); continue; }
+    const d = await gh("DELETE", `contents/${f}`, { message: `Elimina ${f}`, sha: g.dati.sha, branch: ramo });
+    if (d.stato !== 200) rimasti.push(f);
+  }
+  if (rimasti.length) return { ok: false, tolto: true, testo: `Il piano non compare più nell'elenco, ma non sono riuscito a cancellare: ${rimasti.join(", ")}. Riprova o toglili da GitHub.` };
+  return { ok: true, tolto: true, testo: "Piano eliminato. Il sito pubblicato si aggiorna in circa un minuto: se lo vedi ancora, riapri la pagina." };
 }
 function controllaPiano(p) {
   const e = [];
