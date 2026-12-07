@@ -163,15 +163,15 @@ const DIETE = ["mediterranea", "vegetariana", "vegana", "low-carb", "chetogenica
 const FATT = { sedentario: 1.2, leggera: 1.375, moderata: 1.55, intensa: 1.725, "molto-intensa": 1.9 }, OBM = { dimagrire: 0.85, mantenere: 1, aumentare: 1.1 };
 const SESSO = { uomo: 5, maschio: 5, m: 5, donna: -161, femmina: -161, f: -161 };
 function fabbisogno(pr) {
-  const sx = SESSO[String(pr.sesso ?? "").trim().toLowerCase()], ob = pr.obiettivo ?? "mantenere";
+  const sx = SESSO[String(pr.sesso ?? "").trim().toLowerCase()], ob = pr.obiettivo || "mantenere";
   if (![pr.peso_kg, pr.altezza_cm, pr.eta].every(Number.isFinite) || !Object.hasOwn(FATT, pr.attivita) || !Object.hasOwn(OBM, ob) || sx === undefined) return null;
   return Math.floor((10 * pr.peso_kg + 6.25 * pr.altezza_cm - 5 * pr.eta + sx) * FATT[pr.attivita] * OBM[ob] / 50 + 0.5) * 50;
 }
 /* il file può essere scritto a mano: si rimette in forma prima di usarlo */
 function pulisciFamiglia(l) {
-  return (Array.isArray(l) ? l : []).filter(x => x && typeof x === "object" && typeof x.id === "string").map(x => {
+  return (Array.isArray(l) ? l : []).filter(x => x && typeof x === "object" && (typeof x.id === "string" || typeof x.id === "number") && String(x.id)).map(x => {
     const pr = x.profilo && typeof x.profilo === "object" ? x.profilo : {};
-    return { ...x, nome: String(x.nome || x.id), profilo: { ...pr, salute: Array.isArray(pr.salute) ? pr.salute.map(String) : [], evita: Array.isArray(pr.evita) ? pr.evita.map(String) : [] } };
+    return { ...x, id: String(x.id), nome: String(x.nome || x.id), profilo: { ...pr, salute: Array.isArray(pr.salute) ? pr.salute.map(String) : [], evita: Array.isArray(pr.evita) ? pr.evita.map(String) : [] } };
   });
 }
 const slug = s => s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");

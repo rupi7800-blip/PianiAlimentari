@@ -77,17 +77,23 @@ def carica_alimenti():
     return idx
 
 
+def come_lista(x):
+    """salute/evita possono arrivare come testo singolo o vuoti: sempre una lista di stringhe"""
+    if isinstance(x, str): x = [x]
+    return [s for s in (x if isinstance(x, list) else []) if isinstance(s, str)]
+
+
 def carica_famiglia():
     try: lista = json.loads((RADICE / "dati/famiglia.json").read_text(encoding="utf-8")).get("persone", [])
     except (OSError, ValueError): return {}
-    return {x["id"]: x for x in lista if isinstance(x, dict) and x.get("id")}
+    return {str(x["id"]): x for x in lista if isinstance(x, dict) and x.get("id") not in (None, "")}
 
 
 def fabbisogno(pr):
     """Mifflin-St Jeor x attività, ritoccato dall'obiettivo. None se mancano dati."""
     try:
         base = 10 * pr["peso_kg"] + 6.25 * pr["altezza_cm"] - 5 * pr["eta"] + {"uomo": 5, "maschio": 5, "m": 5, "donna": -161, "femmina": -161, "f": -161}[norm(pr["sesso"])]
-        return int(math.floor(base * FATTORI[pr["attivita"]] * OBIETTIVO[pr.get("obiettivo", "mantenere")] / 50 + 0.5) * 50)  # .5 verso l'alto, come il sito
+        return int(math.floor(base * FATTORI[pr["attivita"]] * OBIETTIVO[pr.get("obiettivo") or "mantenere"] / 50 + 0.5) * 50)  # .5 verso l'alto, come il sito
     except (KeyError, TypeError, AttributeError):
         return None
 
@@ -112,16 +118,16 @@ def completa(p):
     stag = p.get("stagione")
     contatori = {}
     for pe in p.get("persone", []):
-        f = famiglia.get(pe.get("id"))
+        f = famiglia.get(str(pe.get("id")))
         if f:  # profilo dalla scheda Famiglia del sito; quello scritto nel piano ha la precedenza
             pe.setdefault("nome", f.get("nome", pe["id"]))
             pf, pp = f.get("profilo") or {}, pe.get("profilo") or {}
             pe["profilo"] = {**pf, **pp}
             for k in ("salute", "evita"):  # unione: il piano non può togliere celiachia, allergie o cibi da evitare
-                u = [x for x in (pf.get(k) or []) + (pp.get(k) or []) if isinstance(x, str)]
-                pe["profilo"][k] = list(dict.fromkeys(u))
+                pe["profilo"][k] = list(dict.fromkeys(come_lista(pf.get(k)) + come_lista(pp.get(k))))
             if f.get("obiettivi") and not pe.get("obiettivi"): pe["obiettivi"] = dict(f["obiettivi"])
         n = pe.get("nome", "?"); pr = pe.get("profilo") or {}; ob = pe.setdefault("obiettivi", {})
+        if pr: pr["salute"] = come_lista(pr.get("salute")); pr["evita"] = come_lista(pr.get("evita"))
         if not ob.get("kcal"):
             k = fabbisogno(pr)
             if k is None: err.append(f"{n}: manca obiettivi.kcal e il profilo è incompleto (sesso, eta, peso_kg, altezza_cm, attivita)")
