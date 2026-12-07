@@ -33,7 +33,7 @@ def canon_dieta(s):
     n = norm(s)
     for inizio, canone in (("vegetarian", "vegetariana"), ("vegan", "vegana"), ("chetogen", "chetogenica"), ("sportiv", "sportiva"),
                            ("iperproteic", "iperproteica"), ("mediterran", "mediterranea")):
-        if n.startswith(inizio): return canone
+        if inizio in n: return canone
     return "low carb" if n in ("low carb", "lowcarb", "keto low carb") else ("chetogenica" if n == "keto" else n)
 
 

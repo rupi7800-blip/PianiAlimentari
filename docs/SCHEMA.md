@@ -10,6 +10,7 @@ dalla tabella `dati/alimenti.json`.
   Se manca un alimento, si aggiunge alla tabella (copia una riga, con valori per 100 g).
 - Unità: `g`, `ml`, oppure `pz` (solo per alimenti con `peso_pz`, come le uova).
 - Se manca `obiettivi.kcal`, si calcola dal `profilo` (sesso, eta, peso_kg, altezza_cm, attivita, obiettivo).
+- `evita` cerca parole intere: «latte» non blocca mozzarella o burro. Per escludere i latticini usa la voce `intolleranza-lattosio` in `salute`, oppure scrivi «latticini» in `evita`.
 - `persone[].profilo` serve per i controlli: `salute` (`celiachia`, `intolleranza-lattosio`, allergie come «allergia alle uova», `insufficienza-renale`…; una voce non riconosciuta genera un avviso),
   `evita` (parole che non devono comparire: cercate anche in categorie e allergeni, es. «crostacei», «noci», «pesce»), `alimentazione` (`vegetariana`, `vegana`, `mediterranea`…).
 
