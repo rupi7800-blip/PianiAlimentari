@@ -1,7 +1,9 @@
 {
  "pasti": [
   "colazione",
+  "spuntino",
   "pranzo",
+  "merenda",
   "cena"
  ],
  "giorni": 7,
@@ -42,56 +44,6 @@
  "zona": "",
  "in_casa": [],
  "prodotti_abituali": [],
- "pasti_fissi": [
-  {
-   "tipo": "colazione",
-   "piatto": "Pane burro marmellata",
-   "giorni": [
-    "lunedì"
-   ]
-  },
-  {
-   "tipo": "colazione",
-   "piatto": "Pane burro marmellata",
-   "giorni": [
-    "martedì"
-   ]
-  },
-  {
-   "tipo": "colazione",
-   "piatto": "Pane burro marmellata",
-   "giorni": [
-    "mercoledì"
-   ]
-  },
-  {
-   "tipo": "colazione",
-   "piatto": "Pane burro marmellata",
-   "giorni": [
-    "giovedì"
-   ]
-  },
-  {
-   "tipo": "colazione",
-   "piatto": "Pane burro marmellata",
-   "giorni": [
-    "venerdì"
-   ]
-  },
-  {
-   "tipo": "colazione",
-   "piatto": "Pane burro marmellata",
-   "giorni": [
-    "sabato"
-   ]
-  },
-  {
-   "tipo": "colazione",
-   "piatto": "Pane burro marmellata",
-   "giorni": [
-    "domenica"
-   ]
-  }
- ],
+ "pasti_fissi": [],
  "note": ""
 }
