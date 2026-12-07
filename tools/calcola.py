@@ -77,6 +77,12 @@ def carica_alimenti():
     return idx
 
 
+def carica_famiglia():
+    try: lista = json.loads((RADICE / "dati/famiglia.json").read_text(encoding="utf-8")).get("persone", [])
+    except (OSError, ValueError): return {}
+    return {x["id"]: x for x in lista if isinstance(x, dict) and x.get("id")}
+
+
 def fabbisogno(pr):
     """Mifflin-St Jeor x attività, ritoccato dall'obiettivo. None se mancano dati."""
     try:
@@ -100,12 +106,17 @@ def grammi(i, v):
 
 def completa(p):
     """Riempie kcal, macro, costi, spesa e avvisi. Ritorna (piano, errori)."""
-    alim, err = carica_alimenti(), []
+    alim, err, famiglia = carica_alimenti(), [], carica_famiglia()
     pref = p.setdefault("preferenze", {})
     casa = {x.lower() for x in pref.get("in_casa", [])}
     stag = p.get("stagione")
     contatori = {}
     for pe in p.get("persone", []):
+        f = famiglia.get(pe.get("id"))
+        if f:  # profilo dalla scheda Famiglia del sito; quello scritto nel piano ha la precedenza
+            pe.setdefault("nome", f.get("nome", pe["id"]))
+            pe["profilo"] = {**f.get("profilo", {}), **pe.get("profilo", {})}
+            if f.get("obiettivi") and not pe.get("obiettivi"): pe["obiettivi"] = dict(f["obiettivi"])
         n = pe.get("nome", "?"); pr = pe.get("profilo", {}); ob = pe.setdefault("obiettivi", {})
         if not ob.get("kcal"):
             k = fabbisogno(pr)

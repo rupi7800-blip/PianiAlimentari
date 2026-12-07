@@ -16,6 +16,12 @@ dalla tabella `dati/alimenti.json`.
 
 Esempio minimo: `docs/esempio-grezzo.json`.
 
+### Profili della famiglia (`dati/famiglia.json`)
+I profili si modificano dal sito (scheda **Famiglia**) e finiscono in `dati/famiglia.json`:
+`{"persone": [{"id", "nome", "profilo": {...}, "obiettivi?": {"kcal"}}]}`.
+Nel piano basta indicare l'`id` della persona e i `giorni`: nome, profilo e calorie decise da te si prendono da lì.
+Quello che scrivi nel piano ha la precedenza sul profilo della famiglia.
+
 ### Controlli automatici
 Problemi **gravi** (glutine con celiachia, lattosio con intolleranza, carne a chi è vegetariano, un cibo della lista «evita»,
 frequenze tassative non rispettate) **bloccano** la pubblicazione. Gli altri (calorie lontane dall'obiettivo oltre il 10%,

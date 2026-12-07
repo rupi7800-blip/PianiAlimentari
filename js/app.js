@@ -21,7 +21,7 @@ const ICONE = {
 const SEZIONI = [["piano", "Piano"], ["spesa", "Spesa"], ["famiglia", "Famiglia"], ["dispensa", "Dispensa"], ["regole", "Regole"], ["archivio", "Archivio"], ["carica", "Carica"]];
 const PASTI = ["colazione", "spuntino", "pranzo", "merenda", "cena"];
 const CFG = { repo: null, ramo: "main" };
-const S = { indice: null, piano: null, persona: null, giorno: 0, modo: leggi("modo", "giorno"), scope: leggi("scope", "persona") };
+const S = { famiglia: { persone: [] }, edita: null, indice: null, piano: null, persona: null, giorno: 0, modo: leggi("modo", "giorno"), scope: leggi("scope", "persona") };
 
 /* ---------- caricamento ---------- */
 async function json(url) {
@@ -39,6 +39,7 @@ async function avvia() {
   window.addEventListener("hashchange", () => { if (location.hash.startsWith("#/") || !location.hash) disegna(); });
   document.querySelector(".salta").addEventListener("click", e => { e.preventDefault(); $("#contenuto").focus(); });
   try { Object.assign(CFG, await json("dati/config.json")); } catch {}
+  try { S.famiglia = await json("dati/famiglia.json"); } catch {}
   try { S.indice = await json("dati/index.json"); }
   catch (e) { S.indice = { piani: [] }; S.msg = `<div class="vuoto"><h3>Non riesco a leggere i piani</h3><p>${esc(e.message)}</p><p class="piccolo">Se apri il file direttamente dal computer, usa l'indirizzo online del sito.</p></div>`; return disegna(); }
   const lista = S.indice.piani;
@@ -76,7 +77,7 @@ function disegna() {
   if (!S.piano) {  // nessun piano: la scheda Carica funziona lo stesso
     document.querySelectorAll("#menu a").forEach(a => a.dataset.id === sez ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"));
     $("#scelta-persona").hidden = true; $("#avviso-esempio").hidden = true;
-    return sez === "carica" ? vCarica() : mostra(S.msg || '<p class="caricamento">Carico i piani…</p>');
+    return sez === "carica" ? vCarica() : sez === "famiglia" ? vFamiglia() : mostra(S.msg || '<p class="caricamento">Carico i piani…</p>');
   }
   document.querySelectorAll("#menu a").forEach(a => a.dataset.id === sez ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"));
   const conPersona = ["piano", "spesa", "regole"].includes(sez) && S.piano.persone.length > 1 && !(sez === "spesa" && S.scope === "famiglia");
@@ -154,18 +155,109 @@ function vSpesa() {
 }
 
 /* ---------- Famiglia ---------- */
+const SALUTE = ["celiachia", "intolleranza-lattosio", "diabete", "ipertensione", "colesterolo-alto", "insufficienza-renale"];
+const ATTIVITA = ["sedentario", "leggera", "moderata", "intensa", "molto-intensa"];
+const OBIETTIVI = ["dimagrire", "mantenere", "aumentare"];
+const DIETE = ["mediterranea", "vegetariana", "vegana", "low-carb", "chetogenica", "sportiva", "iperproteica"];
+/* stessa formula di tools/calcola.py (Mifflin-St Jeor): tienile allineate */
+const FATT = { sedentario: 1.2, leggera: 1.375, moderata: 1.55, intensa: 1.725, "molto-intensa": 1.9 }, OBM = { dimagrire: 0.85, mantenere: 1, aumentare: 1.1 };
+function fabbisogno(pr) {
+  if (![pr.peso_kg, pr.altezza_cm, pr.eta].every(Number.isFinite) || !FATT[pr.attivita]) return null;
+  const base = 10 * pr.peso_kg + 6.25 * pr.altezza_cm - 5 * pr.eta + (pr.sesso === "uomo" ? 5 : -161);
+  return Math.round(base * FATT[pr.attivita] * (OBM[pr.obiettivo] || 1) / 50) * 50;
+}
+const slug = s => s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+const elenco = s => s.split(/[,;\n]/).map(x => x.trim()).filter(Boolean);
+async function modificaFamiglia(cambia, messaggio) {
+  const via = "dati/famiglia.json", ramo = CFG.ramo;
+  if (!leggi("gh_token", "") || !CFG.repo) return { ok: false, testo: "Per salvare serve il token di GitHub: salvalo nella scheda Carica." };
+  const cur = await gh("GET", `contents/${via}?ref=${ramo}`);
+  let lista = [];
+  if (cur.stato === 200) { try { lista = JSON.parse(unb64(cur.dati.content)).persone || []; } catch { return { ok: false, testo: "Il file dei profili su GitHub non è leggibile." }; } }
+  else if (cur.stato !== 404) return { ok: false, testo: cur.stato === 401 ? "Token non valido o scaduto." : `GitHub ha risposto ${cur.stato}.` };
+  const nuova = cambia(lista);  // si applica alla versione di GitHub, non a quella vista sul telefono
+  const r = await gh("PUT", `contents/${via}`, { message: messaggio, content: b64(JSON.stringify({ persone: nuova }, null, 1) + "\n"), branch: ramo, ...(cur.stato === 200 ? { sha: cur.dati.sha } : {}) });
+  if (r.stato === 200 || r.stato === 201) return { ok: true, lista: nuova };
+  if (r.stato === 403 || r.stato === 404) return { ok: false, testo: "Il token non può scrivere in questo repository (serve «Contents: Read and write»)." };
+  if (r.stato === 409 || r.stato === 422) return { ok: false, testo: "Nel frattempo il file è cambiato: riprova." };
+  return { ok: false, testo: `GitHub ha risposto ${r.stato}: ${r.dati?.message || "errore"}` };
+}
 function vFamiglia() {
-  const sch = pe => {
-    const pr = pe.profilo || {}, ob = pe.obiettivi || {}, m = ob.macro_g || {};
-    const dl = [["Età", pr.eta && pr.eta + " anni"], ["Peso", pr.peso_kg && num(pr.peso_kg) + " kg"], ["Altezza", pr.altezza_cm && pr.altezza_cm + " cm"], ["Attività", pr.attivita], ["Obiettivo", pr.obiettivo], ["Alimentazione", pr.alimentazione]].filter(x => x[1]);
-    return `<article class="scheda"><div style="display:flex;align-items:center;gap:12px;margin-bottom:12px"><span class="pillola" style="padding:0;border:0;background:none"><span class="ini" style="width:46px;height:46px;font-size:1.1rem">${esc(iniz(pe.nome))}</span></span><div><h3>${esc(pe.nome)}</h3><span class="mu piccolo">${num(ob.kcal)} kcal al giorno</span></div></div>
+  const fam = S.famiglia.persone, ed = S.edita, haToken = !!leggi("gh_token", "");
+  const scheda = pe => {
+    const pr = pe.profilo || {}, kc = pe.obiettivi?.kcal || fabbisogno(pr);
+    const dl = [["Sesso", pr.sesso], ["Età", pr.eta && pr.eta + " anni"], ["Peso", pr.peso_kg && num(pr.peso_kg) + " kg"], ["Altezza", pr.altezza_cm && pr.altezza_cm + " cm"], ["Attività", pr.attivita], ["Obiettivo", pr.obiettivo], ["Alimentazione", pr.alimentazione]].filter(x => x[1]);
+    return `<article class="scheda"><div style="display:flex;align-items:center;gap:12px;margin-bottom:12px"><span class="pillola" style="padding:0;border:0;background:none"><span class="ini" style="width:46px;height:46px;font-size:1.1rem">${esc(iniz(pe.nome))}</span></span><div style="flex:1"><h3>${esc(pe.nome)}</h3><span class="mu piccolo">${kc ? num(kc) + " kcal al giorno" + (pe.obiettivi?.kcal ? " (decise da te)" : " (calcolate)") : "dati incompleti"}</span></div><button class="tasto" type="button" data-mod="${esc(pe.id)}">Modifica</button></div>
       <dl class="dati">${dl.map(([a, b]) => `<dt>${a}</dt><dd>${esc(b)}</dd>`).join("")}</dl>
-      ${m.proteine ? `<p class="mu piccolo" style="margin:12px 0 4px">Obiettivo giornaliero</p><div class="chips">${[["P", m.proteine], ["C", m.carboidrati], ["G", m.grassi]].filter(x => x[1] != null).map(x => `<span class="chip">${x[0]} ${esc(num(x[1]))} g</span>`).join("")}</div>` : ""}
       ${pr.salute?.length ? `<p class="mu piccolo" style="margin:12px 0 4px">Salute</p><div class="chips">${pr.salute.map(x => `<span class="chip neutro">${esc(x)}</span>`).join("")}</div>` : ""}
-      ${pr.evita?.length ? `<p class="mu piccolo" style="margin:12px 0 4px">Non voglio mangiare</p><div class="chips">${pr.evita.map(x => `<span class="chip no">${esc(x)}</span>`).join("")}</div>` : ""}
-      ${(pe.avvisi || []).map(a => `<div class="avviso ${esc(a.livello || "")}" style="margin-top:12px">${esc(a.testo)}</div>`).join("")}</article>`;
+      ${pr.evita?.length ? `<p class="mu piccolo" style="margin:12px 0 4px">Non voglio mangiare</p><div class="chips">${pr.evita.map(x => `<span class="chip no">${esc(x)}</span>`).join("")}</div>` : ""}</article>`;
   };
-  mostra(`<div class="intest"><h2>Famiglia</h2><span class="mu">${S.piano.persone.length} persone</span></div><div class="griglia">${S.piano.persone.map(sch).join("")}</div>`);
+  const opz = (v, a) => a.map(x => `<option ${x === v ? "selected" : ""}>${esc(x)}</option>`).join("");
+  let form = "";
+  if (ed) {
+    const pe = ed === "nuovo" ? { profilo: {} } : fam.find(x => x.id === ed) || { profilo: {} }, pr = pe.profilo || {}, altre = (pr.salute || []).filter(x => !SALUTE.includes(x));
+    form = `<form class="scheda" id="fp" style="border-color:var(--ac);border-width:2px" novalidate><h3>${ed === "nuovo" ? "Nuova persona" : "Modifica " + esc(pe.nome)}</h3>
+      <div class="griglia-campi">
+        <label class="campo">Nome<input id="f-nome" maxlength="30" value="${esc(pe.nome || "")}" required></label>
+        <label class="campo">Sesso<select id="f-sesso">${opz(pr.sesso || "uomo", ["uomo", "donna"])}</select></label>
+        <label class="campo">Età (anni)<input id="f-eta" type="number" inputmode="numeric" min="14" max="99" value="${esc(pr.eta ?? "")}"></label>
+        <label class="campo">Peso (kg)<input id="f-peso" type="number" inputmode="decimal" step="0.1" min="30" max="250" value="${esc(pr.peso_kg ?? "")}"></label>
+        <label class="campo">Altezza (cm)<input id="f-alt" type="number" inputmode="numeric" min="120" max="230" value="${esc(pr.altezza_cm ?? "")}"></label>
+        <label class="campo">Attività<select id="f-att">${opz(pr.attivita || "moderata", ATTIVITA)}</select></label>
+        <label class="campo">Obiettivo<select id="f-obi">${opz(pr.obiettivo || "mantenere", OBIETTIVI)}</select></label>
+        <label class="campo">Alimentazione<select id="f-dieta">${opz(pr.alimentazione || "mediterranea", DIETE)}</select></label>
+      </div>
+      <label class="campo">Calorie decise da te (vuoto = calcolo automatico)<input id="f-kcal" type="number" inputmode="numeric" min="1000" max="5000" step="50" value="${esc(pe.obiettivi?.kcal ?? "")}"></label>
+      <p class="piccolo ok" id="f-prev" aria-live="polite"></p>
+      <p class="mu piccolo" style="margin:8px 0 4px">Condizioni di salute</p>
+      <div class="chips" id="f-salute">${SALUTE.map(s => `<label class="chip neutro" style="cursor:pointer"><input type="checkbox" value="${esc(s)}" ${(pr.salute || []).includes(s) ? "checked" : ""}> ${esc(s)}</label>`).join("")}</div>
+      <label class="campo">Altre condizioni o allergie (separate da virgola, es. «allergia alle uova»)<input id="f-altre" value="${esc(altre.join(", "))}"></label>
+      <label class="campo">Cosa non vuole mangiare (separato da virgola)<input id="f-evita" value="${esc((pr.evita || []).join(", "))}" placeholder="es. broccoli, pesce"></label>
+      <p class="av-err" id="f-err" role="alert"></p>
+      <div class="azioni"><button class="tasto pieno" type="submit" id="f-salva">Salva su GitHub</button><button class="tasto" type="button" id="f-annulla">Annulla</button>${ed !== "nuovo" ? '<button class="tasto" type="button" id="f-elimina" style="color:var(--terra)">Elimina</button>' : ""}</div></form>`;
+  }
+  const nelPiano = S.piano ? `<h3 style="margin:24px 0 10px">Nel piano «${esc(S.piano.titolo)}»</h3><div class="griglia">${S.piano.persone.map(pe => {
+    const pr = pe.profilo || {}, ob = pe.obiettivi || {}, m = ob.macro_g || {};
+    return `<article class="scheda"><h3>${esc(pe.nome)}</h3><span class="mu piccolo">${num(ob.kcal)} kcal al giorno</span>
+      ${m.proteine ? `<div class="chips" style="margin-top:10px">${[["P", m.proteine], ["C", m.carboidrati], ["G", m.grassi]].filter(x => x[1] != null).map(x => `<span class="chip">${x[0]} ${esc(num(x[1]))} g</span>`).join("")}</div>` : ""}
+      ${(pe.avvisi || []).map(a => `<div class="avviso ${esc(a.livello || "")}" style="margin-top:10px">${esc(a.testo)}</div>`).join("")}</article>`;
+  }).join("")}</div>` : "";
+  mostra(`<div class="intest"><h2>Famiglia</h2><div class="azioni" style="margin:0"><button class="tasto pieno" type="button" id="agg" ${ed ? "disabled" : ""}>Aggiungi una persona</button></div></div>
+    ${!haToken ? '<div class="avviso attenzione">Per salvare le modifiche serve il token di GitHub: salvalo una volta nella scheda <a href="#/carica">Carica</a>.</div>' : ""}
+    <p class="mu piccolo">Qui si modificano i profili: ogni salvataggio aggiorna direttamente il repository. L'assistente e il calcolatore li usano per i piani nuovi.</p>
+    ${form}${fam.length ? `<div class="griglia">${fam.map(scheda).join("")}</div>` : (ed ? "" : '<div class="vuoto"><h3>Nessuna persona</h3><p>Aggiungi la prima persona: serviranno nome, età, peso, altezza e attività.</p></div>')}
+    ${nelPiano}`);
+  $("#agg").onclick = () => { S.edita = "nuovo"; vFamiglia(); $("#f-nome")?.focus(); };
+  document.querySelectorAll("[data-mod]").forEach(b => b.onclick = () => { S.edita = b.dataset.mod; vFamiglia(); $("#fp").scrollIntoView({ behavior: "smooth", block: "start" }); });
+  if (!ed) return;
+  const leggiForm = () => ({ nome: $("#f-nome").value.trim(), sesso: $("#f-sesso").value, eta: parseInt($("#f-eta").value, 10), peso_kg: parseFloat($("#f-peso").value), altezza_cm: parseInt($("#f-alt").value, 10), attivita: $("#f-att").value, obiettivo: $("#f-obi").value, alimentazione: $("#f-dieta").value });
+  const anteprima = () => { const f = leggiForm(), k = fabbisogno(f), v = parseInt($("#f-kcal").value, 10); $("#f-prev").textContent = v ? `Userai ${v} kcal al giorno.` : k ? `Calcolo automatico: circa ${k} kcal al giorno.` : ""; };
+  $("#fp").addEventListener("input", anteprima); anteprima();
+  $("#f-annulla").onclick = () => { S.edita = null; vFamiglia(); };
+  const fine = async (cambia, msg, annulla) => {
+    const btn = $("#f-salva"); btn.disabled = true; $("#f-err").textContent = "Salvo su GitHub…";
+    let r; try { r = await modificaFamiglia(cambia, msg); } catch (e) { r = { ok: false, testo: "Errore di rete: " + e.message }; }
+    if (!r.ok) { btn.disabled = false; $("#f-err").textContent = r.testo; return; }
+    S.famiglia.persone = r.lista; S.edita = null; vFamiglia();
+    const e = document.createElement("div"); e.className = "avviso"; e.style.background = "var(--ac-soft)"; e.textContent = annulla || "Salvato su GitHub. Il sito online si aggiorna entro un minuto."; $("#vista").prepend(e);
+  };
+  $("#f-elimina")?.addEventListener("click", () => { if (confirm("Eliminare questa persona dai profili? I piani già pubblicati non cambiano.")) fine(l => l.filter(x => x.id !== ed), `Rimuove ${ed} dai profili`, "Persona eliminata."); });
+  $("#fp").addEventListener("submit", ev => {
+    ev.preventDefault(); const f = leggiForm(), err = [], kc = parseInt($("#f-kcal").value, 10);
+    if (!f.nome) err.push("Scrivi il nome.");
+    if (!(f.eta >= 14 && f.eta <= 99)) err.push("Età tra 14 e 99 anni (sotto i 14 chiedi al pediatra).");
+    if (!(f.peso_kg >= 30 && f.peso_kg <= 250)) err.push("Peso tra 30 e 250 kg.");
+    if (!(f.altezza_cm >= 120 && f.altezza_cm <= 230)) err.push("Altezza tra 120 e 230 cm.");
+    if ($("#f-kcal").value && !(kc >= 1000 && kc <= 5000)) err.push("Calorie tra 1000 e 5000.");
+    const id = ed === "nuovo" ? (slug(f.nome) || "persona") : ed;
+    if (ed === "nuovo" && S.famiglia.persone.some(x => x.id === id)) err.push("Esiste già una persona con questo nome: aggiungi un cognome o un'iniziale.");
+    if (err.length) return ($("#f-err").textContent = err.join(" "));
+    const { nome, ...profilo } = f;
+    profilo.salute = [...document.querySelectorAll("#f-salute input:checked")].map(c => c.value).concat(elenco($("#f-altre").value));
+    profilo.evita = elenco($("#f-evita").value);
+    const persona = { id, nome, profilo, ...($("#f-kcal").value ? { obiettivi: { kcal: kc } } : {}) };
+    fine(l => l.some(x => x.id === id) ? l.map(x => x.id === id ? persona : x) : [...l, persona], ed === "nuovo" ? `Aggiunge ${nome} ai profili` : `Aggiorna il profilo di ${nome}`);
+  });
 }
 
 /* ---------- Dispensa ---------- */
