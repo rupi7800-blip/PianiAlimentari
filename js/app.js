@@ -41,6 +41,7 @@ async function avvia() {
   try { Object.assign(CFG, await json("dati/config.json")); } catch {}
   try { S.famiglia = { persone: pulisciFamiglia((await json("dati/famiglia.json")).persone) }; } catch {}
   try { S.pref = pulisciPref(await json("dati/preferenze.json")); } catch {}
+  try { const a = (await json("dati/alimenti.json")).alimenti || {}; S.opzFreq = [...new Set([...Object.values(a).flatMap(v => v.tag || []), ...Object.keys(a)])].sort((x, y) => x.localeCompare(y, "it")); } catch {}
   try { S.indice = await json("dati/index.json"); }
   catch (e) { S.indice = { piani: [] }; S.msg = `<div class="vuoto"><h3>Non riesco a leggere i piani</h3><p>${esc(e.message)}</p><p class="piccolo">Se apri il file direttamente dal computer, usa l'indirizzo online del sito.</p></div>`; return disegna(); }
   const lista = S.indice.piani;
@@ -295,18 +296,39 @@ const GIORNI_SETT = ["lunedì", "martedì", "mercoledì", "giovedì", "venerdì"
 function pulisciPref(p) {
   p = p && typeof p === "object" && !Array.isArray(p) ? p : {};
   const lista = x => (Array.isArray(x) ? x : typeof x === "string" && x ? [x] : []).map(String);
-  const fre = p.frequenze && typeof p.frequenze === "object" && !Array.isArray(p.frequenze) ? Object.fromEntries(Object.entries(p.frequenze).filter(([, v]) => Number.isFinite(+v)).map(([k, v]) => [k, +v])) : {};
+  const fre = p.frequenze && typeof p.frequenze === "object" && !Array.isArray(p.frequenze) ? Object.fromEntries(Object.entries(p.frequenze).map(([k, v]) => [k, limitiFreq(v)]).filter(([, v]) => v.min != null || v.max != null).map(([k, v]) => [k, v.max == null ? v.min : v])) : {};
   return { ...p, pasti: lista(p.pasti).filter(x => PASTI.includes(x)), frequenze: fre, in_casa: lista(p.in_casa),
     prodotti_abituali: (Array.isArray(p.prodotti_abituali) ? p.prodotti_abituali : []).map(x => typeof x === "string" ? { nome: x } : x).filter(x => x && x.nome).map(x => ({ ...x, nome: String(x.nome) })),
     pasti_fissi: (Array.isArray(p.pasti_fissi) ? p.pasti_fissi : []).map(x => typeof x === "string" ? { piatto: x } : x).filter(x => x && x.piatto).map(x => ({ ...x, piatto: String(x.piatto), giorni: lista(x.giorni) })),
     tassativo: !!p.tassativo, solo_stagione: !!p.solo_stagione, zona: String(p.zona || ""), note: String(p.note || "") };
 }
-const testoFreq = f => Object.entries(f || {}).map(([k, v]) => `${k}:${v}`).join(", ");
+/* Una frequenza è un numero («almeno N») oppure {min, max}. Qui si porta tutto alla forma {min, max}. */
+const numFreq = x => { const n = typeof x === "number" ? x : (typeof x === "string" && x.trim() !== "" ? +x : NaN); return Number.isFinite(n) && n >= 0 && n <= 21 ? Math.round(n) : null; };
+const limitiFreq = v => v && typeof v === "object" && !Array.isArray(v) ? { min: numFreq(v.min), max: numFreq(v.max) } : { min: numFreq(v), max: null };
+const nrm = s => String(s).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[\s_-]+/g, " ").trim();
+const descrFreq = v => { const { min, max } = limitiFreq(v); return min != null && max != null ? (min === max ? `esattamente ${min}` : `da ${min} a ${max}`) : max != null ? `al massimo ${max}` : `almeno ${min ?? 0}`; };
 const testoProdotti = l => (l || []).map(x => [x.nome, x.quantita != null ? String(x.quantita).replace(".", ",") : "", x.quantita != null ? (x.unita || "pz") : ""].filter(Boolean).join(" ")).join("\n");
 const testoFissi = l => (l || []).map(x => [x.tipo || "", x.piatto, (x.giorni || []).join(", ")].join(" | ")).join("\n");
-function leggiFreq(t) {
+const MODI_FREQ = [["min", "almeno"], ["eq", "esattamente"], ["max", "al massimo"], ["tra", "da … a"]];
+function rigaFreq(k = "", v = 1) {
+  const { min, max } = limitiFreq(v), modo = min != null && max != null ? (min === max ? "eq" : "tra") : max != null ? "max" : "min";
+  return `<div class="riga-freq"><input class="f-k" list="dl-fre" value="${esc(k)}" placeholder="alimento, es. pesce" aria-label="Alimento">
+    <select class="f-m" aria-label="Tipo di limite">${MODI_FREQ.map(([m, n]) => `<option value="${m}" ${m === modo ? "selected" : ""}>${n}</option>`).join("")}</select>
+    <input class="f-n" type="number" inputmode="numeric" min="0" max="21" value="${min ?? max ?? ""}" aria-label="Volte a settimana"><input class="f-n2" type="number" inputmode="numeric" min="0" max="21" value="${modo === "tra" ? max : ""}" aria-label="Fino a" ${modo === "tra" ? "" : "hidden"}>
+    <span class="mu piccolo">volte</span><button class="tasto f-x" type="button" aria-label="Togli">✕</button></div>`;
+}
+function leggiFreq() {
   const out = {}, err = [];
-  for (const parte of elenco(t)) { const m = parte.match(/^(.+?)\s*[:=]\s*(\d+)$/); if (!m || +m[2] > 21) err.push(`«${parte}»: scrivi alimento:volte (es. pesce:3)`); else out[m[1].trim().toLowerCase()] = +m[2]; }
+  document.querySelectorAll("#r-fre .riga-freq").forEach((r, i) => {
+    const k = r.querySelector(".f-k").value.trim().toLowerCase(), m = r.querySelector(".f-m").value, a = r.querySelector(".f-n").value.trim(), b = r.querySelector(".f-n2").value.trim();
+    if (!k && !a && !b) return;
+    const n = /^\d+$/.test(a) ? +a : NaN, n2 = /^\d+$/.test(b) ? +b : NaN;
+    if (!k) return err.push(`Frequenze, riga ${i + 1}: scegli l'alimento.`);
+    if (!(n >= 0 && n <= 21)) return err.push(`«${k}»: le volte a settimana vanno da 0 a 21.`);
+    if (Object.keys(out).some(x => nrm(x) === nrm(k))) return err.push(`«${k}» è scritto due volte.`);
+    if (m === "tra") { if (!(n2 >= n && n2 <= 21)) return err.push(`«${k}»: il secondo numero deve essere uguale o maggiore del primo.`); out[k] = { min: n, max: n2 }; }
+    else out[k] = m === "eq" ? { min: n, max: n } : m === "max" ? { max: n } : n;
+  });
   return { out, err };
 }
 const senzaAccenti = s => String(s).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").trim();
@@ -351,7 +373,9 @@ async function salvaPreferenze(valori, messaggio) {
 }
 function vRegole() {
   const pr = S.pref, p = S.piano, pe = p ? persona() : null, ed = S.editaPref, haToken = !!leggi("gh_token", "");
-  const conta = tag => pe.giorni.reduce((n, g) => n + g.pasti.filter(x => (x.tag || []).includes(tag)).length, 0);
+  // come nel calcolatore: un pasto conta una volta se ha quel gruppo (tag) o contiene quell'alimento
+  const conta = k => pe.giorni.reduce((n, g) => n + g.pasti.filter(x => [...(x.tag || []), ...(x.ingredienti || []).map(i => i.nome)].some(y => nrm(y) === nrm(k))).length, 0);
+  const scala = (v, gg) => v == null ? null : gg > 0 && gg < 7 ? Math.ceil(v * gg / 7) : v;
   const fre = Object.entries(pr.frequenze || {});
   const chips = (a, cl = "") => a.length ? `<div class="chips">${a.map(x => `<span class="chip ${cl}">${esc(x)}</span>`).join("")}</div>` : '<p class="mu">Niente indicato.</p>';
   const form = !ed ? "" : `<form class="scheda" id="fr" style="border-color:var(--ac);border-width:2px" novalidate><h3>Modifica le preferenze</h3>
@@ -362,8 +386,12 @@ function vRegole() {
       <label class="campo">Budget settimanale (€)<input id="r-bud" type="number" inputmode="decimal" min="0" step="1" value="${esc(pr.budget_settimanale ?? "")}"></label>
       <label class="campo">Zona d'Italia<select id="r-zona">${ZONE.map(([v, n]) => `<option value="${v}" ${v === pr.zona ? "selected" : ""}>${n}</option>`).join("")}</select></label>
     </div>
-    <label class="campo">Quante volte a settimana (alimento:volte, separati da virgola)<input id="r-fre" value="${esc(testoFreq(pr.frequenze))}" placeholder="pesce:3, legumi:4"></label>
-    <div class="chips"><label class="chip neutro" style="cursor:pointer"><input type="checkbox" id="r-tass" ${pr.tassativo ? "checked" : ""}> frequenze tassative</label><label class="chip neutro" style="cursor:pointer"><input type="checkbox" id="r-stag" ${pr.solo_stagione ? "checked" : ""}> solo frutta e verdura di stagione</label></div>
+    <div class="campo"><span>Quante volte a settimana devono esserci certi alimenti</span>
+      <div id="r-fre">${Object.entries(pr.frequenze).map(([k, v]) => rigaFreq(k, v)).join("")}</div>
+      <datalist id="dl-fre">${(S.opzFreq || []).map(x => `<option value="${esc(x)}">`).join("")}</datalist>
+      <div class="azioni"><button class="tasto" type="button" id="r-fre-add">+ Aggiungi un alimento</button></div>
+      <span class="mu piccolo">Scrivi o scegli un gruppo (pesce, legumi, uova, carne rossa…) o un alimento (salmone, lenticchie…). Si conta in quanti pasti compare. Se il piano dura meno di 7 giorni i numeri si riducono in proporzione.</span></div>
+    <div class="chips"><label class="chip neutro" style="cursor:pointer"><input type="checkbox" id="r-tass" ${pr.tassativo ? "checked" : ""}> se non sono rispettate, rifiuta il piano</label><label class="chip neutro" style="cursor:pointer"><input type="checkbox" id="r-stag" ${pr.solo_stagione ? "checked" : ""}> solo frutta e verdura di stagione</label></div>
     <label class="campo">Cosa hai già in casa (separato da virgola)<input id="r-casa" value="${esc(pr.in_casa.join(", "))}" placeholder="olio extravergine, riso"></label>
     <label class="campo">Prodotti da comprare sempre, uno per riga (es. «caffè» o «latte 1,5 l»)<textarea id="r-prod" rows="4" spellcheck="false">${esc(testoProdotti(pr.prodotti_abituali))}</textarea></label>
     <label class="campo">Pasti fissi, uno per riga: tipo | piatto | giorni (es. «cena | pizza fatta in casa | sabato»)<textarea id="r-fissi" rows="3" spellcheck="false">${esc(testoFissi(pr.pasti_fissi))}</textarea></label>
@@ -375,7 +403,7 @@ function vRegole() {
     <p class="mu piccolo">Valgono per tutti i piani nuovi (il piano può cambiarle). Finiscono nel pacchetto per l'IA.</p>${form}
     <div class="cifre"><div class="cifra"><b>${esc(pr.giorni ?? "—")}</b><span>giorni</span></div><div class="cifra"><b>${pr.pasti.length || "—"}</b><span>pasti al giorno</span></div><div class="cifra"><b>${esc(pr.minuti_per_pasto ?? "—")}</b><span>minuti per pasto</span></div><div class="cifra"><b>${pr.budget_settimanale ? euro(pr.budget_settimanale) : "—"}</b><span>budget settimanale</span></div></div>
     <div class="griglia"><article class="scheda"><h3>Quali pasti</h3>${chips(pr.pasti)}</article>
-    <article class="scheda"><h3>Quante volte a settimana</h3>${fre.length ? fre.map(([k, v]) => { const n = pe ? conta(k) : null; const ok = n != null && n >= v; return `<div class="freq"><b>${esc(k)}</b><span class="esito ${n == null ? "" : ok ? "ok" : "ko"}">${n == null ? esc(v) + " volte" : `${n} su ${esc(v)} ${ok ? "✓" : ""}`}</span></div>`; }).join("") + `<p class="piccolo mu" style="margin-top:8px">${pr.tassativo ? "Frequenze tassative." : "Frequenze indicative."}${pe ? ` Conteggio nel piano di ${esc(pe.nome)}.` : ""}</p>` : `<p class="mu">Nessuna frequenza indicata.</p>`}</article>
+    <article class="scheda"><h3>Quante volte a settimana</h3>${fre.length ? fre.map(([k, v]) => { const n = pe ? conta(k) : null, l = limitiFreq(v), lo = scala(l.min, pe?.giorni.length), hi = scala(l.max, pe?.giorni.length); const ok = n != null && (lo == null || n >= lo) && (hi == null || n <= hi); return `<div class="freq"><b>${esc(k)}</b><span class="esito ${n == null ? "" : ok ? "ok" : "ko"}">${n == null ? esc(descrFreq(v)) : `${n} · ${esc(descrFreq(v))} ${ok ? "✓" : ""}`}</span></div>`; }).join("") + `<p class="piccolo mu" style="margin-top:8px">${pr.tassativo ? "Se non sono rispettate il piano viene rifiutato." : "Se non sono rispettate compare un avviso."}${pe ? ` Conteggio nel piano di ${esc(pe.nome)}.` : ""}</p>` : `<p class="mu">Nessuna frequenza indicata.</p>`}</article>
     <article class="scheda"><h3>Già in casa</h3>${chips(pr.in_casa, "neutro")}</article>
     <article class="scheda"><h3>Prodotti da comprare sempre</h3>${chips(pr.prodotti_abituali.map(x => x.nome + (x.quantita != null ? ` ${String(x.quantita).replace(".", ",")} ${x.unita || ""}` : "")), "neutro")}</article>
     <article class="scheda"><h3>Pasti fissi</h3>${chips(pr.pasti_fissi.map(x => `${x.tipo ? x.tipo + ": " : ""}${x.piatto}${x.giorni.length ? " (" + x.giorni.join(", ") + ")" : ""}`), "neutro")}</article>
@@ -385,6 +413,9 @@ function vRegole() {
   $("#r-mod").onclick = () => { S.editaPref = true; vRegole(); $("#fr").scrollIntoView({ behavior: "smooth", block: "start" }); };
   if (!ed) return;
   $("#r-annulla").onclick = () => { S.editaPref = false; vRegole(); };
+  const legaRiga = r => { r.querySelector(".f-x").onclick = () => r.remove(); r.querySelector(".f-m").onchange = e => { r.querySelector(".f-n2").hidden = e.target.value !== "tra"; }; };
+  document.querySelectorAll("#r-fre .riga-freq").forEach(legaRiga);
+  $("#r-fre-add").onclick = () => { $("#r-fre").insertAdjacentHTML("beforeend", rigaFreq()); const r = $("#r-fre").lastElementChild; legaRiga(r); r.querySelector(".f-k").focus(); };
   $("#fr").addEventListener("submit", async ev => {
     ev.preventDefault(); const err = [];
     const pasti = [...document.querySelectorAll("#r-pasti input:checked")].map(c => c.value);
@@ -392,7 +423,7 @@ function vRegole() {
     const min = $("#r-min").value ? parseInt($("#r-min").value, 10) : null, bud = $("#r-bud").value ? parseFloat($("#r-bud").value) : null;
     if (min != null && !(min >= 5 && min <= 240)) err.push("Minuti per pasto tra 5 e 240.");
     if (bud != null && !(bud >= 0)) err.push("Il budget non può essere negativo.");
-    const f = leggiFreq($("#r-fre").value), x = leggiFissi($("#r-fissi").value, pr.pasti_fissi); err.push(...f.err, ...x.err);
+    const f = leggiFreq(), x = leggiFissi($("#r-fissi").value, pr.pasti_fissi); err.push(...f.err, ...x.err);
     if (err.length) return ($("#r-err").textContent = err.join(" "));
     const valori = { pasti, giorni: parseInt($("#r-gg").value, 10), minuti_per_pasto: min, budget_settimanale: bud, zona: $("#r-zona").value, frequenze: f.out, tassativo: $("#r-tass").checked, solo_stagione: $("#r-stag").checked,
       in_casa: elenco($("#r-casa").value), prodotti_abituali: leggiProdotti($("#r-prod").value, pr.prodotti_abituali), pasti_fissi: x.out, note: $("#r-note").value.trim() };
@@ -438,7 +469,7 @@ Sei il dietista-cuoco della famiglia. Scegli piatti e grammature: **calorie, mac
 
 1. Leggi i dati (sezione 3): persone, preferenze, prodotti da comprare sempre, piani recenti.
 2. ${conAlimenti ? "Usa **solo** alimenti di `alimenti_disponibili`, con il nome esatto (o un alias). Se te ne serve uno che manca, scegline un altro: i nomi sconosciuti fanno rifiutare il piano." : "La tabella degli alimenti non è allegata: usa nomi semplici e comuni (es. «petto di pollo», «pasta integrale»). I nomi sconosciuti verranno segnalati e andranno corretti."}
-3. Per ogni persona rispetta: salute (celiachia, lattosio, allergie), cosa non vuole mangiare (\`evita\`), tipo di alimentazione, calorie consigliate (entro il 10% ogni giorno), budget, minuti per pasto, frequenze (es. pesce:3), pasti fissi, stagione.
+3. Per ogni persona rispetta: salute (celiachia, lattosio, allergie), cosa non vuole mangiare (\`evita\`), tipo di alimentazione, calorie consigliate (entro il 10% ogni giorno), budget, minuti per pasto, frequenze (quante volte a settimana: un numero vale «almeno N», oppure \`{"min": a, "max": b}\` per un intervallo; si contano i pasti con quel gruppo o alimento), pasti fissi, stagione.
 4. Non ripetere i piatti dei piani recenti. Varia durante la settimana; lo stesso piatto per più persone va bene, con grammature diverse.
 5. Rispondi con **un solo file json**, senza altro testo, nel formato della sezione 2.
 

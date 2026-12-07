@@ -54,7 +54,10 @@ Il sito legge solo questi file. Un piano = un file. Campi con `?` sono facoltati
   "preferenze?": {
     "pasti": ["colazione","spuntino","pranzo","merenda","cena"],
     "giorni": 7, "minuti_per_pasto": 40, "budget_settimanale": 90,
-    "frequenze": {"pesce": 3, "legumi": 4},   // si confrontano con i "tag" dei pasti
+    "frequenze": {"legumi": 4, "pesce": {"min": 2, "max": 3}, "carne rossa": {"max": 1}},
+        // chiave = gruppo (tag) o alimento; si contano i pasti che lo contengono.
+        // un numero vale «almeno N»; {"min","max"} un intervallo; {"min":2,"max":2} = esattamente 2.
+        // sotto i 7 giorni i limiti si riducono in proporzione
     "tassativo": false,
     "in_casa": ["olio extravergine"],
     "pasti_fissi": []
