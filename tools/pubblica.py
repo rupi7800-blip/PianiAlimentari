@@ -30,6 +30,7 @@ def controlla(p):
     for pe in p.get("persone", []):
         n = pe.get("nome", "?")
         if not re.fullmatch(r"[a-z0-9-]+", str(pe.get("id", ""))): err.append(f"{n}: id persona mancante o non valido")
+        if not pe.get("nome"): err.append("persona senza nome")
         if not pe.get("giorni"): err.append(f"{n}: nessun giorno")
         if "kcal" not in pe.get("obiettivi", {}): err.append(f"{n}: manca obiettivi.kcal")
         for g in pe.get("giorni", []):
