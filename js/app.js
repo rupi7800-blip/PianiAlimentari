@@ -50,7 +50,7 @@ async function avvia() {
 }
 async function caricaPiano(id) {
   const voce = S.indice.piani.find(p => p.id === id);
-  try { S.piano = await json(voce.file); } catch (e) { S.msg = `<div class="vuoto"><h3>Piano non leggibile</h3><p>${esc(e.message)}</p></div>`; return disegna(); }
+  try { S.piano = await json(voce.file); } catch (e) { S.piano = null; S.msg = `<div class="vuoto"><h3>Piano non leggibile</h3><p>${esc(e.message)}</p></div>`; return disegna(); }
   S.voce = voce; $("#sel-piano").value = id;
   S.persona = S.piano.persone.find(p => p.id === S.persona)?.id || S.piano.persone[0]?.id;
   const oggi = oggiLocale(), g = S.piano.persone[0]?.giorni || [];
