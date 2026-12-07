@@ -105,6 +105,19 @@ def fabbisogno(pr):
         return None
 
 
+def limiti_frequenza(regola, giorni):
+    """(minimo, massimo) a settimana. Un numero vale «almeno N»; {"min": a, "max": b} indica l'intervallo
+    («esattamente 2» = min 2, max 2). Se il piano dura meno di 7 giorni i limiti si riducono in proporzione."""
+    if isinstance(regola, dict): lo, hi = regola.get("min"), regola.get("max")
+    else: lo, hi = regola, None
+    def num(x): return x if isinstance(x, (int, float)) and not isinstance(x, bool) and x >= 0 else None
+    lo, hi = num(lo), num(hi)
+    if 0 < giorni < 7:
+        if lo is not None: lo = math.ceil(lo * giorni / 7)
+        if hi is not None: hi = math.ceil(hi * giorni / 7)
+    return lo, hi
+
+
 def trovato_alias(alim, nome):
     return [k for k, (n, _) in alim.items() if n == nome]
 
@@ -168,7 +181,8 @@ def completa(p):
                     tag |= set(v.get("tag", [])); eti.append((nome, v, trovato_alias(alim, nome)))
                     if v.get("stagione") and stag and stag not in v["stagione"]: cont["stagione"].add(nome)
                 pa.update({k: round(x) for k, x in s.items()}); pa["tag"] = sorted(tag)
-                for t in tag: cont["tag"][t] = cont["tag"].get(t, 0) + 1
+                # per le frequenze un pasto conta una volta per ogni tag e per ogni alimento che contiene
+                for t in {norm(x) for x in tag} | {norm(e[0]) for e in eti}: cont["tag"][t] = cont["tag"].get(t, 0) + 1
                 pa["_eti"] = eti
         # controlli per persona
         av = cont["avvisi"]
@@ -198,8 +212,12 @@ def completa(p):
                 t = sum(x["kcal"] for x in gg["pasti"])
                 if abs(t - ob["kcal"]) > ob["kcal"] * 0.10: fuori.append(f"{gg['giorno']} {t} kcal")
             if fuori: av.append(("attenzione", f"Calorie lontane più del 10% dall'obiettivo ({ob['kcal']}): " + ", ".join(fuori)))
-        for t, volte in pref.get("frequenze", {}).items():
-            if cont["tag"].get(t, 0) < volte: av.append(("grave" if pref.get("tassativo") else "attenzione", f"{t}: {cont['tag'].get(t, 0)} volte su {volte} richieste"))
+        ngg = len(pe.get("giorni", []))
+        for t, regola in (pref.get("frequenze") if isinstance(pref.get("frequenze"), dict) else {}).items():
+            lo, hi = limiti_frequenza(regola, ngg)
+            n, gr = cont["tag"].get(norm(t), 0), ("grave" if pref.get("tassativo") else "attenzione")
+            if lo and n < lo: av.append((gr, f"{t}: {n} volte su {lo} richieste" + (f" in {ngg} giorni" if 0 < ngg < 7 else "")))
+            if hi is not None and n > hi: av.append((gr, f"{t}: {n} volte, al massimo {hi}" + (f" in {ngg} giorni" if 0 < ngg < 7 else "")))
         if cont["stagione"]:
             av.append(("attenzione" if pref.get("solo_stagione") else "info", "Fuori stagione (" + stag + "): " + ", ".join(sorted(cont["stagione"]))))
         richiesti = pref.get("pasti", [])
