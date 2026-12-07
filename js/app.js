@@ -83,10 +83,14 @@ function disegna() {
     return v ? v() : mostra(S.msg || '<p class="caricamento">Carico i piani…</p>');
   }
   document.querySelectorAll("#menu a").forEach(a => a.dataset.id === sez ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"));
-  const conPersona = ["piano", "spesa", "regole"].includes(sez) && S.piano.persone.length > 1 && !(sez === "spesa" && S.scope === "famiglia");
+  // nella scheda Regole si scelgono anche le persone create nella Famiglia che non sono (ancora) nel piano
+  const inRegole = sez === "regole";
+  const scelte = inRegole ? [...S.famiglia.persone.map(f => ({ id: f.id, nome: f.nome })), ...S.piano.persone.filter(x => !S.famiglia.persone.some(f => f.id === x.id)).map(x => ({ id: x.id, nome: x.nome }))] : S.piano.persone;
+  const conPersona = ["piano", "spesa", "regole"].includes(sez) && scelte.length > 1 && !(sez === "spesa" && S.scope === "famiglia");
   const sp = $("#scelta-persona"); sp.hidden = !conPersona;
   if (conPersona) {
-    sp.innerHTML = S.piano.persone.map(p => `<button class="pillola" type="button" data-p="${esc(p.id)}" aria-pressed="${p.id === S.persona}"><span class="ini">${esc(iniz(p.nome))}</span>${esc(p.nome)}</button>`).join("");
+    const attiva = inRegole ? (scelte.find(x => x.id === S.persona) || scelte[0]).id : persona().id;
+    sp.innerHTML = scelte.map(p => `<button class="pillola" type="button" data-p="${esc(p.id)}" aria-pressed="${p.id === attiva}"><span class="ini">${esc(iniz(p.nome))}</span>${esc(p.nome)}</button>`).join("");
     sp.querySelectorAll("button").forEach(b => b.onclick = () => { S.persona = b.dataset.p; disegna(); });
   }
   ({ piano: vPiano, spesa: vSpesa, famiglia: vFamiglia, dispensa: vDispensa, regole: vRegole, archivio: vArchivio, carica: vCarica })[sez]();
@@ -372,7 +376,8 @@ async function salvaPreferenze(valori, messaggio) {
   return { ok: false, testo: `GitHub ha risposto ${r.stato}: ${r.dati?.message || "errore"}` };
 }
 function vRegole() {
-  const pr = S.pref, p = S.piano, pe = p ? persona() : null, ed = S.editaPref, haToken = !!leggi("gh_token", "");
+  const pr = S.pref, p = S.piano, scelta = S.famiglia.persone.find(f => f.id === S.persona) || S.piano?.persone.find(x => x.id === S.persona) || S.famiglia.persone[0] || null,
+    pe = p ? (p.persone.find(x => x.id === (scelta?.id ?? S.persona)) || null) : null, ed = S.editaPref, haToken = !!leggi("gh_token", "");
   // come nel calcolatore: un pasto conta una volta se ha quel gruppo (tag) o contiene quell'alimento
   const conta = k => pe.giorni.reduce((n, g) => n + g.pasti.filter(x => [...(x.tag || []), ...(x.ingredienti || []).map(i => i.nome)].some(y => nrm(y) === nrm(k))).length, 0);
   const scala = (v, gg) => v == null ? null : gg > 0 && gg < 7 ? Math.ceil(v * gg / 7) : v;
@@ -403,7 +408,7 @@ function vRegole() {
     <p class="mu piccolo">Valgono per tutti i piani nuovi (il piano può cambiarle). Finiscono nel pacchetto per l'IA.</p>${form}
     <div class="cifre"><div class="cifra"><b>${esc(pr.giorni ?? "—")}</b><span>giorni</span></div><div class="cifra"><b>${pr.pasti.length || "—"}</b><span>pasti al giorno</span></div><div class="cifra"><b>${esc(pr.minuti_per_pasto ?? "—")}</b><span>minuti per pasto</span></div><div class="cifra"><b>${pr.budget_settimanale ? euro(pr.budget_settimanale) : "—"}</b><span>budget settimanale</span></div></div>
     <div class="griglia"><article class="scheda"><h3>Quali pasti</h3>${chips(pr.pasti)}</article>
-    <article class="scheda"><h3>Quante volte a settimana</h3>${fre.length ? fre.map(([k, v]) => { const n = pe ? conta(k) : null, l = limitiFreq(v), lo = scala(l.min, pe?.giorni.length), hi = scala(l.max, pe?.giorni.length); const ok = n != null && (lo == null || n >= lo) && (hi == null || n <= hi); return `<div class="freq"><b>${esc(k)}</b><span class="esito ${n == null ? "" : ok ? "ok" : "ko"}">${n == null ? esc(descrFreq(v)) : `${n} · ${esc(descrFreq(v))} ${ok ? "✓" : ""}`}</span></div>`; }).join("") + `<p class="piccolo mu" style="margin-top:8px">${pr.tassativo ? "Se non sono rispettate il piano viene rifiutato." : "Se non sono rispettate compare un avviso."}${pe ? ` Conteggio nel piano di ${esc(pe.nome)}.` : ""}</p>` : `<p class="mu">Nessuna frequenza indicata.</p>`}</article>
+    <article class="scheda"><h3>Quante volte a settimana</h3>${fre.length ? fre.map(([k, v]) => { const n = pe ? conta(k) : null, l = limitiFreq(v), lo = scala(l.min, pe?.giorni.length), hi = scala(l.max, pe?.giorni.length); const ok = n != null && (lo == null || n >= lo) && (hi == null || n <= hi); return `<div class="freq"><b>${esc(k)}</b><span class="esito ${n == null ? "" : ok ? "ok" : "ko"}">${n == null ? esc(descrFreq(v)) : `${n} · ${esc(descrFreq(v))} ${ok ? "✓" : ""}`}</span></div>`; }).join("") + `<p class="piccolo mu" style="margin-top:8px">${pr.tassativo ? "Se non sono rispettate il piano viene rifiutato." : "Se non sono rispettate compare un avviso."}${pe ? ` Conteggio nel piano di ${esc(pe.nome)}.` : p && scelta ? ` ${esc(scelta.nome)} non è nel piano «${esc(p.titolo)}»: nessun conteggio.` : ""}</p>` : `<p class="mu">Nessuna frequenza indicata.</p>`}</article>
     <article class="scheda"><h3>Già in casa</h3>${chips(pr.in_casa, "neutro")}</article>
     <article class="scheda"><h3>Prodotti da comprare sempre</h3>${chips(pr.prodotti_abituali.map(x => x.nome + (x.quantita != null ? ` ${String(x.quantita).replace(".", ",")} ${x.unita || ""}` : "")), "neutro")}</article>
     <article class="scheda"><h3>Pasti fissi</h3>${chips(pr.pasti_fissi.map(x => `${x.tipo ? x.tipo + ": " : ""}${x.piatto}${x.giorni.length ? " (" + x.giorni.join(", ") + ")" : ""}`), "neutro")}</article>
