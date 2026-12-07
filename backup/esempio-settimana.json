@@ -1,0 +1,2569 @@
+{
+ "id": "esempio-settimana",
+ "esempio": true,
+ "titolo": "Settimana di esempio",
+ "dal": "2026-12-07",
+ "al": "2026-12-13",
+ "creato": "2026-12-07",
+ "stagione": "inverno",
+ "zona": "nord",
+ "note": "Piano di esempio generato da tools/genera_esempio.py: serve solo a provare il sito. I piani veri li crea il progetto Claude.",
+ "preferenze": {
+  "pasti": [
+   "colazione",
+   "spuntino",
+   "pranzo",
+   "cena"
+  ],
+  "giorni": 7,
+  "minuti_per_pasto": 40,
+  "budget_settimanale": 90,
+  "frequenze": {
+   "pesce": 3,
+   "legumi": 4
+  },
+  "tassativo": false,
+  "in_casa": [
+   "olio extravergine",
+   "riso"
+  ],
+  "pasti_fissi": []
+ },
+ "di_stagione": [
+  "arance",
+  "mandarini",
+  "finocchi",
+  "broccoli",
+  "zucca",
+  "spinaci",
+  "carote",
+  "mele"
+ ],
+ "costo_stimato": 88.47,
+ "persone": [
+  {
+   "id": "persona-a",
+   "nome": "Persona A",
+   "profilo": {
+    "sesso": "uomo",
+    "eta": 45,
+    "peso_kg": 78,
+    "altezza_cm": 178,
+    "attivita": "moderata",
+    "obiettivo": "mantenere",
+    "alimentazione": "mediterranea",
+    "salute": [],
+    "evita": []
+   },
+   "obiettivi": {
+    "kcal": 2300,
+    "macro_g": {
+     "proteine": 104,
+     "carboidrati": 299,
+     "grassi": 77
+    }
+   },
+   "avvisi": [
+    {
+     "livello": "info",
+     "testo": "Dati di esempio: non sono i tuoi."
+    }
+   ],
+   "giorni": [
+    {
+     "giorno": "lunedì",
+     "data": "2026-12-07",
+     "pasti": [
+      {
+       "tipo": "colazione",
+       "piatto": "Porridge di avena con mela e noci",
+       "minuti": 10,
+       "tag": [],
+       "ingredienti": [
+        {
+         "nome": "fiocchi d'avena",
+         "quantita": 70,
+         "unita": "g",
+         "reparto": "Dispensa",
+         "costo": 0.24
+        },
+        {
+         "nome": "latte parzialmente scremato",
+         "quantita": 280,
+         "unita": "ml",
+         "reparto": "Latticini e uova",
+         "costo": 0.42
+        },
+        {
+         "nome": "mela",
+         "quantita": 165,
+         "unita": "g",
+         "reparto": "Frutta e verdura",
+         "costo": 0.36
+        },
+        {
+         "nome": "noci",
+         "quantita": 15,
+         "unita": "g",
+         "reparto": "Dispensa",
+         "costo": 0.21
+        }
+       ],
+       "kcal": 572,
+       "proteine": 21,
+       "carboidrati": 81,
+       "grassi": 19
+      },
+      {
+       "tipo": "spuntino",
+       "piatto": "Mandarini e noci",
+       "minuti": 2,
+       "tag": [],
+       "ingredienti": [
+        {
+         "nome": "mandarini",
+         "quantita": 280,
+         "unita": "g",
+         "reparto": "Frutta e verdura",
+         "costo": 0.62
+        },
+        {
+         "nome": "noci",
+         "quantita": 20,
+         "unita": "g",
+         "reparto": "Dispensa",
+         "costo": 0.28
+        }
+       ],
+       "kcal": 279,
+       "proteine": 5,
+       "carboidrati": 39,
+       "grassi": 14
+      },
+      {
+       "tipo": "pranzo",
+       "piatto": "Pasta integrale con ceci e finocchi",
+       "minuti": 25,
+       "tag": [
+        "legumi"
+       ],
+       "ingredienti": [
+        {
+         "nome": "pasta integrale",
+         "quantita": 110,
+         "unita": "g",
+         "reparto": "Dispensa",
+         "costo": 0.22
+        },
+        {
+         "nome": "ceci cotti",
+         "quantita": 165,
+         "unita": "g",
+         "reparto": "Dispensa",
+         "costo": 0.41
+        },
+        {
+         "nome": "finocchi",
+         "quantita": 210,
+         "unita": "g",
+         "reparto": "Frutta e verdura",
+         "costo": 0.42
+        },
+        {
+         "nome": "olio extravergine",
+         "quantita": 15,
+         "unita": "ml",
+         "reparto": "Dispensa",
+         "costo": 0.14
+        },
+        {
+         "nome": "parmigiano",
+         "quantita": 15,
+         "unita": "g",
+         "reparto": "Latticini e uova",
+         "costo": 0.3
+        }
+       ],
+       "kcal": 840,
+       "proteine": 33,
+       "carboidrati": 121,
+       "grassi": 27
+      },
+      {
+       "tipo": "cena",
+       "piatto": "Merluzzo al forno con patate e broccoli",
+       "minuti": 35,
+       "tag": [
+        "pesce"
+       ],
+       "ingredienti": [
+        {
+         "nome": "merluzzo",
+         "quantita": 250,
+         "unita": "g",
+         "reparto": "Carne e pesce",
+         "costo": 3.5
+        },
+        {
+         "nome": "patate",
+         "quantita": 280,
+         "unita": "g",
+         "reparto": "Frutta e verdura",
+         "costo": 0.34
+        },
+        {
+         "nome": "broccoli",
+         "quantita": 210,
+         "unita": "g",
+         "reparto": "Frutta e verdura",
+         "costo": 0.53
+        },
+        {
+         "nome": "olio extravergine",
+         "quantita": 15,
+         "unita": "ml",
+         "reparto": "Dispensa",
+         "costo": 0.14
+        }
+       ],
+       "kcal": 625,
+       "proteine": 56,
+       "carboidrati": 62,
+       "grassi": 18
+      }
+     ]
+    },
+    {
+     "giorno": "martedì",
+     "data": "2026-12-08",
+     "pasti": [
+      {
+       "tipo": "colazione",
+       "piatto": "Yogurt greco, banana e avena",
+       "minuti": 5,
+       "tag": [],
+       "ingredienti": [
+        {
+         "nome": "yogurt greco 0%",
+         "quantita": 235,
+         "unita": "g",
+         "reparto": "Latticini e uova",
+         "costo": 1.06
+        },
+        {
+         "nome": "banana",
+         "quantita": 140,
+         "unita": "g",
+         "reparto": "Frutta e verdura",
+         "costo": 0.28
+        },
+        {
+         "nome": "fiocchi d'avena",
+         "quantita": 40,
+         "unita": "g",
+         "reparto": "Dispensa",
+         "costo": 0.14
+        },
+        {
+         "nome": "noci",
+         "quantita": 15,
+         "unita": "g",
+         "reparto": "Dispensa",
+         "costo": 0.21
+        }
+       ],
+       "kcal": 505,
+       "proteine": 32,
+       "carboidrati": 68,
+       "grassi": 13
+      },
+      {
+       "tipo": "spuntino",
+       "piatto": "Mandarini e noci",
+       "minuti": 2,
+       "tag": [],
+       "ingredienti": [
+        {
+         "nome": "mandarini",
+         "quantita": 280,
+         "unita": "g",
+         "reparto": "Frutta e verdura",
+         "costo": 0.62
+        },
+        {
+         "nome": "noci",
+         "quantita": 20,
+         "unita": "g",
+         "reparto": "Dispensa",
+         "costo": 0.28
+        }
+       ],
+       "kcal": 279,
+       "proteine": 5,
+       "carboidrati": 39,
+       "grassi": 14
+      },
+      {
+       "tipo": "pranzo",
+       "piatto": "Pasta al pomodoro con spinaci",
+       "minuti": 20,
+       "tag": [],
+       "ingredienti": [
+        {
+         "nome": "pasta integrale",
+         "quantita": 110,
+         "unita": "g",
+         "reparto": "Dispensa",
+         "costo": 0.22
+        },
+        {
+         "nome": "pomodori",
+         "quantita": 210,
+         "unita": "g",
+         "reparto": "Frutta e verdura",
+         "costo": 0.63
+        },
+        {
+         "nome": "spinaci",
+         "quantita": 140,
+         "unita": "g",
+         "reparto": "Frutta e verdura",
+         "costo": 0.56
+        },
+        {
+         "nome": "olio extravergine",
+         "quantita": 15,
+         "unita": "ml",
+         "reparto": "Dispensa",
+         "costo": 0.14
+        },
+        {
+         "nome": "parmigiano",
+         "quantita": 15,
+         "unita": "g",
+         "reparto": "Latticini e uova",
+         "costo": 0.3
+        }
+       ],
+       "kcal": 646,
+       "proteine": 25,
+       "carboidrati": 90,
+       "grassi": 23
+      },
+      {
+       "tipo": "cena",
+       "piatto": "Petto di pollo con spinaci e pane",
+       "minuti": 20,
+       "tag": [
+        "carne bianca"
+       ],
+       "ingredienti": [
+        {
+         "nome": "petto di pollo",
+         "quantita": 210,
+         "unita": "g",
+         "reparto": "Carne e pesce",
+         "costo": 2.0
+        },
+        {
+         "nome": "spinaci",
+         "quantita": 280,
+         "unita": "g",
+         "reparto": "Frutta e verdura",
+         "costo": 1.12
+        },
+        {
+         "nome": "pane integrale",
+         "quantita": 70,
+         "unita": "g",
+         "reparto": "Panetteria",
+         "costo": 0.28
+        },
+        {
+         "nome": "olio extravergine",
+         "quantita": 15,
+         "unita": "ml",
+         "reparto": "Dispensa",
+         "costo": 0.14
+        }
+       ],
+       "kcal": 603,
+       "proteine": 63,
+       "carboidrati": 42,
+       "grassi": 21
+      }
+     ]
+    },
+    {
+     "giorno": "mercoledì",
+     "data": "2026-12-09",
+     "pasti": [
+      {
+       "tipo": "colazione",
+       "piatto": "Pane integrale, ricotta e marmellata",
+       "minuti": 5,
+       "tag": [],
+       "ingredienti": [
+        {
+         "nome": "pane integrale",
+         "quantita": 85,
+         "unita": "g",
+         "reparto": "Panetteria",
+         "costo": 0.34
+        },
+        {
+         "nome": "ricotta",
+         "quantita": 85,
+         "unita": "g",
+         "reparto": "Latticini e uova",
+         "costo": 0.59
+        },
+        {
+         "nome": "marmellata",
+         "quantita": 30,
+         "unita": "g",
+         "reparto": "Dispensa",
+         "costo": 0.18
+        },
+        {
+         "nome": "arancia",
+         "quantita": 210,
+         "unita": "g",
+         "reparto": "Frutta e verdura",
+         "costo": 0.38
+        }
+       ],
+       "kcal": 510,
+       "proteine": 17,
+       "carboidrati": 84,
+       "grassi": 12
+      },
+      {
+       "tipo": "spuntino",
+       "piatto": "Mandarini e noci",
+       "minuti": 2,
+       "tag": [],
+       "ingredienti": [
+        {
+         "nome": "mandarini",
+         "quantita": 280,
+         "unita": "g",
+         "reparto": "Frutta e verdura",
+         "costo": 0.62
+        },
+        {
+         "nome": "noci",
+         "quantita": 20,
+         "unita": "g",
+         "reparto": "Dispensa",
+         "costo": 0.28
+        }
+       ],
+       "kcal": 279,
+       "proteine": 5,
+       "carboidrati": 39,
+       "grassi": 14
+      },
+      {
+       "tipo": "pranzo",
+       "piatto": "Riso con zucca e lenticchie",
+       "minuti": 35,
+       "tag": [
+        "legumi"
+       ],
+       "ingredienti": [
+        {
+         "nome": "riso",
+         "quantita": 100,
+         "unita": "g",
+         "reparto": "Dispensa",
+         "costo": 0.25
+        },
+        {
+         "nome": "lenticchie secche",
+         "quantita": 55,
+         "unita": "g",
+         "reparto": "Dispensa",
+         "costo": 0.22
+        },
+        {
+         "nome": "zucca",
+         "quantita": 280,
+         "unita": "g",
+         "reparto": "Frutta e verdura",
+         "costo": 0.5
+        },
+        {
+         "nome": "olio extravergine",
+         "quantita": 15,
+         "unita": "ml",
+         "reparto": "Dispensa",
+         "costo": 0.14
+        }
+       ],
+       "kcal": 737,
+       "proteine": 22,
+       "carboidrati": 123,
+       "grassi": 17
+      },
+      {
+       "tipo": "cena",
+       "piatto": "Frittata di verdure con pane",
+       "minuti": 20,
+       "tag": [
+        "uova"
+       ],
+       "ingredienti": [
+        {
+         "nome": "uova",
+         "quantita": 210,
+         "unita": "g",
+         "reparto": "Latticini e uova",
+         "costo": 1.05
+        },
+        {
+         "nome": "verdure miste",
+         "quantita": 280,
+         "unita": "g",
+         "reparto": "Frutta e verdura",
+         "costo": 0.84
+        },
+        {
+         "nome": "parmigiano",
+         "quantita": 15,
+         "unita": "g",
+         "reparto": "Latticini e uova",
+         "costo": 0.3
+        },
+        {
+         "nome": "olio extravergine",
+         "quantita": 10,
+         "unita": "ml",
+         "reparto": "Dispensa",
+         "costo": 0.09
+        },
+        {
+         "nome": "pane integrale",
+         "quantita": 55,
+         "unita": "g",
+         "reparto": "Panetteria",
+         "costo": 0.22
+        }
+       ],
+       "kcal": 655,
+       "proteine": 42,
+       "carboidrati": 37,
+       "grassi": 37
+      }
+     ]
+    },
+    {
+     "giorno": "giovedì",
+     "data": "2026-12-10",
+     "pasti": [
+      {
+       "tipo": "colazione",
+       "piatto": "Porridge di avena con mela e noci",
+       "minuti": 10,
+       "tag": [],
+       "ingredienti": [
+        {
+         "nome": "fiocchi d'avena",
+         "quantita": 70,
+         "unita": "g",
+         "reparto": "Dispensa",
+         "costo": 0.24
+        },
+        {
+         "nome": "latte parzialmente scremato",
+         "quantita": 280,
+         "unita": "ml",
+         "reparto": "Latticini e uova",
+         "costo": 0.42
+        },
+        {
+         "nome": "mela",
+         "quantita": 165,
+         "unita": "g",
+         "reparto": "Frutta e verdura",
+         "costo": 0.36
+        },
+        {
+         "nome": "noci",
+         "quantita": 15,
+         "unita": "g",
+         "reparto": "Dispensa",
+         "costo": 0.21
+        }
+       ],
+       "kcal": 572,
+       "proteine": 21,
+       "carboidrati": 81,
+       "grassi": 19
+      },
+      {
+       "tipo": "spuntino",
+       "piatto": "Mandarini e noci",
+       "minuti": 2,
+       "tag": [],
+       "ingredienti": [
+        {
+         "nome": "mandarini",
+         "quantita": 280,
+         "unita": "g",
+         "reparto": "Frutta e verdura",
+         "costo": 0.62
+        },
+        {
+         "nome": "noci",
+         "quantita": 20,
+         "unita": "g",
+         "reparto": "Dispensa",
+         "costo": 0.28
+        }
+       ],
+       "kcal": 279,
+       "proteine": 5,
+       "carboidrati": 39,
+       "grassi": 14
+      },
+      {
+       "tipo": "pranzo",
+       "piatto": "Insalata di riso, tonno e verdure",
+       "minuti": 20,
+       "tag": [
+        "pesce"
+       ],
+       "ingredienti": [
+        {
+         "nome": "riso",
+         "quantita": 100,
+         "unita": "g",
+         "reparto": "Dispensa",
+         "costo": 0.25
+        },
+        {
+         "nome": "tonno al naturale",
+         "quantita": 110,
+         "unita": "g",
+         "reparto": "Carne e pesce",
+         "costo": 1.54
+        },
+        {
+         "nome": "pomodori",
+         "quantita": 140,
+         "unita": "g",
+         "reparto": "Frutta e verdura",
+         "costo": 0.42
+        },
+        {
+         "nome": "carote",
+         "quantita": 110,
+         "unita": "g",
+         "reparto": "Frutta e verdura",
+         "costo": 0.15
+        },
+        {
+         "nome": "olio extravergine",
+         "quantita": 15,
+         "unita": "ml",
+         "reparto": "Dispensa",
+         "costo": 0.14
+        }
+       ],
+       "kcal": 674,
+       "proteine": 37,
+       "carboidrati": 94,
+       "grassi": 17
+      },
+      {
+       "tipo": "cena",
+       "piatto": "Zuppa di lenticchie e verdure",
+       "minuti": 40,
+       "tag": [
+        "legumi"
+       ],
+       "ingredienti": [
+        {
+         "nome": "lenticchie secche",
+         "quantita": 85,
+         "unita": "g",
+         "reparto": "Dispensa",
+         "costo": 0.34
+        },
+        {
+         "nome": "verdure miste",
+         "quantita": 350,
+         "unita": "g",
+         "reparto": "Frutta e verdura",
+         "costo": 1.05
+        },
+        {
+         "nome": "pane integrale",
+         "quantita": 70,
+         "unita": "g",
+         "reparto": "Panetteria",
+         "costo": 0.28
+        },
+        {
+         "nome": "olio extravergine",
+         "quantita": 15,
+         "unita": "ml",
+         "reparto": "Dispensa",
+         "costo": 0.14
+        }
+       ],
+       "kcal": 676,
+       "proteine": 33,
+       "carboidrati": 90,
+       "grassi": 19
+      }
+     ]
+    },
+    {
+     "giorno": "venerdì",
+     "data": "2026-12-11",
+     "pasti": [
+      {
+       "tipo": "colazione",
+       "piatto": "Yogurt greco, banana e avena",
+       "minuti": 5,
+       "tag": [],
+       "ingredienti": [
+        {
+         "nome": "yogurt greco 0%",
+         "quantita": 235,
+         "unita": "g",
+         "reparto": "Latticini e uova",
+         "costo": 1.06
+        },
+        {
+         "nome": "banana",
+         "quantita": 140,
+         "unita": "g",
+         "reparto": "Frutta e verdura",
+         "costo": 0.28
+        },
+        {
+         "nome": "fiocchi d'avena",
+         "quantita": 40,
+         "unita": "g",
+         "reparto": "Dispensa",
+         "costo": 0.14
+        },
+        {
+         "nome": "noci",
+         "quantita": 15,
+         "unita": "g",
+         "reparto": "Dispensa",
+         "costo": 0.21
+        }
+       ],
+       "kcal": 505,
+       "proteine": 32,
+       "carboidrati": 68,
+       "grassi": 13
+      },
+      {
+       "tipo": "spuntino",
+       "piatto": "Mandarini e noci",
+       "minuti": 2,
+       "tag": [],
+       "ingredienti": [
+        {
+         "nome": "mandarini",
+         "quantita": 280,
+         "unita": "g",
+         "reparto": "Frutta e verdura",
+         "costo": 0.62
+        },
+        {
+         "nome": "noci",
+         "quantita": 20,
+         "unita": "g",
+         "reparto": "Dispensa",
+         "costo": 0.28
+        }
+       ],
+       "kcal": 279,
+       "proteine": 5,
+       "carboidrati": 39,
+       "grassi": 14
+      },
+      {
+       "tipo": "pranzo",
+       "piatto": "Pasta integrale con ceci e finocchi",
+       "minuti": 25,
+       "tag": [
+        "legumi"
+       ],
+       "ingredienti": [
+        {
+         "nome": "pasta integrale",
+         "quantita": 110,
+         "unita": "g",
+         "reparto": "Dispensa",
+         "costo": 0.22
+        },
+        {
+         "nome": "ceci cotti",
+         "quantita": 165,
+         "unita": "g",
+         "reparto": "Dispensa",
+         "costo": 0.41
+        },
+        {
+         "nome": "finocchi",
+         "quantita": 210,
+         "unita": "g",
+         "reparto": "Frutta e verdura",
+         "costo": 0.42
+        },
+        {
+         "nome": "olio extravergine",
+         "quantita": 15,
+         "unita": "ml",
+         "reparto": "Dispensa",
+         "costo": 0.14
+        },
+        {
+         "nome": "parmigiano",
+         "quantita": 15,
+         "unita": "g",
+         "reparto": "Latticini e uova",
+         "costo": 0.3
+        }
+       ],
+       "kcal": 840,
+       "proteine": 33,
+       "carboidrati": 121,
+       "grassi": 27
+      },
+      {
+       "tipo": "cena",
+       "piatto": "Petto di pollo con spinaci e pane",
+       "minuti": 20,
+       "tag": [
+        "carne bianca"
+       ],
+       "ingredienti": [
+        {
+         "nome": "petto di pollo",
+         "quantita": 210,
+         "unita": "g",
+         "reparto": "Carne e pesce",
+         "costo": 2.0
+        },
+        {
+         "nome": "spinaci",
+         "quantita": 280,
+         "unita": "g",
+         "reparto": "Frutta e verdura",
+         "costo": 1.12
+        },
+        {
+         "nome": "pane integrale",
+         "quantita": 70,
+         "unita": "g",
+         "reparto": "Panetteria",
+         "costo": 0.28
+        },
+        {
+         "nome": "olio extravergine",
+         "quantita": 15,
+         "unita": "ml",
+         "reparto": "Dispensa",
+         "costo": 0.14
+        }
+       ],
+       "kcal": 603,
+       "proteine": 63,
+       "carboidrati": 42,
+       "grassi": 21
+      }
+     ]
+    },
+    {
+     "giorno": "sabato",
+     "data": "2026-12-12",
+     "pasti": [
+      {
+       "tipo": "colazione",
+       "piatto": "Pane integrale, ricotta e marmellata",
+       "minuti": 5,
+       "tag": [],
+       "ingredienti": [
+        {
+         "nome": "pane integrale",
+         "quantita": 85,
+         "unita": "g",
+         "reparto": "Panetteria",
+         "costo": 0.34
+        },
+        {
+         "nome": "ricotta",
+         "quantita": 85,
+         "unita": "g",
+         "reparto": "Latticini e uova",
+         "costo": 0.59
+        },
+        {
+         "nome": "marmellata",
+         "quantita": 30,
+         "unita": "g",
+         "reparto": "Dispensa",
+         "costo": 0.18
+        },
+        {
+         "nome": "arancia",
+         "quantita": 210,
+         "unita": "g",
+         "reparto": "Frutta e verdura",
+         "costo": 0.38
+        }
+       ],
+       "kcal": 510,
+       "proteine": 17,
+       "carboidrati": 84,
+       "grassi": 12
+      },
+      {
+       "tipo": "spuntino",
+       "piatto": "Mandarini e noci",
+       "minuti": 2,
+       "tag": [],
+       "ingredienti": [
+        {
+         "nome": "mandarini",
+         "quantita": 280,
+         "unita": "g",
+         "reparto": "Frutta e verdura",
+         "costo": 0.62
+        },
+        {
+         "nome": "noci",
+         "quantita": 20,
+         "unita": "g",
+         "reparto": "Dispensa",
+         "costo": 0.28
+        }
+       ],
+       "kcal": 279,
+       "proteine": 5,
+       "carboidrati": 39,
+       "grassi": 14
+      },
+      {
+       "tipo": "pranzo",
+       "piatto": "Pasta al pomodoro con spinaci",
+       "minuti": 20,
+       "tag": [],
+       "ingredienti": [
+        {
+         "nome": "pasta integrale",
+         "quantita": 110,
+         "unita": "g",
+         "reparto": "Dispensa",
+         "costo": 0.22
+        },
+        {
+         "nome": "pomodori",
+         "quantita": 210,
+         "unita": "g",
+         "reparto": "Frutta e verdura",
+         "costo": 0.63
+        },
+        {
+         "nome": "spinaci",
+         "quantita": 140,
+         "unita": "g",
+         "reparto": "Frutta e verdura",
+         "costo": 0.56
+        },
+        {
+         "nome": "olio extravergine",
+         "quantita": 15,
+         "unita": "ml",
+         "reparto": "Dispensa",
+         "costo": 0.14
+        },
+        {
+         "nome": "parmigiano",
+         "quantita": 15,
+         "unita": "g",
+         "reparto": "Latticini e uova",
+         "costo": 0.3
+        }
+       ],
+       "kcal": 646,
+       "proteine": 25,
+       "carboidrati": 90,
+       "grassi": 23
+      },
+      {
+       "tipo": "cena",
+       "piatto": "Salmone con finocchi e patate",
+       "minuti": 30,
+       "tag": [
+        "pesce"
+       ],
+       "ingredienti": [
+        {
+         "nome": "salmone",
+         "quantita": 180,
+         "unita": "g",
+         "reparto": "Carne e pesce",
+         "costo": 3.42
+        },
+        {
+         "nome": "finocchi",
+         "quantita": 280,
+         "unita": "g",
+         "reparto": "Frutta e verdura",
+         "costo": 0.56
+        },
+        {
+         "nome": "patate",
+         "quantita": 210,
+         "unita": "g",
+         "reparto": "Frutta e verdura",
+         "costo": 0.25
+        },
+        {
+         "nome": "olio extravergine",
+         "quantita": 10,
+         "unita": "ml",
+         "reparto": "Dispensa",
+         "costo": 0.09
+        }
+       ],
+       "kcal": 697,
+       "proteine": 44,
+       "carboidrati": 55,
+       "grassi": 34
+      }
+     ]
+    },
+    {
+     "giorno": "domenica",
+     "data": "2026-12-13",
+     "pasti": [
+      {
+       "tipo": "colazione",
+       "piatto": "Uova strapazzate con pane integrale",
+       "minuti": 10,
+       "tag": [
+        "uova"
+       ],
+       "ingredienti": [
+        {
+         "nome": "uova",
+         "quantita": 140,
+         "unita": "g",
+         "reparto": "Latticini e uova",
+         "costo": 0.7
+        },
+        {
+         "nome": "pane integrale",
+         "quantita": 70,
+         "unita": "g",
+         "reparto": "Panetteria",
+         "costo": 0.28
+        },
+        {
+         "nome": "pomodori",
+         "quantita": 140,
+         "unita": "g",
+         "reparto": "Frutta e verdura",
+         "costo": 0.42
+        }
+       ],
+       "kcal": 400,
+       "proteine": 25,
+       "carboidrati": 38,
+       "grassi": 16
+      },
+      {
+       "tipo": "spuntino",
+       "piatto": "Mandarini e noci",
+       "minuti": 2,
+       "tag": [],
+       "ingredienti": [
+        {
+         "nome": "mandarini",
+         "quantita": 280,
+         "unita": "g",
+         "reparto": "Frutta e verdura",
+         "costo": 0.62
+        },
+        {
+         "nome": "noci",
+         "quantita": 20,
+         "unita": "g",
+         "reparto": "Dispensa",
+         "costo": 0.28
+        }
+       ],
+       "kcal": 279,
+       "proteine": 5,
+       "carboidrati": 39,
+       "grassi": 14
+      },
+      {
+       "tipo": "pranzo",
+       "piatto": "Riso con zucca e lenticchie",
+       "minuti": 35,
+       "tag": [
+        "legumi"
+       ],
+       "ingredienti": [
+        {
+         "nome": "riso",
+         "quantita": 100,
+         "unita": "g",
+         "reparto": "Dispensa",
+         "costo": 0.25
+        },
+        {
+         "nome": "lenticchie secche",
+         "quantita": 55,
+         "unita": "g",
+         "reparto": "Dispensa",
+         "costo": 0.22
+        },
+        {
+         "nome": "zucca",
+         "quantita": 280,
+         "unita": "g",
+         "reparto": "Frutta e verdura",
+         "costo": 0.5
+        },
+        {
+         "nome": "olio extravergine",
+         "quantita": 15,
+         "unita": "ml",
+         "reparto": "Dispensa",
+         "costo": 0.14
+        }
+       ],
+       "kcal": 737,
+       "proteine": 22,
+       "carboidrati": 123,
+       "grassi": 17
+      },
+      {
+       "tipo": "cena",
+       "piatto": "Zuppa di lenticchie e verdure",
+       "minuti": 40,
+       "tag": [
+        "legumi"
+       ],
+       "ingredienti": [
+        {
+         "nome": "lenticchie secche",
+         "quantita": 85,
+         "unita": "g",
+         "reparto": "Dispensa",
+         "costo": 0.34
+        },
+        {
+         "nome": "verdure miste",
+         "quantita": 350,
+         "unita": "g",
+         "reparto": "Frutta e verdura",
+         "costo": 1.05
+        },
+        {
+         "nome": "pane integrale",
+         "quantita": 70,
+         "unita": "g",
+         "reparto": "Panetteria",
+         "costo": 0.28
+        },
+        {
+         "nome": "olio extravergine",
+         "quantita": 15,
+         "unita": "ml",
+         "reparto": "Dispensa",
+         "costo": 0.14
+        }
+       ],
+       "kcal": 676,
+       "proteine": 33,
+       "carboidrati": 90,
+       "grassi": 19
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "persona-b",
+   "nome": "Persona B",
+   "profilo": {
+    "sesso": "donna",
+    "eta": 42,
+    "peso_kg": 62,
+    "altezza_cm": 165,
+    "attivita": "leggera",
+    "obiettivo": "mantenere",
+    "alimentazione": "mediterranea",
+    "salute": [],
+    "evita": []
+   },
+   "obiettivi": {
+    "kcal": 1800,
+    "macro_g": {
+     "proteine": 81,
+     "carboidrati": 234,
+     "grassi": 60
+    }
+   },
+   "avvisi": [
+    {
+     "livello": "info",
+     "testo": "Dati di esempio: non sono i tuoi."
+    }
+   ],
+   "giorni": [
+    {
+     "giorno": "lunedì",
+     "data": "2026-12-07",
+     "pasti": [
+      {
+       "tipo": "colazione",
+       "piatto": "Porridge di avena con mela e noci",
+       "minuti": 10,
+       "tag": [],
+       "ingredienti": [
+        {
+         "nome": "fiocchi d'avena",
+         "quantita": 55,
+         "unita": "g",
+         "reparto": "Dispensa",
+         "costo": 0.19
+        },
+        {
+         "nome": "latte parzialmente scremato",
+         "quantita": 220,
+         "unita": "ml",
+         "reparto": "Latticini e uova",
+         "costo": 0.33
+        },
+        {
+         "nome": "mela",
+         "quantita": 130,
+         "unita": "g",
+         "reparto": "Frutta e verdura",
+         "costo": 0.29
+        },
+        {
+         "nome": "noci",
+         "quantita": 10,
+         "unita": "g",
+         "reparto": "Dispensa",
+         "costo": 0.14
+        }
+       ],
+       "kcal": 438,
+       "proteine": 17,
+       "carboidrati": 64,
+       "grassi": 14
+      },
+      {
+       "tipo": "spuntino",
+       "piatto": "Mandarini e noci",
+       "minuti": 2,
+       "tag": [],
+       "ingredienti": [
+        {
+         "nome": "mandarini",
+         "quantita": 220,
+         "unita": "g",
+         "reparto": "Frutta e verdura",
+         "costo": 0.48
+        },
+        {
+         "nome": "noci",
+         "quantita": 15,
+         "unita": "g",
+         "reparto": "Dispensa",
+         "costo": 0.21
+        }
+       ],
+       "kcal": 215,
+       "proteine": 4,
+       "carboidrati": 31,
+       "grassi": 10
+      },
+      {
+       "tipo": "pranzo",
+       "piatto": "Pasta integrale con ceci e finocchi",
+       "minuti": 25,
+       "tag": [
+        "legumi"
+       ],
+       "ingredienti": [
+        {
+         "nome": "pasta integrale",
+         "quantita": 85,
+         "unita": "g",
+         "reparto": "Dispensa",
+         "costo": 0.17
+        },
+        {
+         "nome": "ceci cotti",
+         "quantita": 130,
+         "unita": "g",
+         "reparto": "Dispensa",
+         "costo": 0.33
+        },
+        {
+         "nome": "finocchi",
+         "quantita": 165,
+         "unita": "g",
+         "reparto": "Frutta e verdura",
+         "costo": 0.33
+        },
+        {
+         "nome": "olio extravergine",
+         "quantita": 10,
+         "unita": "ml",
+         "reparto": "Dispensa",
+         "costo": 0.09
+        },
+        {
+         "nome": "parmigiano",
+         "quantita": 10,
+         "unita": "g",
+         "reparto": "Latticini e uova",
+         "costo": 0.2
+        }
+       ],
+       "kcal": 632,
+       "proteine": 25,
+       "carboidrati": 94,
+       "grassi": 19
+      },
+      {
+       "tipo": "cena",
+       "piatto": "Merluzzo al forno con patate e broccoli",
+       "minuti": 35,
+       "tag": [
+        "pesce"
+       ],
+       "ingredienti": [
+        {
+         "nome": "merluzzo",
+         "quantita": 195,
+         "unita": "g",
+         "reparto": "Carne e pesce",
+         "costo": 2.73
+        },
+        {
+         "nome": "patate",
+         "quantita": 220,
+         "unita": "g",
+         "reparto": "Frutta e verdura",
+         "costo": 0.26
+        },
+        {
+         "nome": "broccoli",
+         "quantita": 165,
+         "unita": "g",
+         "reparto": "Frutta e verdura",
+         "costo": 0.41
+        },
+        {
+         "nome": "olio extravergine",
+         "quantita": 10,
+         "unita": "ml",
+         "reparto": "Dispensa",
+         "costo": 0.09
+        }
+       ],
+       "kcal": 474,
+       "proteine": 44,
+       "carboidrati": 49,
+       "grassi": 12
+      }
+     ]
+    },
+    {
+     "giorno": "martedì",
+     "data": "2026-12-08",
+     "pasti": [
+      {
+       "tipo": "colazione",
+       "piatto": "Yogurt greco, banana e avena",
+       "minuti": 5,
+       "tag": [],
+       "ingredienti": [
+        {
+         "nome": "yogurt greco 0%",
+         "quantita": 185,
+         "unita": "g",
+         "reparto": "Latticini e uova",
+         "costo": 0.83
+        },
+        {
+         "nome": "banana",
+         "quantita": 110,
+         "unita": "g",
+         "reparto": "Frutta e verdura",
+         "costo": 0.22
+        },
+        {
+         "nome": "fiocchi d'avena",
+         "quantita": 35,
+         "unita": "g",
+         "reparto": "Dispensa",
+         "costo": 0.12
+        },
+        {
+         "nome": "noci",
+         "quantita": 10,
+         "unita": "g",
+         "reparto": "Dispensa",
+         "costo": 0.14
+        }
+       ],
+       "kcal": 398,
+       "proteine": 26,
+       "carboidrati": 55,
+       "grassi": 10
+      },
+      {
+       "tipo": "spuntino",
+       "piatto": "Mandarini e noci",
+       "minuti": 2,
+       "tag": [],
+       "ingredienti": [
+        {
+         "nome": "mandarini",
+         "quantita": 220,
+         "unita": "g",
+         "reparto": "Frutta e verdura",
+         "costo": 0.48
+        },
+        {
+         "nome": "noci",
+         "quantita": 15,
+         "unita": "g",
+         "reparto": "Dispensa",
+         "costo": 0.21
+        }
+       ],
+       "kcal": 215,
+       "proteine": 4,
+       "carboidrati": 31,
+       "grassi": 10
+      },
+      {
+       "tipo": "pranzo",
+       "piatto": "Pasta al pomodoro con spinaci",
+       "minuti": 20,
+       "tag": [],
+       "ingredienti": [
+        {
+         "nome": "pasta integrale",
+         "quantita": 85,
+         "unita": "g",
+         "reparto": "Dispensa",
+         "costo": 0.17
+        },
+        {
+         "nome": "pomodori",
+         "quantita": 165,
+         "unita": "g",
+         "reparto": "Frutta e verdura",
+         "costo": 0.49
+        },
+        {
+         "nome": "spinaci",
+         "quantita": 110,
+         "unita": "g",
+         "reparto": "Frutta e verdura",
+         "costo": 0.44
+        },
+        {
+         "nome": "olio extravergine",
+         "quantita": 10,
+         "unita": "ml",
+         "reparto": "Dispensa",
+         "costo": 0.09
+        },
+        {
+         "nome": "parmigiano",
+         "quantita": 10,
+         "unita": "g",
+         "reparto": "Latticini e uova",
+         "costo": 0.2
+        }
+       ],
+       "kcal": 480,
+       "proteine": 19,
+       "carboidrati": 70,
+       "grassi": 16
+      },
+      {
+       "tipo": "cena",
+       "piatto": "Petto di pollo con spinaci e pane",
+       "minuti": 20,
+       "tag": [
+        "carne bianca"
+       ],
+       "ingredienti": [
+        {
+         "nome": "petto di pollo",
+         "quantita": 165,
+         "unita": "g",
+         "reparto": "Carne e pesce",
+         "costo": 1.57
+        },
+        {
+         "nome": "spinaci",
+         "quantita": 220,
+         "unita": "g",
+         "reparto": "Frutta e verdura",
+         "costo": 0.88
+        },
+        {
+         "nome": "pane integrale",
+         "quantita": 55,
+         "unita": "g",
+         "reparto": "Panetteria",
+         "costo": 0.22
+        },
+        {
+         "nome": "olio extravergine",
+         "quantita": 10,
+         "unita": "ml",
+         "reparto": "Dispensa",
+         "costo": 0.09
+        }
+       ],
+       "kcal": 458,
+       "proteine": 49,
+       "carboidrati": 33,
+       "grassi": 15
+      }
+     ]
+    },
+    {
+     "giorno": "mercoledì",
+     "data": "2026-12-09",
+     "pasti": [
+      {
+       "tipo": "colazione",
+       "piatto": "Pane integrale, ricotta e marmellata",
+       "minuti": 5,
+       "tag": [],
+       "ingredienti": [
+        {
+         "nome": "pane integrale",
+         "quantita": 65,
+         "unita": "g",
+         "reparto": "Panetteria",
+         "costo": 0.26
+        },
+        {
+         "nome": "ricotta",
+         "quantita": 65,
+         "unita": "g",
+         "reparto": "Latticini e uova",
+         "costo": 0.46
+        },
+        {
+         "nome": "marmellata",
+         "quantita": 20,
+         "unita": "g",
+         "reparto": "Dispensa",
+         "costo": 0.12
+        },
+        {
+         "nome": "arancia",
+         "quantita": 165,
+         "unita": "g",
+         "reparto": "Frutta e verdura",
+         "costo": 0.3
+        }
+       ],
+       "kcal": 385,
+       "proteine": 13,
+       "carboidrati": 63,
+       "grassi": 9
+      },
+      {
+       "tipo": "spuntino",
+       "piatto": "Mandarini e noci",
+       "minuti": 2,
+       "tag": [],
+       "ingredienti": [
+        {
+         "nome": "mandarini",
+         "quantita": 220,
+         "unita": "g",
+         "reparto": "Frutta e verdura",
+         "costo": 0.48
+        },
+        {
+         "nome": "noci",
+         "quantita": 15,
+         "unita": "g",
+         "reparto": "Dispensa",
+         "costo": 0.21
+        }
+       ],
+       "kcal": 215,
+       "proteine": 4,
+       "carboidrati": 31,
+       "grassi": 10
+      },
+      {
+       "tipo": "pranzo",
+       "piatto": "Riso con zucca e lenticchie",
+       "minuti": 35,
+       "tag": [
+        "legumi"
+       ],
+       "ingredienti": [
+        {
+         "nome": "riso",
+         "quantita": 75,
+         "unita": "g",
+         "reparto": "Dispensa",
+         "costo": 0.19
+        },
+        {
+         "nome": "lenticchie secche",
+         "quantita": 45,
+         "unita": "g",
+         "reparto": "Dispensa",
+         "costo": 0.18
+        },
+        {
+         "nome": "zucca",
+         "quantita": 220,
+         "unita": "g",
+         "reparto": "Frutta e verdura",
+         "costo": 0.4
+        },
+        {
+         "nome": "olio extravergine",
+         "quantita": 10,
+         "unita": "ml",
+         "reparto": "Dispensa",
+         "costo": 0.09
+        }
+       ],
+       "kcal": 557,
+       "proteine": 18,
+       "carboidrati": 95,
+       "grassi": 11
+      },
+      {
+       "tipo": "cena",
+       "piatto": "Frittata di verdure con pane",
+       "minuti": 20,
+       "tag": [
+        "uova"
+       ],
+       "ingredienti": [
+        {
+         "nome": "uova",
+         "quantita": 165,
+         "unita": "g",
+         "reparto": "Latticini e uova",
+         "costo": 0.82
+        },
+        {
+         "nome": "verdure miste",
+         "quantita": 220,
+         "unita": "g",
+         "reparto": "Frutta e verdura",
+         "costo": 0.66
+        },
+        {
+         "nome": "parmigiano",
+         "quantita": 10,
+         "unita": "g",
+         "reparto": "Latticini e uova",
+         "costo": 0.2
+        },
+        {
+         "nome": "olio extravergine",
+         "quantita": 10,
+         "unita": "ml",
+         "reparto": "Dispensa",
+         "costo": 0.09
+        },
+        {
+         "nome": "pane integrale",
+         "quantita": 45,
+         "unita": "g",
+         "reparto": "Panetteria",
+         "costo": 0.18
+        }
+       ],
+       "kcal": 531,
+       "proteine": 33,
+       "carboidrati": 30,
+       "grassi": 30
+      }
+     ]
+    },
+    {
+     "giorno": "giovedì",
+     "data": "2026-12-10",
+     "pasti": [
+      {
+       "tipo": "colazione",
+       "piatto": "Porridge di avena con mela e noci",
+       "minuti": 10,
+       "tag": [],
+       "ingredienti": [
+        {
+         "nome": "fiocchi d'avena",
+         "quantita": 55,
+         "unita": "g",
+         "reparto": "Dispensa",
+         "costo": 0.19
+        },
+        {
+         "nome": "latte parzialmente scremato",
+         "quantita": 220,
+         "unita": "ml",
+         "reparto": "Latticini e uova",
+         "costo": 0.33
+        },
+        {
+         "nome": "mela",
+         "quantita": 130,
+         "unita": "g",
+         "reparto": "Frutta e verdura",
+         "costo": 0.29
+        },
+        {
+         "nome": "noci",
+         "quantita": 10,
+         "unita": "g",
+         "reparto": "Dispensa",
+         "costo": 0.14
+        }
+       ],
+       "kcal": 438,
+       "proteine": 17,
+       "carboidrati": 64,
+       "grassi": 14
+      },
+      {
+       "tipo": "spuntino",
+       "piatto": "Mandarini e noci",
+       "minuti": 2,
+       "tag": [],
+       "ingredienti": [
+        {
+         "nome": "mandarini",
+         "quantita": 220,
+         "unita": "g",
+         "reparto": "Frutta e verdura",
+         "costo": 0.48
+        },
+        {
+         "nome": "noci",
+         "quantita": 15,
+         "unita": "g",
+         "reparto": "Dispensa",
+         "costo": 0.21
+        }
+       ],
+       "kcal": 215,
+       "proteine": 4,
+       "carboidrati": 31,
+       "grassi": 10
+      },
+      {
+       "tipo": "pranzo",
+       "piatto": "Insalata di riso, tonno e verdure",
+       "minuti": 20,
+       "tag": [
+        "pesce"
+       ],
+       "ingredienti": [
+        {
+         "nome": "riso",
+         "quantita": 75,
+         "unita": "g",
+         "reparto": "Dispensa",
+         "costo": 0.19
+        },
+        {
+         "nome": "tonno al naturale",
+         "quantita": 85,
+         "unita": "g",
+         "reparto": "Carne e pesce",
+         "costo": 1.19
+        },
+        {
+         "nome": "pomodori",
+         "quantita": 110,
+         "unita": "g",
+         "reparto": "Frutta e verdura",
+         "costo": 0.33
+        },
+        {
+         "nome": "carote",
+         "quantita": 85,
+         "unita": "g",
+         "reparto": "Frutta e verdura",
+         "costo": 0.12
+        },
+        {
+         "nome": "olio extravergine",
+         "quantita": 10,
+         "unita": "ml",
+         "reparto": "Dispensa",
+         "costo": 0.09
+        }
+       ],
+       "kcal": 499,
+       "proteine": 28,
+       "carboidrati": 71,
+       "grassi": 12
+      },
+      {
+       "tipo": "cena",
+       "piatto": "Zuppa di lenticchie e verdure",
+       "minuti": 40,
+       "tag": [
+        "legumi"
+       ],
+       "ingredienti": [
+        {
+         "nome": "lenticchie secche",
+         "quantita": 65,
+         "unita": "g",
+         "reparto": "Dispensa",
+         "costo": 0.26
+        },
+        {
+         "nome": "verdure miste",
+         "quantita": 275,
+         "unita": "g",
+         "reparto": "Frutta e verdura",
+         "costo": 0.82
+        },
+        {
+         "nome": "pane integrale",
+         "quantita": 55,
+         "unita": "g",
+         "reparto": "Panetteria",
+         "costo": 0.22
+        },
+        {
+         "nome": "olio extravergine",
+         "quantita": 10,
+         "unita": "ml",
+         "reparto": "Dispensa",
+         "costo": 0.09
+        }
+       ],
+       "kcal": 509,
+       "proteine": 25,
+       "carboidrati": 70,
+       "grassi": 13
+      }
+     ]
+    },
+    {
+     "giorno": "venerdì",
+     "data": "2026-12-11",
+     "pasti": [
+      {
+       "tipo": "colazione",
+       "piatto": "Yogurt greco, banana e avena",
+       "minuti": 5,
+       "tag": [],
+       "ingredienti": [
+        {
+         "nome": "yogurt greco 0%",
+         "quantita": 185,
+         "unita": "g",
+         "reparto": "Latticini e uova",
+         "costo": 0.83
+        },
+        {
+         "nome": "banana",
+         "quantita": 110,
+         "unita": "g",
+         "reparto": "Frutta e verdura",
+         "costo": 0.22
+        },
+        {
+         "nome": "fiocchi d'avena",
+         "quantita": 35,
+         "unita": "g",
+         "reparto": "Dispensa",
+         "costo": 0.12
+        },
+        {
+         "nome": "noci",
+         "quantita": 10,
+         "unita": "g",
+         "reparto": "Dispensa",
+         "costo": 0.14
+        }
+       ],
+       "kcal": 398,
+       "proteine": 26,
+       "carboidrati": 55,
+       "grassi": 10
+      },
+      {
+       "tipo": "spuntino",
+       "piatto": "Mandarini e noci",
+       "minuti": 2,
+       "tag": [],
+       "ingredienti": [
+        {
+         "nome": "mandarini",
+         "quantita": 220,
+         "unita": "g",
+         "reparto": "Frutta e verdura",
+         "costo": 0.48
+        },
+        {
+         "nome": "noci",
+         "quantita": 15,
+         "unita": "g",
+         "reparto": "Dispensa",
+         "costo": 0.21
+        }
+       ],
+       "kcal": 215,
+       "proteine": 4,
+       "carboidrati": 31,
+       "grassi": 10
+      },
+      {
+       "tipo": "pranzo",
+       "piatto": "Pasta integrale con ceci e finocchi",
+       "minuti": 25,
+       "tag": [
+        "legumi"
+       ],
+       "ingredienti": [
+        {
+         "nome": "pasta integrale",
+         "quantita": 85,
+         "unita": "g",
+         "reparto": "Dispensa",
+         "costo": 0.17
+        },
+        {
+         "nome": "ceci cotti",
+         "quantita": 130,
+         "unita": "g",
+         "reparto": "Dispensa",
+         "costo": 0.33
+        },
+        {
+         "nome": "finocchi",
+         "quantita": 165,
+         "unita": "g",
+         "reparto": "Frutta e verdura",
+         "costo": 0.33
+        },
+        {
+         "nome": "olio extravergine",
+         "quantita": 10,
+         "unita": "ml",
+         "reparto": "Dispensa",
+         "costo": 0.09
+        },
+        {
+         "nome": "parmigiano",
+         "quantita": 10,
+         "unita": "g",
+         "reparto": "Latticini e uova",
+         "costo": 0.2
+        }
+       ],
+       "kcal": 632,
+       "proteine": 25,
+       "carboidrati": 94,
+       "grassi": 19
+      },
+      {
+       "tipo": "cena",
+       "piatto": "Petto di pollo con spinaci e pane",
+       "minuti": 20,
+       "tag": [
+        "carne bianca"
+       ],
+       "ingredienti": [
+        {
+         "nome": "petto di pollo",
+         "quantita": 165,
+         "unita": "g",
+         "reparto": "Carne e pesce",
+         "costo": 1.57
+        },
+        {
+         "nome": "spinaci",
+         "quantita": 220,
+         "unita": "g",
+         "reparto": "Frutta e verdura",
+         "costo": 0.88
+        },
+        {
+         "nome": "pane integrale",
+         "quantita": 55,
+         "unita": "g",
+         "reparto": "Panetteria",
+         "costo": 0.22
+        },
+        {
+         "nome": "olio extravergine",
+         "quantita": 10,
+         "unita": "ml",
+         "reparto": "Dispensa",
+         "costo": 0.09
+        }
+       ],
+       "kcal": 458,
+       "proteine": 49,
+       "carboidrati": 33,
+       "grassi": 15
+      }
+     ]
+    },
+    {
+     "giorno": "sabato",
+     "data": "2026-12-12",
+     "pasti": [
+      {
+       "tipo": "colazione",
+       "piatto": "Pane integrale, ricotta e marmellata",
+       "minuti": 5,
+       "tag": [],
+       "ingredienti": [
+        {
+         "nome": "pane integrale",
+         "quantita": 65,
+         "unita": "g",
+         "reparto": "Panetteria",
+         "costo": 0.26
+        },
+        {
+         "nome": "ricotta",
+         "quantita": 65,
+         "unita": "g",
+         "reparto": "Latticini e uova",
+         "costo": 0.46
+        },
+        {
+         "nome": "marmellata",
+         "quantita": 20,
+         "unita": "g",
+         "reparto": "Dispensa",
+         "costo": 0.12
+        },
+        {
+         "nome": "arancia",
+         "quantita": 165,
+         "unita": "g",
+         "reparto": "Frutta e verdura",
+         "costo": 0.3
+        }
+       ],
+       "kcal": 385,
+       "proteine": 13,
+       "carboidrati": 63,
+       "grassi": 9
+      },
+      {
+       "tipo": "spuntino",
+       "piatto": "Mandarini e noci",
+       "minuti": 2,
+       "tag": [],
+       "ingredienti": [
+        {
+         "nome": "mandarini",
+         "quantita": 220,
+         "unita": "g",
+         "reparto": "Frutta e verdura",
+         "costo": 0.48
+        },
+        {
+         "nome": "noci",
+         "quantita": 15,
+         "unita": "g",
+         "reparto": "Dispensa",
+         "costo": 0.21
+        }
+       ],
+       "kcal": 215,
+       "proteine": 4,
+       "carboidrati": 31,
+       "grassi": 10
+      },
+      {
+       "tipo": "pranzo",
+       "piatto": "Pasta al pomodoro con spinaci",
+       "minuti": 20,
+       "tag": [],
+       "ingredienti": [
+        {
+         "nome": "pasta integrale",
+         "quantita": 85,
+         "unita": "g",
+         "reparto": "Dispensa",
+         "costo": 0.17
+        },
+        {
+         "nome": "pomodori",
+         "quantita": 165,
+         "unita": "g",
+         "reparto": "Frutta e verdura",
+         "costo": 0.49
+        },
+        {
+         "nome": "spinaci",
+         "quantita": 110,
+         "unita": "g",
+         "reparto": "Frutta e verdura",
+         "costo": 0.44
+        },
+        {
+         "nome": "olio extravergine",
+         "quantita": 10,
+         "unita": "ml",
+         "reparto": "Dispensa",
+         "costo": 0.09
+        },
+        {
+         "nome": "parmigiano",
+         "quantita": 10,
+         "unita": "g",
+         "reparto": "Latticini e uova",
+         "costo": 0.2
+        }
+       ],
+       "kcal": 480,
+       "proteine": 19,
+       "carboidrati": 70,
+       "grassi": 16
+      },
+      {
+       "tipo": "cena",
+       "piatto": "Salmone con finocchi e patate",
+       "minuti": 30,
+       "tag": [
+        "pesce"
+       ],
+       "ingredienti": [
+        {
+         "nome": "salmone",
+         "quantita": 140,
+         "unita": "g",
+         "reparto": "Carne e pesce",
+         "costo": 2.66
+        },
+        {
+         "nome": "finocchi",
+         "quantita": 220,
+         "unita": "g",
+         "reparto": "Frutta e verdura",
+         "costo": 0.44
+        },
+        {
+         "nome": "patate",
+         "quantita": 165,
+         "unita": "g",
+         "reparto": "Frutta e verdura",
+         "costo": 0.2
+        },
+        {
+         "nome": "olio extravergine",
+         "quantita": 10,
+         "unita": "ml",
+         "reparto": "Dispensa",
+         "costo": 0.09
+        }
+       ],
+       "kcal": 564,
+       "proteine": 34,
+       "carboidrati": 43,
+       "grassi": 29
+      }
+     ]
+    },
+    {
+     "giorno": "domenica",
+     "data": "2026-12-13",
+     "pasti": [
+      {
+       "tipo": "colazione",
+       "piatto": "Uova strapazzate con pane integrale",
+       "minuti": 10,
+       "tag": [
+        "uova"
+       ],
+       "ingredienti": [
+        {
+         "nome": "uova",
+         "quantita": 110,
+         "unita": "g",
+         "reparto": "Latticini e uova",
+         "costo": 0.55
+        },
+        {
+         "nome": "pane integrale",
+         "quantita": 55,
+         "unita": "g",
+         "reparto": "Panetteria",
+         "costo": 0.22
+        },
+        {
+         "nome": "pomodori",
+         "quantita": 110,
+         "unita": "g",
+         "reparto": "Frutta e verdura",
+         "costo": 0.33
+        }
+       ],
+       "kcal": 315,
+       "proteine": 20,
+       "carboidrati": 30,
+       "grassi": 12
+      },
+      {
+       "tipo": "spuntino",
+       "piatto": "Mandarini e noci",
+       "minuti": 2,
+       "tag": [],
+       "ingredienti": [
+        {
+         "nome": "mandarini",
+         "quantita": 220,
+         "unita": "g",
+         "reparto": "Frutta e verdura",
+         "costo": 0.48
+        },
+        {
+         "nome": "noci",
+         "quantita": 15,
+         "unita": "g",
+         "reparto": "Dispensa",
+         "costo": 0.21
+        }
+       ],
+       "kcal": 215,
+       "proteine": 4,
+       "carboidrati": 31,
+       "grassi": 10
+      },
+      {
+       "tipo": "pranzo",
+       "piatto": "Riso con zucca e lenticchie",
+       "minuti": 35,
+       "tag": [
+        "legumi"
+       ],
+       "ingredienti": [
+        {
+         "nome": "riso",
+         "quantita": 75,
+         "unita": "g",
+         "reparto": "Dispensa",
+         "costo": 0.19
+        },
+        {
+         "nome": "lenticchie secche",
+         "quantita": 45,
+         "unita": "g",
+         "reparto": "Dispensa",
+         "costo": 0.18
+        },
+        {
+         "nome": "zucca",
+         "quantita": 220,
+         "unita": "g",
+         "reparto": "Frutta e verdura",
+         "costo": 0.4
+        },
+        {
+         "nome": "olio extravergine",
+         "quantita": 10,
+         "unita": "ml",
+         "reparto": "Dispensa",
+         "costo": 0.09
+        }
+       ],
+       "kcal": 557,
+       "proteine": 18,
+       "carboidrati": 95,
+       "grassi": 11
+      },
+      {
+       "tipo": "cena",
+       "piatto": "Zuppa di lenticchie e verdure",
+       "minuti": 40,
+       "tag": [
+        "legumi"
+       ],
+       "ingredienti": [
+        {
+         "nome": "lenticchie secche",
+         "quantita": 65,
+         "unita": "g",
+         "reparto": "Dispensa",
+         "costo": 0.26
+        },
+        {
+         "nome": "verdure miste",
+         "quantita": 275,
+         "unita": "g",
+         "reparto": "Frutta e verdura",
+         "costo": 0.82
+        },
+        {
+         "nome": "pane integrale",
+         "quantita": 55,
+         "unita": "g",
+         "reparto": "Panetteria",
+         "costo": 0.22
+        },
+        {
+         "nome": "olio extravergine",
+         "quantita": 10,
+         "unita": "ml",
+         "reparto": "Dispensa",
+         "costo": 0.09
+        }
+       ],
+       "kcal": 509,
+       "proteine": 25,
+       "carboidrati": 70,
+       "grassi": 13
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "spesa": [
+  {
+   "nome": "merluzzo",
+   "quantita": 445,
+   "unita": "g",
+   "reparto": "Carne e pesce",
+   "costo": 6.23
+  },
+  {
+   "nome": "petto di pollo",
+   "quantita": 750,
+   "unita": "g",
+   "reparto": "Carne e pesce",
+   "costo": 7.14
+  },
+  {
+   "nome": "salmone",
+   "quantita": 320,
+   "unita": "g",
+   "reparto": "Carne e pesce",
+   "costo": 6.08
+  },
+  {
+   "nome": "tonno al naturale",
+   "quantita": 195,
+   "unita": "g",
+   "reparto": "Carne e pesce",
+   "costo": 2.73
+  },
+  {
+   "nome": "ceci cotti",
+   "quantita": 590,
+   "unita": "g",
+   "reparto": "Dispensa",
+   "costo": 1.48
+  },
+  {
+   "nome": "fiocchi d'avena",
+   "quantita": 400,
+   "unita": "g",
+   "reparto": "Dispensa",
+   "costo": 1.38
+  },
+  {
+   "nome": "lenticchie secche",
+   "quantita": 500,
+   "unita": "g",
+   "reparto": "Dispensa",
+   "costo": 2.0
+  },
+  {
+   "nome": "marmellata",
+   "quantita": 100,
+   "unita": "g",
+   "reparto": "Dispensa",
+   "costo": 0.6
+  },
+  {
+   "nome": "noci",
+   "quantita": 345,
+   "unita": "g",
+   "reparto": "Dispensa",
+   "costo": 4.83
+  },
+  {
+   "nome": "olio extravergine",
+   "quantita": 340,
+   "unita": "ml",
+   "reparto": "Dispensa",
+   "costo": 3.12
+  },
+  {
+   "nome": "pasta integrale",
+   "quantita": 780,
+   "unita": "g",
+   "reparto": "Dispensa",
+   "costo": 1.56
+  },
+  {
+   "nome": "riso",
+   "quantita": 525,
+   "unita": "g",
+   "reparto": "Dispensa",
+   "costo": 1.32
+  },
+  {
+   "nome": "arancia",
+   "quantita": 750,
+   "unita": "g",
+   "reparto": "Frutta e verdura",
+   "costo": 1.36
+  },
+  {
+   "nome": "banana",
+   "quantita": 500,
+   "unita": "g",
+   "reparto": "Frutta e verdura",
+   "costo": 1.0
+  },
+  {
+   "nome": "broccoli",
+   "quantita": 375,
+   "unita": "g",
+   "reparto": "Frutta e verdura",
+   "costo": 0.94
+  },
+  {
+   "nome": "carote",
+   "quantita": 195,
+   "unita": "g",
+   "reparto": "Frutta e verdura",
+   "costo": 0.27
+  },
+  {
+   "nome": "finocchi",
+   "quantita": 1250,
+   "unita": "g",
+   "reparto": "Frutta e verdura",
+   "costo": 2.5
+  },
+  {
+   "nome": "mandarini",
+   "quantita": 3500,
+   "unita": "g",
+   "reparto": "Frutta e verdura",
+   "costo": 7.7
+  },
+  {
+   "nome": "mela",
+   "quantita": 590,
+   "unita": "g",
+   "reparto": "Frutta e verdura",
+   "costo": 1.3
+  },
+  {
+   "nome": "patate",
+   "quantita": 875,
+   "unita": "g",
+   "reparto": "Frutta e verdura",
+   "costo": 1.05
+  },
+  {
+   "nome": "pomodori",
+   "quantita": 1250,
+   "unita": "g",
+   "reparto": "Frutta e verdura",
+   "costo": 3.74
+  },
+  {
+   "nome": "spinaci",
+   "quantita": 1500,
+   "unita": "g",
+   "reparto": "Frutta e verdura",
+   "costo": 6.0
+  },
+  {
+   "nome": "verdure miste",
+   "quantita": 1750,
+   "unita": "g",
+   "reparto": "Frutta e verdura",
+   "costo": 5.24
+  },
+  {
+   "nome": "zucca",
+   "quantita": 1000,
+   "unita": "g",
+   "reparto": "Frutta e verdura",
+   "costo": 1.8
+  },
+  {
+   "nome": "latte parzialmente scremato",
+   "quantita": 1000,
+   "unita": "ml",
+   "reparto": "Latticini e uova",
+   "costo": 1.5
+  },
+  {
+   "nome": "parmigiano",
+   "quantita": 125,
+   "unita": "g",
+   "reparto": "Latticini e uova",
+   "costo": 2.5
+  },
+  {
+   "nome": "ricotta",
+   "quantita": 300,
+   "unita": "g",
+   "reparto": "Latticini e uova",
+   "costo": 2.1
+  },
+  {
+   "nome": "uova",
+   "quantita": 625,
+   "unita": "g",
+   "reparto": "Latticini e uova",
+   "costo": 3.12
+  },
+  {
+   "nome": "yogurt greco 0%",
+   "quantita": 840,
+   "unita": "g",
+   "reparto": "Latticini e uova",
+   "costo": 3.78
+  },
+  {
+   "nome": "pane integrale",
+   "quantita": 1025,
+   "unita": "g",
+   "reparto": "Panetteria",
+   "costo": 4.1
+  }
+ ]
+}

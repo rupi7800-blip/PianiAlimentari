@@ -1,0 +1,22 @@
+{
+ "piani": [
+  {
+   "id": "esempio-settimana",
+   "titolo": "Settimana di esempio",
+   "dal": "2026-12-07",
+   "al": "2026-12-13",
+   "esempio": true,
+   "persone": [
+    "Persona A",
+    "Persona B"
+   ],
+   "costo_stimato": 88.47,
+   "file": "dati/piani/esempio-settimana.json",
+   "backup": {
+    "json": "backup/esempio-settimana.json",
+    "pdf": "backup/esempio-settimana.pdf",
+    "xlsx": "backup/esempio-settimana.xlsx"
+   }
+  }
+ ]
+}
