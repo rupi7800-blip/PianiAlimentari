@@ -1,6 +1,24 @@
 {
  "piani": [
   {
+   "id": "2026-12-14-famiglia",
+   "titolo": "Piano alimentare invernale famiglia (14-20 dicembre 2026)",
+   "dal": "2026-12-14",
+   "al": "2026-12-20",
+   "esempio": false,
+   "persone": [
+    "Roberto",
+    "Alice"
+   ],
+   "costo_stimato": 116.52,
+   "file": "dati/piani/2026-12-14-famiglia.json",
+   "backup": {
+    "json": "backup/2026-12-14-famiglia.json",
+    "pdf": "backup/2026-12-14-famiglia.pdf",
+    "xlsx": "backup/2026-12-14-famiglia.xlsx"
+   }
+  },
+  {
    "id": "esempio-settimana",
    "titolo": "Settimana di esempio",
    "dal": "2026-12-07",
