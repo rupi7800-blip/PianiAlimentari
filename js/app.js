@@ -36,21 +36,21 @@ async function avvia() {
     const scuro = getComputedStyle(document.documentElement).colorScheme === "dark";
     const t = scuro ? "chiaro" : "scuro"; document.documentElement.dataset.tema = t; salva("tema", t);
   };
+  window.addEventListener("hashchange", () => { if (location.hash.startsWith("#/") || !location.hash) disegna(); });
+  document.querySelector(".salta").addEventListener("click", e => { e.preventDefault(); $("#contenuto").focus(); });
   try { Object.assign(CFG, await json("dati/config.json")); } catch {}
   try { S.indice = await json("dati/index.json"); }
-  catch (e) { return mostra(`<div class="vuoto"><h3>Non riesco a leggere i piani</h3><p>${esc(e.message)}</p><p class="piccolo">Se apri il file direttamente dal computer, usa l'indirizzo online del sito.</p></div>`); }
+  catch (e) { S.indice = { piani: [] }; S.msg = `<div class="vuoto"><h3>Non riesco a leggere i piani</h3><p>${esc(e.message)}</p><p class="piccolo">Se apri il file direttamente dal computer, usa l'indirizzo online del sito.</p></div>`; return disegna(); }
   const lista = S.indice.piani;
-  if (!lista.length) return mostra(`<div class="vuoto"><h3>Ancora nessun piano</h3><p>Quando il progetto Claude pubblica un piano, lo trovi qui.</p></div>`);
+  if (!lista.length) { S.msg = `<div class="vuoto"><h3>Ancora nessun piano</h3><p>Caricalo dalla scheda <a href="#/carica">Carica</a>.</p></div>`; return disegna(); }
   $("#sel-piano").innerHTML = lista.map(p => `<option value="${esc(p.id)}">${esc(p.titolo)}${p.esempio ? " (esempio)" : ""}</option>`).join("");
   $("#sel-piano").onchange = e => caricaPiano(e.target.value);
   const voluto = new URLSearchParams(location.search).get("p");
   await caricaPiano(lista.find(p => p.id === voluto)?.id || lista.find(p => !p.esempio)?.id || lista[0].id);
-  window.addEventListener("hashchange", () => { if (location.hash.startsWith("#/") || !location.hash) disegna(); });
-  document.querySelector(".salta").addEventListener("click", e => { e.preventDefault(); $("#contenuto").focus(); });
 }
 async function caricaPiano(id) {
   const voce = S.indice.piani.find(p => p.id === id);
-  try { S.piano = await json(voce.file); } catch (e) { return mostra(`<div class="vuoto"><h3>Piano non leggibile</h3><p>${esc(e.message)}</p></div>`); }
+  try { S.piano = await json(voce.file); } catch (e) { S.msg = `<div class="vuoto"><h3>Piano non leggibile</h3><p>${esc(e.message)}</p></div>`; return disegna(); }
   S.voce = voce; $("#sel-piano").value = id;
   S.persona = S.piano.persone.find(p => p.id === S.persona)?.id || S.piano.persone[0]?.id;
   const oggi = oggiLocale(), g = S.piano.persone[0]?.giorni || [];
@@ -72,8 +72,12 @@ const iniz = n => n.split(/\s+/).map(x => x[0]).join("").slice(0, 2).toUpperCase
 function totaleGiorno(g) { return g.pasti.reduce((a, p) => ({ kcal: a.kcal + (p.kcal || 0), proteine: a.proteine + (p.proteine || 0), carboidrati: a.carboidrati + (p.carboidrati || 0), grassi: a.grassi + (p.grassi || 0) }), { kcal: 0, proteine: 0, carboidrati: 0, grassi: 0 }); }
 
 function disegna() {
-  if (!S.piano) return;
   const sez = sezione();
+  if (!S.piano) {  // nessun piano: la scheda Carica funziona lo stesso
+    document.querySelectorAll("#menu a").forEach(a => a.dataset.id === sez ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"));
+    $("#scelta-persona").hidden = true; $("#avviso-esempio").hidden = true;
+    return sez === "carica" ? vCarica() : mostra(S.msg || '<p class="caricamento">Carico i piani…</p>');
+  }
   document.querySelectorAll("#menu a").forEach(a => a.dataset.id === sez ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"));
   const conPersona = ["piano", "spesa", "regole"].includes(sez) && S.piano.persone.length > 1 && !(sez === "spesa" && S.scope === "famiglia");
   const sp = $("#scelta-persona"); sp.hidden = !conPersona;
@@ -200,7 +204,7 @@ const b64 = t => { const b = new TextEncoder().encode(t); let s = ""; b.forEach(
 const unb64 = t => new TextDecoder().decode(Uint8Array.from(atob(t.replace(/\s/g, "")), c => c.charCodeAt(0)));
 const attendi = ms => new Promise(r => setTimeout(r, ms));
 async function gh(metodo, percorso, corpo) {
-  const r = await fetch(`${API}/repos/${CFG.repo}/${percorso}`, { method: metodo, headers: { Authorization: "Bearer " + leggi("gh_token", ""), Accept: "application/vnd.github+json", ...(corpo ? { "Content-Type": "application/json" } : {}) }, body: corpo ? JSON.stringify(corpo) : undefined });
+  const r = await fetch(`${API}/repos/${CFG.repo}${percorso ? "/" + percorso : ""}`, { method: metodo, cache: "no-store", headers: { Authorization: "Bearer " + leggi("gh_token", ""), Accept: "application/vnd.github+json", ...(corpo ? { "Content-Type": "application/json" } : {}) }, body: corpo ? JSON.stringify(corpo) : undefined });
   const dati = r.status === 204 ? null : await r.json().catch(() => null);
   return { stato: r.status, dati };
 }
@@ -243,7 +247,7 @@ function vCarica() {
     <p class="mu">Scegli il file json preparato dall'assistente (o incollalo): il sito lo invia a GitHub, che calcola calorie e spesa, controlla il piano, crea pdf ed excel e aggiorna il sito.</p>
     <article class="scheda"><h3>1. Token di GitHub</h3>
       ${token ? `<p class="ok">Token salvato su questo dispositivo.</p><div class="azioni"><button class="tasto" id="verifica" type="button">Verifica</button><button class="tasto" id="togli" type="button">Rimuovi il token</button></div>`
-      : `<p class="mu piccolo">Serve una sola volta. Su GitHub: <b>Settings → Developer settings → Personal access tokens → Fine-grained tokens → Generate new token</b>. Scegli <b>solo questo repository</b> (${esc(CFG.repo || "")}) e il permesso <b>Contents: Read and write</b>. Il token resta solo su questo dispositivo e viene inviato solo a GitHub. Chiunque usi il tuo telefono potrebbe usarlo: scegli una scadenza breve e rimuovilo se non ti serve.</p>
+      : `<p class="mu piccolo">Serve una sola volta. Su GitHub: <b>Settings → Developer settings → Personal access tokens → Fine-grained tokens → Generate new token</b>. Scegli <b>solo questo repository</b> (${esc(CFG.repo || "")}) e il permesso <b>Contents: Read and write</b>. Il token resta solo su questo dispositivo e viene inviato solo a GitHub, ma vale per tutti i siti <code>github.io</code> del tuo account su questo browser. Chiunque usi il tuo telefono potrebbe usarlo: scegli una scadenza breve e rimuovilo se non ti serve.</p>
       <p><a class="tasto" href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">Crea il token su GitHub</a></p>
       <label class="campo">Incolla qui il token<input id="tk" type="password" autocomplete="off" placeholder="github_pat_…"></label>
       <div class="azioni"><button class="tasto pieno" id="salvatk" type="button">Salva il token</button></div>`}
@@ -251,7 +255,7 @@ function vCarica() {
     <article class="scheda"><h3>2. Il piano</h3>
       <label class="campo">Scegli uno o più file json<input id="file" type="file" accept=".json,application/json" multiple></label>
       <label class="campo">Oppure incolla il testo<textarea id="testo" rows="6" spellcheck="false" placeholder='{"id": "...", "titolo": "...", ...}'></textarea></label>
-      <div class="azioni"><button class="tasto pieno" id="invia" type="button" ${token ? "" : "disabled"}>Carica il piano</button><button class="tasto" id="ricarica" type="button">Ricarica</button></div>
+      <div class="azioni"><button class="tasto pieno" id="invia" type="button" ${token && CFG.repo ? "" : "disabled"}>Carica il piano</button><button class="tasto" id="ricarica" type="button">Ricarica</button></div>
       <div id="registro" role="log" aria-live="polite"></div></article>`);
   const esito = (t, c = "") => { const e = $("#esito-tk"); e.textContent = t; e.className = "piccolo " + c; };
   $("#salvatk")?.addEventListener("click", () => { const v = $("#tk").value.trim(); if (!v) return esito("Incolla il token.", "ko"); salva("gh_token", v); vCarica(); });
