@@ -10,7 +10,7 @@ RADICE = pathlib.Path(__file__).resolve().parent.parent
 FATTORI = {"sedentario": 1.2, "leggera": 1.375, "moderata": 1.55, "intensa": 1.725, "molto-intensa": 1.9}
 OBIETTIVO = {"dimagrire": 0.85, "mantenere": 1.0, "aumentare": 1.10}
 MACRO = {  # % calorie: proteine, carboidrati, grassi
-    "mediterranea": (18, 52, 30), "vegetariana": (16, 56, 28), "vegana": (15, 58, 27), "low-carb": (25, 35, 40),
+    "mediterranea": (18, 52, 30), "vegetariana": (16, 56, 28), "vegana": (15, 58, 27), "low carb": (25, 35, 40),
     "chetogenica": (20, 5, 75), "sportiva": (20, 55, 25), "iperproteica": (28, 42, 30)}
 STAGIONI = ("primavera", "estate", "autunno", "inverno")
 
@@ -21,15 +21,39 @@ def norm(s):
     return re.sub(r"[\s_-]+", " ", "".join(c for c in s if unicodedata.category(c) != "Mn")).strip()
 
 
-def radice(s):
-    s = norm(s)
-    return s[:-1] if len(s) > 3 and s[-1] in "aeiou" else s
-
-
 ALLERGENI = ["glutine", "lattosio", "uova", "pesce", "crostacei", "arachidi", "frutta a guscio", "soia"]
 ALTRE_SALUTE = {"diabete", "ipertensione", "colesterolo alto", "insufficienza renale"}
 SINONIMI_SALUTE = {"celiachia": "glutine", "celiaco": "glutine", "celiaca": "glutine", "uovo": "uova", "noci": "frutta a guscio", "frutta secca": "frutta a guscio", "latte": "lattosio"}
 DIETE = {"mediterranea", "vegetariana", "vegana", "low carb", "chetogenica", "sportiva", "iperproteica"}
+IRREG = {"uovo": "uova"}
+CONFUSI = {"pesce": {"pesca", "pesche"}, "pesci": {"pesca", "pesche"}, "pesca": {"pesce", "pesci"}, "pesche": {"pesce", "pesci"}}
+
+
+def canon_dieta(s):
+    n = norm(s)
+    for inizio, canone in (("vegetarian", "vegetariana"), ("vegan", "vegana"), ("chetogen", "chetogenica"), ("sportiv", "sportiva"),
+                           ("iperproteic", "iperproteica"), ("mediterran", "mediterranea")):
+        if n.startswith(inizio): return canone
+    return "low carb" if n in ("low carb", "lowcarb", "keto low carb") else ("chetogenica" if n == "keto" else n)
+
+
+def varianti(termine):
+    """Forme singolare/plurale della parola finale (uovo/uova, noce/noci, mela/mele, ...)."""
+    w = norm(termine).split(); ult = w[-1]; pre = " ".join(w[:-1]); v = {ult}
+    v |= {IRREG[ult]} if ult in IRREG else {a for a, b in IRREG.items() if b == ult}
+    if len(ult) > 3:
+        base, c = ult[:-1], ult[-1]
+        if c == "o": v.add(base + "i")
+        elif c == "a": v |= {base + "e"} | ({base + "he"} if base[-1] in "cg" else set())
+        elif c == "e": v |= {base + "i", base + "a"}
+        elif c == "i": v |= {base + "o", base + "e"}
+    v -= CONFUSI.get(ult, set())
+    return {(pre + " " + x).strip() for x in v}
+
+
+def richiama(termine, testo):
+    """True se il termine compare nel testo come parola intera (non come pezzo di un'altra parola)."""
+    return any(re.search(r"(?<!\w)" + re.escape(x) + r"(?!\w)", testo) for x in varianti(termine))
 
 
 def allergeni_da(salute):
@@ -88,7 +112,7 @@ def completa(p):
             if k is None: err.append(f"{n}: manca obiettivi.kcal e il profilo è incompleto (sesso, eta, peso_kg, altezza_cm, attivita)")
             else: ob["kcal"] = k
         if ob.get("kcal") and not ob.get("macro_g"):
-            a, c, g = MACRO.get(pr.get("alimentazione", "mediterranea"), MACRO["mediterranea"])
+            a, c, g = MACRO.get(canon_dieta(pr.get("alimentazione", "mediterranea")), MACRO["mediterranea"])
             ob["macro_g"] = {"proteine": round(ob["kcal"] * a / 400), "carboidrati": round(ob["kcal"] * c / 400), "grassi": round(ob["kcal"] * g / 900)}
         pe["avvisi"] = [a for a in pe.get("avvisi", []) if not a.get("auto")]
         cont = contatori[pe.get("id", n)] = {"avvisi": [], "stagione": set(), "tag": {}}
@@ -110,7 +134,7 @@ def completa(p):
                 pa["_eti"] = eti
         # controlli per persona
         av = cont["avvisi"]
-        salute, evita, dieta = pr.get("salute", []), pr.get("evita", []), norm(pr.get("alimentazione", ""))
+        salute, evita, dieta = pr.get("salute", []), pr.get("evita", []), canon_dieta(pr.get("alimentazione", ""))
         al_bloccati, ignote = allergeni_da(salute)
         if ignote: av.append(("attenzione", "Condizioni non riconosciute, nessun controllo automatico: " + ", ".join(ignote)))
         if dieta and dieta not in DIETE: av.append(("attenzione", f"Alimentazione «{pr.get('alimentazione')}» non riconosciuta: nessun controllo automatico"))
@@ -123,13 +147,11 @@ def completa(p):
                         if al in v.get("contiene", []): gravi.add(f"{nome} contiene {al} — {dove}")
                     if dieta in ("vegetariana", "vegana") and v["categoria"] in ("carne", "pesce"): gravi.add(f"{nome} non è compatibile con l'alimentazione {dieta} — {dove}")
                     if dieta == "vegana" and v["categoria"] in ("latticini", "uova", "animale"): gravi.add(f"{nome} non è vegano — {dove}")
-                    chiavi = " ".join(norm(x) for x in [nome, *alias, *v.get("contiene", []), *v.get("tag", []), v["categoria"]])
+                    chiavi = " | ".join(norm(x) for x in [nome, *alias, *v.get("contiene", []), *v.get("tag", []), v["categoria"]])
                     for e in evita:
-                        r = radice(e)
-                        if r and r in chiavi: gravi.add(f"{nome} contiene «{e}», che è nella lista di cosa non mangiare — {dove}")
+                        if norm(e) and richiama(e, chiavi): gravi.add(f"{nome} contiene «{e}», che è nella lista di cosa non mangiare — {dove}")
                 for e in evita:
-                    r = radice(e)
-                    if r and r in norm(pa["piatto"]): gravi.add(f"il piatto «{pa['piatto']}» richiama «{e}», nella lista di cosa non mangiare — {gg['giorno']}, {pa['tipo']}")
+                    if norm(e) and richiama(e, norm(pa["piatto"])): gravi.add(f"il piatto «{pa['piatto']}» richiama «{e}», nella lista di cosa non mangiare — {gg['giorno']}, {pa['tipo']}")
         for g_ in sorted(gravi): av.append(("grave", g_))
         if any(norm(x) == "insufficienza renale" for x in salute): av.append(("attenzione", "Insufficienza renale: proteine, sale e potassio vanno concordati con il medico."))
         if ob.get("kcal"):
