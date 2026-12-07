@@ -17,6 +17,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with: { ref: main }
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
       - run: pip install openpyxl reportlab
@@ -36,6 +37,7 @@ jobs:
           git add -A
           git diff --cached --quiet && { echo "Niente da salvare."; exit 0; }
           git commit -m "Pubblica piani da inbox"
+          git pull --rebase origin main
           git push
       - name: Aggiorna il sito
         continue-on-error: true

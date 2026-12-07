@@ -39,7 +39,7 @@
   "carote",
   "mele"
  ],
- "costo_stimato": 84.23,
+ "costo_stimato": 84.19,
  "persone": [
   {
    "id": "persona-a",
@@ -104,7 +104,7 @@
          "quantita": 280,
          "unita": "ml",
          "reparto": "Latticini e uova",
-         "costo": 0.43
+         "costo": 0.42
         },
         {
          "nome": "mela",
@@ -188,7 +188,7 @@
          "quantita": 15,
          "unita": "ml",
          "reparto": "Dispensa",
-         "costo": 0.12
+         "costo": 0.14
         },
         {
          "nome": "parmigiano",
@@ -237,7 +237,7 @@
          "quantita": 15,
          "unita": "ml",
          "reparto": "Dispensa",
-         "costo": 0.12
+         "costo": 0.14
         }
        ],
        "kcal": 614,
@@ -353,7 +353,7 @@
          "quantita": 15,
          "unita": "ml",
          "reparto": "Dispensa",
-         "costo": 0.12
+         "costo": 0.14
         },
         {
          "nome": "parmigiano",
@@ -402,7 +402,7 @@
          "quantita": 15,
          "unita": "ml",
          "reparto": "Dispensa",
-         "costo": 0.12
+         "costo": 0.14
         }
        ],
        "kcal": 592,
@@ -518,7 +518,7 @@
          "quantita": 15,
          "unita": "ml",
          "reparto": "Dispensa",
-         "costo": 0.12
+         "costo": 0.14
         }
        ],
        "kcal": 726,
@@ -560,7 +560,7 @@
          "quantita": 10,
          "unita": "ml",
          "reparto": "Dispensa",
-         "costo": 0.08
+         "costo": 0.09
         },
         {
          "nome": "pane integrale",
@@ -601,7 +601,7 @@
          "quantita": 280,
          "unita": "ml",
          "reparto": "Latticini e uova",
-         "costo": 0.43
+         "costo": 0.42
         },
         {
          "nome": "mela",
@@ -692,7 +692,7 @@
          "quantita": 15,
          "unita": "ml",
          "reparto": "Dispensa",
-         "costo": 0.12
+         "costo": 0.14
         }
        ],
        "kcal": 663,
@@ -734,7 +734,7 @@
          "quantita": 15,
          "unita": "ml",
          "reparto": "Dispensa",
-         "costo": 0.12
+         "costo": 0.14
         }
        ],
        "kcal": 665,
@@ -852,7 +852,7 @@
          "quantita": 15,
          "unita": "ml",
          "reparto": "Dispensa",
-         "costo": 0.12
+         "costo": 0.14
         },
         {
          "nome": "parmigiano",
@@ -901,7 +901,7 @@
          "quantita": 15,
          "unita": "ml",
          "reparto": "Dispensa",
-         "costo": 0.12
+         "costo": 0.14
         }
        ],
        "kcal": 592,
@@ -1015,7 +1015,7 @@
          "quantita": 15,
          "unita": "ml",
          "reparto": "Dispensa",
-         "costo": 0.12
+         "costo": 0.14
         },
         {
          "nome": "parmigiano",
@@ -1064,7 +1064,7 @@
          "quantita": 10,
          "unita": "ml",
          "reparto": "Dispensa",
-         "costo": 0.08
+         "costo": 0.09
         }
        ],
        "kcal": 690,
@@ -1175,7 +1175,7 @@
          "quantita": 15,
          "unita": "ml",
          "reparto": "Dispensa",
-         "costo": 0.12
+         "costo": 0.14
         }
        ],
        "kcal": 726,
@@ -1217,7 +1217,7 @@
          "quantita": 15,
          "unita": "ml",
          "reparto": "Dispensa",
-         "costo": 0.12
+         "costo": 0.14
         }
        ],
        "kcal": 665,
@@ -1292,7 +1292,7 @@
          "quantita": 220,
          "unita": "ml",
          "reparto": "Latticini e uova",
-         "costo": 0.34
+         "costo": 0.33
         },
         {
          "nome": "mela",
@@ -1376,7 +1376,7 @@
          "quantita": 10,
          "unita": "ml",
          "reparto": "Dispensa",
-         "costo": 0.08
+         "costo": 0.09
         },
         {
          "nome": "parmigiano",
@@ -1425,7 +1425,7 @@
          "quantita": 10,
          "unita": "ml",
          "reparto": "Dispensa",
-         "costo": 0.08
+         "costo": 0.09
         }
        ],
        "kcal": 467,
@@ -1541,7 +1541,7 @@
          "quantita": 10,
          "unita": "ml",
          "reparto": "Dispensa",
-         "costo": 0.08
+         "costo": 0.09
         },
         {
          "nome": "parmigiano",
@@ -1590,7 +1590,7 @@
          "quantita": 10,
          "unita": "ml",
          "reparto": "Dispensa",
-         "costo": 0.08
+         "costo": 0.09
         }
        ],
        "kcal": 451,
@@ -1706,7 +1706,7 @@
          "quantita": 10,
          "unita": "ml",
          "reparto": "Dispensa",
-         "costo": 0.08
+         "costo": 0.09
         }
        ],
        "kcal": 550,
@@ -1748,7 +1748,7 @@
          "quantita": 10,
          "unita": "ml",
          "reparto": "Dispensa",
-         "costo": 0.08
+         "costo": 0.09
         },
         {
          "nome": "pane integrale",
@@ -1789,7 +1789,7 @@
          "quantita": 220,
          "unita": "ml",
          "reparto": "Latticini e uova",
-         "costo": 0.34
+         "costo": 0.33
         },
         {
          "nome": "mela",
@@ -1880,7 +1880,7 @@
          "quantita": 10,
          "unita": "ml",
          "reparto": "Dispensa",
-         "costo": 0.08
+         "costo": 0.09
         }
        ],
        "kcal": 492,
@@ -1922,7 +1922,7 @@
          "quantita": 10,
          "unita": "ml",
          "reparto": "Dispensa",
-         "costo": 0.08
+         "costo": 0.09
         }
        ],
        "kcal": 502,
@@ -2040,7 +2040,7 @@
          "quantita": 10,
          "unita": "ml",
          "reparto": "Dispensa",
-         "costo": 0.08
+         "costo": 0.09
         },
         {
          "nome": "parmigiano",
@@ -2089,7 +2089,7 @@
          "quantita": 10,
          "unita": "ml",
          "reparto": "Dispensa",
-         "costo": 0.08
+         "costo": 0.09
         }
        ],
        "kcal": 451,
@@ -2203,7 +2203,7 @@
          "quantita": 10,
          "unita": "ml",
          "reparto": "Dispensa",
-         "costo": 0.08
+         "costo": 0.09
         },
         {
          "nome": "parmigiano",
@@ -2252,7 +2252,7 @@
          "quantita": 10,
          "unita": "ml",
          "reparto": "Dispensa",
-         "costo": 0.08
+         "costo": 0.09
         }
        ],
        "kcal": 557,
@@ -2363,7 +2363,7 @@
          "quantita": 10,
          "unita": "ml",
          "reparto": "Dispensa",
-         "costo": 0.08
+         "costo": 0.09
         }
        ],
        "kcal": 550,
@@ -2405,7 +2405,7 @@
          "quantita": 10,
          "unita": "ml",
          "reparto": "Dispensa",
-         "costo": 0.08
+         "costo": 0.09
         }
        ],
        "kcal": 502,
@@ -2487,7 +2487,7 @@
    "quantita": 340,
    "unita": "ml",
    "reparto": "Dispensa",
-   "costo": 2.72
+   "costo": 3.12
   },
   {
    "nome": "pasta integrale",
@@ -2585,7 +2585,7 @@
    "quantita": 1000,
    "unita": "ml",
    "reparto": "Latticini e uova",
-   "costo": 1.54
+   "costo": 1.5
   },
   {
    "nome": "parmigiano",

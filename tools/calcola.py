@@ -4,7 +4,7 @@ Il modello sceglie piatti e grammature; qui si calcolano kcal, macro, costi,
 lista della spesa e si fanno i controlli (salute, gusti, frequenze, stagione, budget).
 Gli avvisi creati qui hanno "auto": true e vengono rifatti a ogni calcolo.
 """
-import json, pathlib
+import json, pathlib, re, unicodedata
 
 RADICE = pathlib.Path(__file__).resolve().parent.parent
 FATTORI = {"sedentario": 1.2, "leggera": 1.375, "moderata": 1.55, "intensa": 1.725, "molto-intensa": 1.9}
@@ -13,6 +13,36 @@ MACRO = {  # % calorie: proteine, carboidrati, grassi
     "mediterranea": (18, 52, 30), "vegetariana": (16, 56, 28), "vegana": (15, 58, 27), "low-carb": (25, 35, 40),
     "chetogenica": (20, 5, 75), "sportiva": (20, 55, 25), "iperproteica": (28, 42, 30)}
 STAGIONI = ("primavera", "estate", "autunno", "inverno")
+
+
+def norm(s):
+    """minuscolo, senza accenti né spazi doppi"""
+    s = unicodedata.normalize("NFD", str(s).lower())
+    return re.sub(r"[\s_-]+", " ", "".join(c for c in s if unicodedata.category(c) != "Mn")).strip()
+
+
+def radice(s):
+    s = norm(s)
+    return s[:-1] if len(s) > 3 and s[-1] in "aeiou" else s
+
+
+ALLERGENI = ["glutine", "lattosio", "uova", "pesce", "crostacei", "arachidi", "frutta a guscio", "soia"]
+ALTRE_SALUTE = {"diabete", "ipertensione", "colesterolo alto", "insufficienza renale"}
+SINONIMI_SALUTE = {"celiachia": "glutine", "celiaco": "glutine", "celiaca": "glutine", "uovo": "uova", "noci": "frutta a guscio", "frutta secca": "frutta a guscio", "latte": "lattosio"}
+DIETE = {"mediterranea", "vegetariana", "vegana", "low carb", "chetogenica", "sportiva", "iperproteica"}
+
+
+def allergeni_da(salute):
+    """Da elenco salute -> (allergeni da evitare, voci non riconosciute)"""
+    bloccati, ignote = set(), []
+    for voce in salute:
+        v = norm(voce); trovato = False
+        for chiave, al in SINONIMI_SALUTE.items():
+            if chiave in v: bloccati.add(al); trovato = True
+        for al in ALLERGENI:
+            if al in v: bloccati.add(al); trovato = True
+        if not trovato and v not in ALTRE_SALUTE: ignote.append(str(voce))
+    return bloccati, ignote
 
 
 def carica_alimenti():
@@ -26,10 +56,14 @@ def carica_alimenti():
 def fabbisogno(pr):
     """Mifflin-St Jeor x attività, ritoccato dall'obiettivo. None se mancano dati."""
     try:
-        base = 10 * pr["peso_kg"] + 6.25 * pr["altezza_cm"] - 5 * pr["eta"] + (5 if pr["sesso"] == "uomo" else -161)
+        base = 10 * pr["peso_kg"] + 6.25 * pr["altezza_cm"] - 5 * pr["eta"] + {"uomo": 5, "maschio": 5, "m": 5, "donna": -161, "femmina": -161, "f": -161}[norm(pr["sesso"])]
         return int(round(base * FATTORI[pr["attivita"]] * OBIETTIVO[pr.get("obiettivo", "mantenere")] / 50) * 50)
-    except (KeyError, TypeError):
+    except (KeyError, TypeError, AttributeError):
         return None
+
+
+def trovato_alias(alim, nome):
+    return [k for k, (n, _) in alim.items() if n == nome]
 
 
 def grammi(i, v):
@@ -66,30 +100,38 @@ def completa(p):
                     if not trovato: err.append(f"alimento sconosciuto: «{i.get('nome')}» ({n}, {gg.get('giorno')}). Usa un nome di dati/alimenti.json o aggiungilo."); continue
                     nome, v = trovato; g = grammi(i, v)
                     if g is None: err.append(f"«{nome}»: unità '{i['unita']}' non convertibile (usa g, ml, oppure pz se l'alimento ha peso_pz)"); continue
-                    i["nome"] = nome; i["reparto"] = v["reparto"]; i["costo"] = round(v["euro_kg"] * g / 1000, 2)
+                    i["nome"] = nome; i["reparto"] = v["reparto"]
+                    i["costo"] = round(v["euro_kg"] * (i["quantita"] if i["unita"] == "ml" else g) / 1000, 2)  # ml: prezzo al litro
                     s["kcal"] += v["kcal"] * g / 100; s["proteine"] += v["p"] * g / 100; s["carboidrati"] += v["c"] * g / 100; s["grassi"] += v["g"] * g / 100
-                    tag |= set(v.get("tag", [])); eti.append((nome, v))
+                    tag |= set(v.get("tag", [])); eti.append((nome, v, trovato_alias(alim, nome)))
                     if v.get("stagione") and stag and stag not in v["stagione"]: cont["stagione"].add(nome)
                 pa.update({k: round(x) for k, x in s.items()}); pa["tag"] = sorted(tag)
                 for t in tag: cont["tag"][t] = cont["tag"].get(t, 0) + 1
                 pa["_eti"] = eti
         # controlli per persona
         av = cont["avvisi"]
-        salute, evita, dieta = pr.get("salute", []), [x.lower() for x in pr.get("evita", [])], pr.get("alimentazione", "")
-        vietati = {"celiachia": ("glutine", "glutine"), "intolleranza-lattosio": ("lattosio", "lattosio")}
+        salute, evita, dieta = pr.get("salute", []), pr.get("evita", []), norm(pr.get("alimentazione", ""))
+        al_bloccati, ignote = allergeni_da(salute)
+        if ignote: av.append(("attenzione", "Condizioni non riconosciute, nessun controllo automatico: " + ", ".join(ignote)))
+        if dieta and dieta not in DIETE: av.append(("attenzione", f"Alimentazione «{pr.get('alimentazione')}» non riconosciuta: nessun controllo automatico"))
         gravi = set()
         for gg in pe.get("giorni", []):
             for pa in gg.get("pasti", []):
-                for nome, v in pa.get("_eti", []):
-                    for sal, (cont_, nm) in vietati.items():
-                        if sal in salute and cont_ in v.get("contiene", []): gravi.add(f"{nome} contiene {nm} ({sal}) — {gg['giorno']}, {pa['tipo']}")
-                    if dieta in ("vegetariana", "vegana") and v["categoria"] in ("carne", "pesce"): gravi.add(f"{nome} non è {dieta} — {gg['giorno']}")
-                    if dieta == "vegana" and v["categoria"] in ("latticini", "uova"): gravi.add(f"{nome} non è vegano — {gg['giorno']}")
-                testo = (pa["piatto"] + " " + " ".join(i["nome"] for i in pa["ingredienti"])).lower()
+                for nome, v, alias in pa.get("_eti", []):
+                    dove = f"{gg['giorno']}, {pa['tipo']}"
+                    for al in al_bloccati:
+                        if al in v.get("contiene", []): gravi.add(f"{nome} contiene {al} — {dove}")
+                    if dieta in ("vegetariana", "vegana") and v["categoria"] in ("carne", "pesce"): gravi.add(f"{nome} non è compatibile con l'alimentazione {dieta} — {dove}")
+                    if dieta == "vegana" and v["categoria"] in ("latticini", "uova", "animale"): gravi.add(f"{nome} non è vegano — {dove}")
+                    chiavi = " ".join(norm(x) for x in [nome, *alias, *v.get("contiene", []), *v.get("tag", []), v["categoria"]])
+                    for e in evita:
+                        r = radice(e)
+                        if r and r in chiavi: gravi.add(f"{nome} contiene «{e}», che è nella lista di cosa non mangiare — {dove}")
                 for e in evita:
-                    if e in testo: gravi.add(f"contiene «{e}», che è nella lista di cosa non mangiare — {gg['giorno']}, {pa['tipo']}")
+                    r = radice(e)
+                    if r and r in norm(pa["piatto"]): gravi.add(f"il piatto «{pa['piatto']}» richiama «{e}», nella lista di cosa non mangiare — {gg['giorno']}, {pa['tipo']}")
         for g_ in sorted(gravi): av.append(("grave", g_))
-        if "insufficienza-renale" in salute: av.append(("attenzione", "Insufficienza renale: proteine, sale e potassio vanno concordati con il medico."))
+        if any(norm(x) == "insufficienza renale" for x in salute): av.append(("attenzione", "Insufficienza renale: proteine, sale e potassio vanno concordati con il medico."))
         if ob.get("kcal"):
             fuori = []
             for gg in pe.get("giorni", []):
@@ -108,6 +150,8 @@ def completa(p):
         if m:
             lenti = sorted({pa["piatto"] for gg in pe.get("giorni", []) for pa in gg["pasti"] if pa.get("minuti", 0) > m})
             if lenti: av.append(("info", f"Oltre {m} minuti: " + ", ".join(lenti)))
+    if stag and not p.get("di_stagione"):
+        p["di_stagione"] = sorted(n for n, v in {n: v for n, (n, v) in alim.items()}.items() if stag in v.get("stagione", []))
     # spesa e costo della famiglia
     tot = {}
     for pe in p.get("persone", []):

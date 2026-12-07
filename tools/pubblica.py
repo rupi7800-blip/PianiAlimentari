@@ -116,9 +116,14 @@ def indice():
 
 def pubblica(src, forza=False):
     """Calcola, controlla e pubblica un piano. Ritorna una lista di errori (vuota se ok)."""
-    p = json.loads(src.read_text(encoding="utf-8"))
-    p, err = completa(p)
-    err += controlla(p)
+    try:
+        p = json.loads(src.read_text(encoding="utf-8"))
+        p, err = completa(p)
+        err += controlla(p)
+    except json.JSONDecodeError as e:
+        return [f"Il file non è un json valido: {e}"]
+    except Exception as e:  # campo mancante o di tipo sbagliato
+        return [f"Il piano non è nel formato di docs/SCHEMA.md ({type(e).__name__}: {e}). Controlla campi e tipi."]
     if err: return err
     g = gravi(p)
     if g and not forza:
@@ -140,7 +145,8 @@ def inbox():
     cartella = RADICE/"inbox"; ok = ko = 0
     for f in sorted(cartella.glob("*.json")):
         print(f"== {f.name}")
-        e = pubblica(f, forza=False)
+        try: e = pubblica(f, forza=False)
+        except Exception as ex: e = [f"Errore imprevisto: {type(ex).__name__}: {ex}"]
         if e: ko += 1; print("NON PUBBLICATO:\n - " + "\n - ".join(e)); (cartella/(f.stem + ".errori.txt")).write_text("\n".join(e), encoding="utf-8")
         else: ok += 1; f.unlink(); (cartella/(f.stem + ".errori.txt")).unlink(missing_ok=True)
     indice(); print(f"inbox: {ok} pubblicati, {ko} con errori"); return ko

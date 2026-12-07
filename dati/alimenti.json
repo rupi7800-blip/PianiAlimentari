@@ -279,6 +279,9 @@
    "categoria": "legumi",
    "tag": [
     "legumi"
+   ],
+   "contiene": [
+    "soia"
    ]
   },
   "hummus": {
@@ -632,7 +635,10 @@
    "euro_kg": 2.2,
    "reparto": "Latticini e uova",
    "categoria": "vegetale",
-   "densita": 1.03
+   "densita": 1.03,
+   "contiene": [
+    "soia"
+   ]
   },
   "yogurt greco 0%": {
    "kcal": 57,
@@ -1356,7 +1362,7 @@
    "g": 0,
    "euro_kg": 10.0,
    "reparto": "Dispensa",
-   "categoria": "altro"
+   "categoria": "animale"
   },
   "zucchero": {
    "kcal": 400,
@@ -1396,9 +1402,7 @@
    "contiene": [
     "glutine"
    ],
-   "tag": [
-    "legumi"
-   ]
+   "tag": []
   }
  }
 }
