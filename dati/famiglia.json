@@ -1,1 +1,26 @@
-{"persone": []}
+{
+ "persone": [
+  {
+   "id": "roberto",
+   "nome": "Roberto",
+   "profilo": {
+    "sesso": "uomo",
+    "eta": 48,
+    "peso_kg": 78,
+    "altezza_cm": 180,
+    "attivita": "moderata",
+    "obiettivo": "mantenere",
+    "alimentazione": "mediterranea",
+    "salute": [],
+    "evita": [
+     "Tempeh",
+     "tofu",
+     "seitan",
+     "barbabietola",
+     "quinoa",
+     "soia"
+    ]
+   }
+  }
+ ]
+}
