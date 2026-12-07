@@ -12,3 +12,11 @@ Sito di consultazione dei piani alimentari della famiglia (solo lettura, nessuna
 
 ## Dopo aver modificato il sito
 Lancia `python3 tools/versione.py`: aggiorna il numero di versione dei file in `index.html`, così il telefono scarica subito la versione nuova invece di usare quella in memoria.
+
+## App installabile (PWA)
+Il sito si può installare sul telefono come un'app e si consulta anche senza rete (ultima versione dei piani vista).
+- **Android (Chrome):** menu ⋮ → «Installa app» / «Aggiungi a schermata Home».
+- **iPhone (Safari):** Condividi → «Aggiungi alla schermata Home».
+
+File: `manifest.webmanifest` (nome, colori, icone), `sw.js` (uso senza rete: prima la rete, poi l'ultima copia salvata; non tocca le chiamate a GitHub), `icone/` (si rifanno con `python3 tools/icone.py`).
+`python3 tools/versione.py` aggiorna anche la versione della copia salvata in `sw.js`.
