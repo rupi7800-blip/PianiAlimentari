@@ -14,7 +14,7 @@
      "pasti": [
       {
        "tipo": "colazione",
-       "piatto": "Porridge d'avena con mela, noci e miele",
+       "piatto": "Fiocchi d'avena con latte intero, mela, noci e miele",
        "minuti": 10,
        "ingredienti": [
         {
@@ -25,11 +25,11 @@
          "costo": 0.32
         },
         {
-         "nome": "latte parzialmente scremato",
+         "nome": "latte intero",
          "quantita": 250,
          "unita": "ml",
          "reparto": "Latticini e uova",
-         "costo": 0.38
+         "costo": 0.4
         },
         {
          "nome": "mela",
@@ -53,108 +53,92 @@
          "costo": 0.15
         }
        ],
-       "kcal": 739,
-       "proteine": 25,
+       "kcal": 785,
+       "proteine": 24,
        "carboidrati": 104,
-       "grassi": 27,
+       "grassi": 32,
        "tag": [
         "frutta secca"
        ]
       },
       {
        "tipo": "pranzo",
-       "piatto": "Pasta integrale con ceci, spinaci e parmigiano",
+       "piatto": "Pasta integrale con broccoli, parmigiano e olio extravergine",
        "minuti": 25,
        "ingredienti": [
         {
          "nome": "pasta integrale",
-         "quantita": 130,
+         "quantita": 140,
          "unita": "g",
          "reparto": "Dispensa",
-         "costo": 0.29
+         "costo": 0.31
         },
         {
-         "nome": "ceci cotti",
-         "quantita": 180,
-         "unita": "g",
-         "reparto": "Dispensa",
-         "costo": 0.45
-        },
-        {
-         "nome": "spinaci",
-         "quantita": 150,
+         "nome": "broccoli",
+         "quantita": 250,
          "unita": "g",
          "reparto": "Frutta e verdura",
-         "costo": 0.6
+         "costo": 0.62
         },
         {
          "nome": "parmigiano",
-         "quantita": 20,
+         "quantita": 25,
          "unita": "g",
          "reparto": "Latticini e uova",
-         "costo": 0.4
+         "costo": 0.5
         },
         {
          "nome": "olio extravergine",
-         "quantita": 20,
+         "quantita": 25,
          "unita": "ml",
          "reparto": "Dispensa",
-         "costo": 0.18
+         "costo": 0.23
         }
        ],
-       "kcal": 947,
-       "proteine": 40,
-       "carboidrati": 129,
-       "grassi": 33,
-       "tag": [
-        "legumi"
-       ]
+       "kcal": 876,
+       "proteine": 33,
+       "carboidrati": 116,
+       "grassi": 34,
+       "tag": []
       },
       {
        "tipo": "cena",
-       "piatto": "Petto di pollo alla piastra con patate e finocchi",
-       "minuti": 30,
+       "piatto": "Petto di pollo con zucca, pane integrale e olio extravergine",
+       "minuti": 25,
        "ingredienti": [
         {
          "nome": "petto di pollo",
-         "quantita": 220,
+         "quantita": 260,
          "unita": "g",
          "reparto": "Carne e pesce",
-         "costo": 2.09
+         "costo": 2.47
         },
         {
-         "nome": "patate",
+         "nome": "zucca",
          "quantita": 300,
          "unita": "g",
          "reparto": "Frutta e verdura",
-         "costo": 0.36
-        },
-        {
-         "nome": "finocchi",
-         "quantita": 200,
-         "unita": "g",
-         "reparto": "Frutta e verdura",
-         "costo": 0.4
+         "costo": 0.54
         },
         {
          "nome": "pane integrale",
-         "quantita": 80,
+         "quantita": 120,
          "unita": "g",
          "reparto": "Panetteria",
-         "costo": 0.32
+         "costo": 0.48
         },
         {
          "nome": "olio extravergine",
-         "quantita": 20,
+         "quantita": 25,
          "unita": "ml",
          "reparto": "Dispensa",
-         "costo": 0.18
+         "costo": 0.23
         }
        ],
-       "kcal": 898,
-       "proteine": 66,
-       "carboidrati": 101,
-       "grassi": 25,
+       "kcal": 867,
+       "proteine": 74,
+       "carboidrati": 72,
+       "grassi": 31,
        "tag": [
         "carne bianca"
        ]
@@ -167,149 +151,76 @@
      "pasti": [
       {
        "tipo": "colazione",
-       "piatto": "Yogurt greco con pera, mandorle e cioccolato fondente",
-       "minuti": 5,
+       "piatto": "Pane integrale con burro, marmellata, yogurt greco e arancia",
+       "minuti": 10,
        "ingredienti": [
         {
-         "nome": "yogurt greco 0%",
-         "quantita": 250,
+         "nome": "pane integrale",
+         "quantita": 110,
+         "unita": "g",
+         "reparto": "Panetteria",
+         "costo": 0.44
+        },
+        {
+         "nome": "burro",
+         "quantita": 15,
          "unita": "g",
          "reparto": "Latticini e uova",
-         "costo": 1.12
+         "costo": 0.14
         },
         {
-         "nome": "fiocchi d'avena",
-         "quantita": 70,
-         "unita": "g",
-         "reparto": "Dispensa",
-         "costo": 0.24
-        },
-        {
-         "nome": "pera",
-         "quantita": 150,
-         "unita": "g",
-         "reparto": "Frutta e verdura",
-         "costo": 0.36
-        },
-        {
-         "nome": "mandorle",
+         "nome": "marmellata",
          "quantita": 25,
          "unita": "g",
          "reparto": "Dispensa",
-         "costo": 0.35
+         "costo": 0.15
         },
         {
-         "nome": "cioccolato fondente",
-         "quantita": 15,
+         "nome": "yogurt greco 0%",
+         "quantita": 150,
          "unita": "g",
-         "reparto": "Dispensa",
-         "costo": 0.27
+         "reparto": "Latticini e uova",
+         "costo": 0.68
+        },
+        {
+         "nome": "arancia",
+         "quantita": 180,
+         "unita": "g",
+         "reparto": "Frutta e verdura",
+         "costo": 0.32
         }
        ],
-       "kcal": 724,
-       "proteine": 41,
-       "carboidrati": 85,
-       "grassi": 25,
-       "tag": [
-        "frutta secca"
-       ]
+       "kcal": 620,
+       "proteine": 27,
+       "carboidrati": 92,
+       "grassi": 16,
+       "tag": []
       },
       {
        "tipo": "pranzo",
-       "piatto": "Risotto alla zucca con parmigiano, noci e bresaola",
+       "piatto": "Riso integrale con lenticchie cotte, carote e olio extravergine",
        "minuti": 30,
        "ingredienti": [
         {
-         "nome": "riso",
+         "nome": "riso integrale",
          "quantita": 130,
          "unita": "g",
          "reparto": "Dispensa",
-         "costo": 0.33
+         "costo": 0.42
         },
         {
-         "nome": "zucca",
-         "quantita": 250,
-         "unita": "g",
-         "reparto": "Frutta e verdura",
-         "costo": 0.45
-        },
-        {
-         "nome": "cipolle",
-         "quantita": 40,
-         "unita": "g",
-         "reparto": "Frutta e verdura",
-         "costo": 0.06
-        },
-        {
-         "nome": "parmigiano",
-         "quantita": 30,
-         "unita": "g",
-         "reparto": "Latticini e uova",
-         "costo": 0.6
-        },
-        {
-         "nome": "noci",
-         "quantita": 15,
+         "nome": "lenticchie cotte",
+         "quantita": 220,
          "unita": "g",
          "reparto": "Dispensa",
-         "costo": 0.21
+         "costo": 0.55
         },
         {
-         "nome": "olio extravergine",
-         "quantita": 20,
-         "unita": "ml",
-         "reparto": "Dispensa",
-         "costo": 0.18
-        },
-        {
-         "nome": "bresaola",
-         "quantita": 80,
-         "unita": "g",
-         "reparto": "Carne e pesce",
-         "costo": 2.56
-        }
-       ],
-       "kcal": 1034,
-       "proteine": 50,
-       "carboidrati": 122,
-       "grassi": 39,
-       "tag": [
-        "frutta secca",
-        "salumi"
-       ]
-      },
-      {
-       "tipo": "cena",
-       "piatto": "Filetti di merluzzo al limone con broccoli e pane integrale",
-       "minuti": 25,
-       "ingredienti": [
-        {
-         "nome": "merluzzo",
-         "quantita": 250,
-         "unita": "g",
-         "reparto": "Carne e pesce",
-         "costo": 3.5
-        },
-        {
-         "nome": "broccoli",
-         "quantita": 250,
+         "nome": "carote",
+         "quantita": 200,
          "unita": "g",
          "reparto": "Frutta e verdura",
-         "costo": 0.62
-        },
-        {
-         "nome": "pane integrale",
-         "quantita": 130,
-         "unita": "g",
-         "reparto": "Panetteria",
-         "costo": 0.52
-        },
-        {
-         "nome": "limone",
-         "quantita": 30,
-         "unita": "g",
-         "reparto": "Frutta e verdura",
-         "costo": 0.07
+         "costo": 0.28
         },
         {
          "nome": "olio extravergine",
@@ -317,19 +228,54 @@
          "unita": "ml",
          "reparto": "Dispensa",
          "costo": 0.23
+        }
+       ],
+       "kcal": 947,
+       "proteine": 29,
+       "carboidrati": 149,
+       "grassi": 28,
+       "tag": [
+        "legumi"
+       ]
+      },
+      {
+       "tipo": "cena",
+       "piatto": "Merluzzo con cavolfiore, patate e olio extravergine",
+       "minuti": 30,
+       "ingredienti": [
+        {
+         "nome": "merluzzo",
+         "quantita": 320,
+         "unita": "g",
+         "reparto": "Carne e pesce",
+         "costo": 4.48
         },
         {
-         "nome": "arancia",
-         "quantita": 150,
+         "nome": "cavolfiore",
+         "quantita": 250,
          "unita": "g",
          "reparto": "Frutta e verdura",
+         "costo": 0.5
+        },
+        {
+         "nome": "patate",
+         "quantita": 320,
+         "unita": "g",
+         "reparto": "Frutta e verdura",
+         "costo": 0.38
+        },
+        {
+         "nome": "olio extravergine",
+         "quantita": 30,
+         "unita": "ml",
+         "reparto": "Dispensa",
          "costo": 0.27
         }
        ],
-       "kcal": 898,
-       "proteine": 65,
-       "carboidrati": 97,
-       "grassi": 30,
+       "kcal": 815,
+       "proteine": 69,
+       "carboidrati": 67,
+       "grassi": 31,
        "tag": [
         "pesce"
        ]
@@ -342,8 +288,8 @@
      "pasti": [
       {
        "tipo": "colazione",
-       "piatto": "Fette biscottate con ricotta, marmellata e kiwi",
-       "minuti": 5,
+       "piatto": "Fette biscottate con ricotta, pera e mandorle",
+       "minuti": 10,
        "ingredienti": [
         {
          "nome": "fette biscottate",
@@ -354,78 +300,59 @@
         },
         {
          "nome": "ricotta",
-         "quantita": 120,
-         "unita": "g",
-         "reparto": "Latticini e uova",
-         "costo": 0.84
-        },
-        {
-         "nome": "marmellata",
-         "quantita": 30,
-         "unita": "g",
-         "reparto": "Dispensa",
-         "costo": 0.18
-        },
-        {
-         "nome": "kiwi",
          "quantita": 150,
          "unita": "g",
-         "reparto": "Frutta e verdura",
-         "costo": 0.45
+         "reparto": "Latticini e uova",
+         "costo": 1.05
         },
         {
-         "nome": "latte parzialmente scremato",
-         "quantita": 200,
-         "unita": "ml",
-         "reparto": "Latticini e uova",
-         "costo": 0.3
+         "nome": "pera",
+         "quantita": 180,
+         "unita": "g",
+         "reparto": "Frutta e verdura",
+         "costo": 0.43
+        },
+        {
+         "nome": "mandorle",
+         "quantita": 25,
+         "unita": "g",
+         "reparto": "Dispensa",
+         "costo": 0.35
         }
        ],
-       "kcal": 723,
+       "kcal": 761,
        "proteine": 27,
-       "carboidrati": 105,
-       "grassi": 21,
-       "tag": []
+       "carboidrati": 88,
+       "grassi": 34,
+       "tag": [
+        "frutta secca"
+       ]
       },
       {
        "tipo": "pranzo",
-       "piatto": "Zuppa di farro e lenticchie con carote e sedano",
+       "piatto": "Farro con ceci cotti, spinaci e olio extravergine",
        "minuti": 30,
        "ingredienti": [
         {
          "nome": "farro",
-         "quantita": 110,
+         "quantita": 135,
          "unita": "g",
          "reparto": "Dispensa",
-         "costo": 0.44
+         "costo": 0.54
         },
         {
-         "nome": "lenticchie cotte",
+         "nome": "ceci cotti",
+         "quantita": 220,
+         "unita": "g",
+         "reparto": "Dispensa",
+         "costo": 0.55
+        },
+        {
+         "nome": "spinaci",
          "quantita": 200,
          "unita": "g",
-         "reparto": "Dispensa",
-         "costo": 0.5
-        },
-        {
-         "nome": "carote",
-         "quantita": 100,
-         "unita": "g",
          "reparto": "Frutta e verdura",
-         "costo": 0.14
-        },
-        {
-         "nome": "sedano",
-         "quantita": 50,
-         "unita": "g",
-         "reparto": "Frutta e verdura",
-         "costo": 0.1
-        },
-        {
-         "nome": "passata di pomodoro",
-         "quantita": 100,
-         "unita": "g",
-         "reparto": "Dispensa",
-         "costo": 0.16
+         "costo": 0.8
         },
         {
          "nome": "olio extravergine",
@@ -433,62 +360,48 @@
          "unita": "ml",
          "reparto": "Dispensa",
          "costo": 0.23
-        },
-        {
-         "nome": "pane integrale",
-         "quantita": 50,
-         "unita": "g",
-         "reparto": "Panetteria",
-         "costo": 0.2
         }
        ],
-       "kcal": 981,
-       "proteine": 40,
-       "carboidrati": 141,
-       "grassi": 29,
+       "kcal": 972,
+       "proteine": 41,
+       "carboidrati": 133,
+       "grassi": 33,
        "tag": [
         "legumi"
        ]
       },
       {
        "tipo": "cena",
-       "piatto": "Frittata con spinaci, patate dolci e radicchio",
+       "piatto": "Lonza di maiale con radicchio, finocchi, pane integrale e olio extravergine",
        "minuti": 25,
        "ingredienti": [
         {
-         "nome": "uova",
-         "quantita": 3,
-         "unita": "pz",
-         "reparto": "Latticini e uova",
-         "costo": 0.9
+         "nome": "lonza di maiale",
+         "quantita": 220,
+         "unita": "g",
+         "reparto": "Carne e pesce",
+         "costo": 1.98
         },
         {
-         "nome": "spinaci",
-         "quantita": 150,
+         "nome": "radicchio",
+         "quantita": 200,
          "unita": "g",
          "reparto": "Frutta e verdura",
          "costo": 0.6
         },
         {
-         "nome": "patate dolci",
-         "quantita": 250,
+         "nome": "finocchi",
+         "quantita": 200,
          "unita": "g",
          "reparto": "Frutta e verdura",
-         "costo": 0.7
-        },
-        {
-         "nome": "radicchio",
-         "quantita": 100,
-         "unita": "g",
-         "reparto": "Frutta e verdura",
-         "costo": 0.3
+         "costo": 0.4
         },
         {
          "nome": "pane integrale",
-         "quantita": 70,
+         "quantita": 100,
          "unita": "g",
          "reparto": "Panetteria",
-         "costo": 0.28
+         "costo": 0.4
         },
         {
          "nome": "olio extravergine",
@@ -498,12 +411,12 @@
          "costo": 0.18
         }
        ],
-       "kcal": 868,
-       "proteine": 39,
-       "carboidrati": 93,
-       "grassi": 39,
+       "kcal": 851,
+       "proteine": 60,
+       "carboidrati": 68,
+       "grassi": 37,
        "tag": [
-        "uova"
+        "carne rossa"
        ]
       }
      ]
@@ -514,166 +427,8 @@
      "pasti": [
       {
        "tipo": "colazione",
-       "piatto": "Pane integrale tostato con burro di arachidi, banana e latte",
-       "minuti": 5,
-       "ingredienti": [
-        {
-         "nome": "pane integrale",
-         "quantita": 110,
-         "unita": "g",
-         "reparto": "Panetteria",
-         "costo": 0.44
-        },
-        {
-         "nome": "burro di arachidi",
-         "quantita": 35,
-         "unita": "g",
-         "reparto": "Dispensa",
-         "costo": 0.32
-        },
-        {
-         "nome": "banana",
-         "quantita": 150,
-         "unita": "g",
-         "reparto": "Frutta e verdura",
-         "costo": 0.3
-        },
-        {
-         "nome": "latte parzialmente scremato",
-         "quantita": 250,
-         "unita": "ml",
-         "reparto": "Latticini e uova",
-         "costo": 0.38
-        }
-       ],
-       "kcal": 733,
-       "proteine": 29,
-       "carboidrati": 104,
-       "grassi": 25,
-       "tag": []
-      },
-      {
-       "tipo": "pranzo",
-       "piatto": "Pasta di semola al ragù magro di manzo con parmigiano",
-       "minuti": 30,
-       "ingredienti": [
-        {
-         "nome": "pasta di semola",
-         "quantita": 130,
-         "unita": "g",
-         "reparto": "Dispensa",
-         "costo": 0.2
-        },
-        {
-         "nome": "macinato di manzo magro",
-         "quantita": 150,
-         "unita": "g",
-         "reparto": "Carne e pesce",
-         "costo": 1.8
-        },
-        {
-         "nome": "passata di pomodoro",
-         "quantita": 150,
-         "unita": "g",
-         "reparto": "Dispensa",
-         "costo": 0.24
-        },
-        {
-         "nome": "carote",
-         "quantita": 50,
-         "unita": "g",
-         "reparto": "Frutta e verdura",
-         "costo": 0.07
-        },
-        {
-         "nome": "cipolle",
-         "quantita": 30,
-         "unita": "g",
-         "reparto": "Frutta e verdura",
-         "costo": 0.04
-        },
-        {
-         "nome": "parmigiano",
-         "quantita": 20,
-         "unita": "g",
-         "reparto": "Latticini e uova",
-         "costo": 0.4
-        },
-        {
-         "nome": "olio extravergine",
-         "quantita": 20,
-         "unita": "ml",
-         "reparto": "Dispensa",
-         "costo": 0.18
-        }
-       ],
-       "kcal": 984,
-       "proteine": 57,
-       "carboidrati": 109,
-       "grassi": 36,
-       "tag": [
-        "carne rossa"
-       ]
-      },
-      {
-       "tipo": "cena",
-       "piatto": "Orata al cartoccio con carciofi e patate",
-       "minuti": 30,
-       "ingredienti": [
-        {
-         "nome": "orata",
-         "quantita": 250,
-         "unita": "g",
-         "reparto": "Carne e pesce",
-         "costo": 3.5
-        },
-        {
-         "nome": "carciofi",
-         "quantita": 200,
-         "unita": "g",
-         "reparto": "Frutta e verdura",
-         "costo": 0.8
-        },
-        {
-         "nome": "patate",
-         "quantita": 250,
-         "unita": "g",
-         "reparto": "Frutta e verdura",
-         "costo": 0.3
-        },
-        {
-         "nome": "olio extravergine",
-         "quantita": 25,
-         "unita": "ml",
-         "reparto": "Dispensa",
-         "costo": 0.23
-        },
-        {
-         "nome": "mandarini",
-         "quantita": 150,
-         "unita": "g",
-         "reparto": "Frutta e verdura",
-         "costo": 0.33
-        }
-       ],
-       "kcal": 819,
-       "proteine": 60,
-       "carboidrati": 84,
-       "grassi": 30,
-       "tag": [
-        "pesce"
-       ]
-      }
-     ]
-    },
-    {
-     "giorno": "venerdì",
-     "data": "2026-12-18",
-     "pasti": [
-      {
-       "tipo": "colazione",
-       "piatto": "Yogurt bianco con fiocchi d'avena, nocciole e mela",
-       "minuti": 5,
+       "piatto": "Yogurt bianco con fiocchi d'avena, mandarini e nocciole",
+       "minuti": 10,
        "ingredienti": [
         {
          "nome": "yogurt bianco",
@@ -684,10 +439,17 @@
         },
         {
          "nome": "fiocchi d'avena",
-         "quantita": 80,
+         "quantita": 85,
          "unita": "g",
          "reparto": "Dispensa",
-         "costo": 0.28
+         "costo": 0.3
+        },
+        {
+         "nome": "mandarini",
+         "quantita": 200,
+         "unita": "g",
+         "reparto": "Frutta e verdura",
+         "costo": 0.44
         },
         {
          "nome": "nocciole",
@@ -695,62 +457,41 @@
          "unita": "g",
          "reparto": "Dispensa",
          "costo": 0.4
-        },
-        {
-         "nome": "mela",
-         "quantita": 150,
-         "unita": "g",
-         "reparto": "Frutta e verdura",
-         "costo": 0.33
-        },
-        {
-         "nome": "miele",
-         "quantita": 10,
-         "unita": "g",
-         "reparto": "Dispensa",
-         "costo": 0.1
         }
        ],
-       "kcal": 717,
-       "proteine": 25,
+       "kcal": 733,
+       "proteine": 26,
        "carboidrati": 94,
-       "grassi": 26,
+       "grassi": 27,
        "tag": [
         "frutta secca"
        ]
       },
       {
        "tipo": "pranzo",
-       "piatto": "Orzotto con funghi champignon, piselli e fiocchi di latte",
+       "piatto": "Polenta con macinato di manzo magro, passata di pomodoro e olio extravergine",
        "minuti": 30,
        "ingredienti": [
         {
-         "nome": "orzo perlato",
-         "quantita": 130,
+         "nome": "polenta (farina di mais)",
+         "quantita": 140,
          "unita": "g",
          "reparto": "Dispensa",
-         "costo": 0.33
+         "costo": 0.28
         },
         {
-         "nome": "funghi champignon",
+         "nome": "macinato di manzo magro",
+         "quantita": 220,
+         "unita": "g",
+         "reparto": "Carne e pesce",
+         "costo": 2.64
+        },
+        {
+         "nome": "passata di pomodoro",
          "quantita": 200,
          "unita": "g",
-         "reparto": "Frutta e verdura",
-         "costo": 1.2
-        },
-        {
-         "nome": "piselli surgelati",
-         "quantita": 120,
-         "unita": "g",
-         "reparto": "Surgelati",
-         "costo": 0.36
-        },
-        {
-         "nome": "parmigiano",
-         "quantita": 25,
-         "unita": "g",
-         "reparto": "Latticini e uova",
-         "costo": 0.5
+         "reparto": "Dispensa",
+         "costo": 0.32
         },
         {
          "nome": "olio extravergine",
@@ -758,38 +499,323 @@
          "unita": "ml",
          "reparto": "Dispensa",
          "costo": 0.18
-        },
-        {
-         "nome": "fiocchi di latte",
-         "quantita": 100,
-         "unita": "g",
-         "reparto": "Latticini e uova",
-         "costo": 0.8
         }
        ],
-       "kcal": 944,
-       "proteine": 45,
-       "carboidrati": 118,
-       "grassi": 32,
+       "kcal": 1035,
+       "proteine": 60,
+       "carboidrati": 116,
+       "grassi": 34,
        "tag": [
-        "legumi"
+        "carne rossa"
        ]
       },
       {
        "tipo": "cena",
-       "piatto": "Sgombro al forno con cavolo verza stufato e pane integrale",
-       "minuti": 30,
+       "piatto": "Uova con cavolo verza, carote, pane integrale e olio extravergine",
+       "minuti": 25,
        "ingredienti": [
         {
-         "nome": "sgombro",
-         "quantita": 200,
-         "unita": "g",
-         "reparto": "Carne e pesce",
-         "costo": 2.0
+         "nome": "uova",
+         "quantita": 4,
+         "unita": "pz",
+         "reparto": "Latticini e uova",
+         "costo": 1.2
         },
         {
          "nome": "cavolo verza",
          "quantita": 250,
+         "unita": "g",
+         "reparto": "Frutta e verdura",
+         "costo": 0.4
+        },
+        {
+         "nome": "carote",
+         "quantita": 200,
+         "unita": "g",
+         "reparto": "Frutta e verdura",
+         "costo": 0.28
+        },
+        {
+         "nome": "pane integrale",
+         "quantita": 100,
+         "unita": "g",
+         "reparto": "Panetteria",
+         "costo": 0.4
+        },
+        {
+         "nome": "olio extravergine",
+         "quantita": 15,
+         "unita": "ml",
+         "reparto": "Dispensa",
+         "costo": 0.14
+        }
+       ],
+       "kcal": 865,
+       "proteine": 46,
+       "carboidrati": 82,
+       "grassi": 40,
+       "tag": [
+        "uova"
+       ]
+      }
+     ]
+    },
+    {
+     "giorno": "venerdì",
+     "data": "2026-12-18",
+     "pasti": [
+      {
+       "tipo": "colazione",
+       "piatto": "Pane bianco con miele, latte parzialmente scremato, kiwi e noci",
+       "minuti": 10,
+       "ingredienti": [
+        {
+         "nome": "pane bianco",
+         "quantita": 110,
+         "unita": "g",
+         "reparto": "Panetteria",
+         "costo": 0.35
+        },
+        {
+         "nome": "miele",
+         "quantita": 20,
+         "unita": "g",
+         "reparto": "Dispensa",
+         "costo": 0.2
+        },
+        {
+         "nome": "latte parzialmente scremato",
+         "quantita": 250,
+         "unita": "ml",
+         "reparto": "Latticini e uova",
+         "costo": 0.38
+        },
+        {
+         "nome": "kiwi",
+         "quantita": 180,
+         "unita": "g",
+         "reparto": "Frutta e verdura",
+         "costo": 0.54
+        },
+        {
+         "nome": "noci",
+         "quantita": 25,
+         "unita": "g",
+         "reparto": "Dispensa",
+         "costo": 0.35
+        }
+       ],
+       "kcal": 750,
+       "proteine": 24,
+       "carboidrati": 122,
+       "grassi": 22,
+       "tag": [
+        "frutta secca"
+       ]
+      },
+      {
+       "tipo": "pranzo",
+       "piatto": "Orzo perlato con gamberi, carciofi e olio extravergine",
+       "minuti": 30,
+       "ingredienti": [
+        {
+         "nome": "orzo perlato",
+         "quantita": 140,
+         "unita": "g",
+         "reparto": "Dispensa",
+         "costo": 0.35
+        },
+        {
+         "nome": "gamberi",
+         "quantita": 240,
+         "unita": "g",
+         "reparto": "Carne e pesce",
+         "costo": 4.32
+        },
+        {
+         "nome": "carciofi",
+         "quantita": 250,
+         "unita": "g",
+         "reparto": "Frutta e verdura",
+         "costo": 1.0
+        },
+        {
+         "nome": "olio extravergine",
+         "quantita": 25,
+         "unita": "ml",
+         "reparto": "Dispensa",
+         "costo": 0.23
+        }
+       ],
+       "kcal": 1015,
+       "proteine": 65,
+       "carboidrati": 132,
+       "grassi": 28,
+       "tag": [
+        "pesce"
+       ]
+      },
+      {
+       "tipo": "cena",
+       "piatto": "Petto di tacchino con patate dolci, broccoli e olio extravergine",
+       "minuti": 30,
+       "ingredienti": [
+        {
+         "nome": "petto di tacchino",
+         "quantita": 230,
+         "unita": "g",
+         "reparto": "Carne e pesce",
+         "costo": 2.3
+        },
+        {
+         "nome": "patate dolci",
+         "quantita": 300,
+         "unita": "g",
+         "reparto": "Frutta e verdura",
+         "costo": 0.84
+        },
+        {
+         "nome": "broccoli",
+         "quantita": 200,
+         "unita": "g",
+         "reparto": "Frutta e verdura",
+         "costo": 0.5
+        },
+        {
+         "nome": "olio extravergine",
+         "quantita": 25,
+         "unita": "ml",
+         "reparto": "Dispensa",
+         "costo": 0.23
+        }
+       ],
+       "kcal": 771,
+       "proteine": 66,
+       "carboidrati": 74,
+       "grassi": 26,
+       "tag": [
+        "carne bianca"
+       ]
+      }
+     ]
+    },
+    {
+     "giorno": "sabato",
+     "data": "2026-12-19",
+     "pasti": [
+      {
+       "tipo": "colazione",
+       "piatto": "Fiocchi d'avena con latte intero, pompelmo, cioccolato fondente e mandorle",
+       "minuti": 10,
+       "ingredienti": [
+        {
+         "nome": "fiocchi d'avena",
+         "quantita": 80,
+         "unita": "g",
+         "reparto": "Dispensa",
+         "costo": 0.28
+        },
+        {
+         "nome": "latte intero",
+         "quantita": 250,
+         "unita": "ml",
+         "reparto": "Latticini e uova",
+         "costo": 0.4
+        },
+        {
+         "nome": "pompelmo",
+         "quantita": 200,
+         "unita": "g",
+         "reparto": "Frutta e verdura",
+         "costo": 0.44
+        },
+        {
+         "nome": "cioccolato fondente",
+         "quantita": 25,
+         "unita": "g",
+         "reparto": "Dispensa",
+         "costo": 0.45
+        },
+        {
+         "nome": "mandorle",
+         "quantita": 20,
+         "unita": "g",
+         "reparto": "Dispensa",
+         "costo": 0.28
+        }
+       ],
+       "kcal": 807,
+       "proteine": 26,
+       "carboidrati": 96,
+       "grassi": 36,
+       "tag": [
+        "frutta secca"
+       ]
+      },
+      {
+       "tipo": "pranzo",
+       "piatto": "Manzo magro con patate dolci, spinaci e olio extravergine",
+       "minuti": 30,
+       "ingredienti": [
+        {
+         "nome": "manzo magro",
+         "quantita": 240,
+         "unita": "g",
+         "reparto": "Carne e pesce",
+         "costo": 3.84
+        },
+        {
+         "nome": "patate dolci",
+         "quantita": 350,
+         "unita": "g",
+         "reparto": "Frutta e verdura",
+         "costo": 0.98
+        },
+        {
+         "nome": "spinaci",
+         "quantita": 200,
+         "unita": "g",
+         "reparto": "Frutta e verdura",
+         "costo": 0.8
+        },
+        {
+         "nome": "olio extravergine",
+         "quantita": 25,
+         "unita": "ml",
+         "reparto": "Dispensa",
+         "costo": 0.23
+        }
+       ],
+       "kcal": 862,
+       "proteine": 64,
+       "carboidrati": 77,
+       "grassi": 34,
+       "tag": [
+        "carne rossa"
+       ]
+      },
+      {
+       "tipo": "cena",
+       "piatto": "Orata con finocchi, cavolfiore, pane integrale e olio extravergine",
+       "minuti": 30,
+       "ingredienti": [
+        {
+         "nome": "orata",
+         "quantita": 280,
+         "unita": "g",
+         "reparto": "Carne e pesce",
+         "costo": 3.92
+        },
+        {
+         "nome": "finocchi",
+         "quantita": 250,
+         "unita": "g",
+         "reparto": "Frutta e verdura",
+         "costo": 0.5
+        },
+        {
+         "nome": "cavolfiore",
+         "quantita": 200,
          "unita": "g",
          "reparto": "Frutta e verdura",
          "costo": 0.4
@@ -803,186 +829,18 @@
         },
         {
          "nome": "olio extravergine",
-         "quantita": 20,
-         "unita": "ml",
-         "reparto": "Dispensa",
-         "costo": 0.18
-        },
-        {
-         "nome": "pompelmo",
-         "quantita": 150,
-         "unita": "g",
-         "reparto": "Frutta e verdura",
-         "costo": 0.33
-        }
-       ],
-       "kcal": 1003,
-       "proteine": 55,
-       "carboidrati": 86,
-       "grassi": 50,
-       "tag": [
-        "pesce"
-       ]
-      }
-     ]
-    },
-    {
-     "giorno": "sabato",
-     "data": "2026-12-19",
-     "pasti": [
-      {
-       "tipo": "colazione",
-       "piatto": "Pancake d'avena e albume con pera e cioccolato fondente",
-       "minuti": 15,
-       "ingredienti": [
-        {
-         "nome": "fiocchi d'avena",
-         "quantita": 90,
-         "unita": "g",
-         "reparto": "Dispensa",
-         "costo": 0.32
-        },
-        {
-         "nome": "albume",
-         "quantita": 150,
-         "unita": "g",
-         "reparto": "Latticini e uova",
-         "costo": 0.9
-        },
-        {
-         "nome": "uova",
-         "quantita": 1,
-         "unita": "pz",
-         "reparto": "Latticini e uova",
-         "costo": 0.3
-        },
-        {
-         "nome": "pera",
-         "quantita": 150,
-         "unita": "g",
-         "reparto": "Frutta e verdura",
-         "costo": 0.36
-        },
-        {
-         "nome": "cioccolato fondente",
-         "quantita": 20,
-         "unita": "g",
-         "reparto": "Dispensa",
-         "costo": 0.36
-        },
-        {
-         "nome": "miele",
-         "quantita": 10,
-         "unita": "g",
-         "reparto": "Dispensa",
-         "costo": 0.1
-        }
-       ],
-       "kcal": 722,
-       "proteine": 38,
-       "carboidrati": 93,
-       "grassi": 20,
-       "tag": [
-        "uova"
-       ]
-      },
-      {
-       "tipo": "pranzo",
-       "piatto": "Couscous con gamberi, carote e hummus",
-       "minuti": 25,
-       "ingredienti": [
-        {
-         "nome": "couscous",
-         "quantita": 130,
-         "unita": "g",
-         "reparto": "Dispensa",
-         "costo": 0.39
-        },
-        {
-         "nome": "gamberi",
-         "quantita": 200,
-         "unita": "g",
-         "reparto": "Carne e pesce",
-         "costo": 3.6
-        },
-        {
-         "nome": "carote",
-         "quantita": 150,
-         "unita": "g",
-         "reparto": "Frutta e verdura",
-         "costo": 0.21
-        },
-        {
-         "nome": "hummus",
-         "quantita": 60,
-         "unita": "g",
-         "reparto": "Latticini e uova",
-         "costo": 0.54
-        },
-        {
-         "nome": "olio extravergine",
-         "quantita": 20,
-         "unita": "ml",
-         "reparto": "Dispensa",
-         "costo": 0.18
-        }
-       ],
-       "kcal": 1000,
-       "proteine": 58,
-       "carboidrati": 120,
-       "grassi": 33,
-       "tag": [
-        "legumi",
-        "pesce"
-       ]
-      },
-      {
-       "tipo": "cena",
-       "piatto": "Scaloppine di petto di tacchino con cavolfiore e patate",
-       "minuti": 30,
-       "ingredienti": [
-        {
-         "nome": "petto di tacchino",
-         "quantita": 220,
-         "unita": "g",
-         "reparto": "Carne e pesce",
-         "costo": 2.2
-        },
-        {
-         "nome": "cavolfiore",
-         "quantita": 250,
-         "unita": "g",
-         "reparto": "Frutta e verdura",
-         "costo": 0.5
-        },
-        {
-         "nome": "patate",
-         "quantita": 300,
-         "unita": "g",
-         "reparto": "Frutta e verdura",
-         "costo": 0.36
-        },
-        {
-         "nome": "olio extravergine",
          "quantita": 25,
          "unita": "ml",
          "reparto": "Dispensa",
          "costo": 0.23
-        },
-        {
-         "nome": "pane integrale",
-         "quantita": 60,
-         "unita": "g",
-         "reparto": "Panetteria",
-         "costo": 0.24
         }
        ],
-       "kcal": 878,
-       "proteine": 69,
-       "carboidrati": 90,
-       "grassi": 28,
+       "kcal": 911,
+       "proteine": 71,
+       "carboidrati": 82,
+       "grassi": 35,
        "tag": [
-        "carne bianca"
+        "pesce"
        ]
       }
      ]
@@ -993,141 +851,127 @@
      "pasti": [
       {
        "tipo": "colazione",
-       "piatto": "Pane bianco tostato con ricotta, miele, noci e arancia",
+       "piatto": "Pane integrale con ricotta, miele, pera e nocciole",
        "minuti": 10,
        "ingredienti": [
         {
-         "nome": "pane bianco",
+         "nome": "pane integrale",
          "quantita": 100,
          "unita": "g",
          "reparto": "Panetteria",
-         "costo": 0.32
+         "costo": 0.4
         },
         {
          "nome": "ricotta",
-         "quantita": 120,
+         "quantita": 150,
          "unita": "g",
          "reparto": "Latticini e uova",
-         "costo": 0.84
+         "costo": 1.05
         },
         {
          "nome": "miele",
-         "quantita": 20,
+         "quantita": 15,
          "unita": "g",
          "reparto": "Dispensa",
-         "costo": 0.2
+         "costo": 0.15
         },
         {
-         "nome": "noci",
-         "quantita": 20,
-         "unita": "g",
-         "reparto": "Dispensa",
-         "costo": 0.28
-        },
-        {
-         "nome": "arancia",
-         "quantita": 200,
+         "nome": "pera",
+         "quantita": 180,
          "unita": "g",
          "reparto": "Frutta e verdura",
-         "costo": 0.36
+         "costo": 0.43
+        },
+        {
+         "nome": "nocciole",
+         "quantita": 25,
+         "unita": "g",
+         "reparto": "Dispensa",
+         "costo": 0.4
         }
        ],
-       "kcal": 731,
-       "proteine": 24,
-       "carboidrati": 104,
-       "grassi": 27,
+       "kcal": 780,
+       "proteine": 27,
+       "carboidrati": 94,
+       "grassi": 35,
        "tag": [
         "frutta secca"
        ]
       },
       {
        "tipo": "pranzo",
-       "piatto": "Polenta con ragù di vitello e funghi champignon",
-       "minuti": 30,
+       "piatto": "Pasta di semola con fagioli borlotti cotti, radicchio, pecorino e olio extravergine",
+       "minuti": 25,
        "ingredienti": [
         {
-         "nome": "polenta (farina di mais)",
-         "quantita": 130,
+         "nome": "pasta di semola",
+         "quantita": 135,
          "unita": "g",
          "reparto": "Dispensa",
-         "costo": 0.26
+         "costo": 0.2
         },
         {
-         "nome": "vitello",
-         "quantita": 180,
+         "nome": "fagioli borlotti cotti",
+         "quantita": 220,
          "unita": "g",
-         "reparto": "Carne e pesce",
-         "costo": 3.6
+         "reparto": "Dispensa",
+         "costo": 0.51
         },
         {
-         "nome": "funghi champignon",
-         "quantita": 150,
+         "nome": "radicchio",
+         "quantita": 200,
          "unita": "g",
          "reparto": "Frutta e verdura",
-         "costo": 0.9
+         "costo": 0.6
         },
         {
-         "nome": "passata di pomodoro",
-         "quantita": 120,
-         "unita": "g",
-         "reparto": "Dispensa",
-         "costo": 0.19
-        },
-        {
-         "nome": "parmigiano",
+         "nome": "pecorino",
          "quantita": 25,
          "unita": "g",
          "reparto": "Latticini e uova",
-         "costo": 0.5
+         "costo": 0.42
         },
         {
          "nome": "olio extravergine",
-         "quantita": 20,
+         "quantita": 25,
          "unita": "ml",
          "reparto": "Dispensa",
-         "costo": 0.18
+         "costo": 0.23
         }
        ],
-       "kcal": 996,
-       "proteine": 63,
-       "carboidrati": 109,
-       "grassi": 33,
+       "kcal": 1028,
+       "proteine": 41,
+       "carboidrati": 139,
+       "grassi": 34,
        "tag": [
-        "carne rossa"
+        "legumi"
        ]
       },
       {
        "tipo": "cena",
-       "piatto": "Insalatona con tonno al naturale, fagioli cannellini, mozzarella e rucola",
-       "minuti": 15,
+       "piatto": "Vitello con cavolo verza, zucca, pane integrale e olio extravergine",
+       "minuti": 30,
        "ingredienti": [
         {
-         "nome": "tonno al naturale",
-         "quantita": 140,
+         "nome": "vitello",
+         "quantita": 240,
          "unita": "g",
          "reparto": "Carne e pesce",
-         "costo": 1.96
+         "costo": 4.8
         },
         {
-         "nome": "fagioli cannellini cotti",
-         "quantita": 150,
-         "unita": "g",
-         "reparto": "Dispensa",
-         "costo": 0.34
-        },
-        {
-         "nome": "mozzarella",
-         "quantita": 80,
-         "unita": "g",
-         "reparto": "Latticini e uova",
-         "costo": 0.72
-        },
-        {
-         "nome": "rucola",
-         "quantita": 80,
+         "nome": "cavolo verza",
+         "quantita": 250,
          "unita": "g",
          "reparto": "Frutta e verdura",
-         "costo": 0.64
+         "costo": 0.4
+        },
+        {
+         "nome": "zucca",
+         "quantita": 250,
+         "unita": "g",
+         "reparto": "Frutta e verdura",
+         "costo": 0.45
         },
         {
          "nome": "pane integrale",
@@ -1144,13 +988,12 @@
          "costo": 0.18
         }
        ],
-       "kcal": 922,
-       "proteine": 71,
-       "carboidrati": 70,
-       "grassi": 39,
+       "kcal": 809,
+       "proteine": 67,
+       "carboidrati": 75,
+       "grassi": 29,
        "tag": [
-        "legumi",
-        "pesce"
+        "carne rossa"
        ]
       }
      ]
@@ -1195,29 +1038,29 @@
      "pasti": [
       {
        "tipo": "colazione",
-       "piatto": "Porridge d'avena con mela, noci e miele",
+       "piatto": "Fiocchi d'avena con latte intero, mela, noci e miele",
        "minuti": 10,
        "ingredienti": [
         {
          "nome": "fiocchi d'avena",
-         "quantita": 65,
+         "quantita": 60,
          "unita": "g",
          "reparto": "Dispensa",
-         "costo": 0.23
+         "costo": 0.21
         },
         {
-         "nome": "latte parzialmente scremato",
+         "nome": "latte intero",
          "quantita": 200,
          "unita": "ml",
          "reparto": "Latticini e uova",
-         "costo": 0.3
+         "costo": 0.32
         },
         {
          "nome": "mela",
-         "quantita": 150,
+         "quantita": 120,
          "unita": "g",
          "reparto": "Frutta e verdura",
-         "costo": 0.33
+         "costo": 0.26
         },
         {
          "nome": "noci",
@@ -1234,39 +1077,32 @@
          "costo": 0.1
         }
        ],
-       "kcal": 542,
-       "proteine": 18,
-       "carboidrati": 81,
-       "grassi": 18,
+       "kcal": 545,
+       "proteine": 17,
+       "carboidrati": 73,
+       "grassi": 22,
        "tag": [
         "frutta secca"
        ]
       },
       {
        "tipo": "pranzo",
-       "piatto": "Pasta integrale con ceci, spinaci e parmigiano",
+       "piatto": "Pasta integrale con broccoli, parmigiano e olio extravergine",
        "minuti": 25,
        "ingredienti": [
         {
          "nome": "pasta integrale",
-         "quantita": 90,
+         "quantita": 95,
          "unita": "g",
          "reparto": "Dispensa",
-         "costo": 0.2
+         "costo": 0.21
         },
         {
-         "nome": "ceci cotti",
-         "quantita": 140,
-         "unita": "g",
-         "reparto": "Dispensa",
-         "costo": 0.35
-        },
-        {
-         "nome": "spinaci",
-         "quantita": 150,
+         "nome": "broccoli",
+         "quantita": 200,
          "unita": "g",
          "reparto": "Frutta e verdura",
-         "costo": 0.6
+         "costo": 0.5
         },
         {
          "nome": "parmigiano",
@@ -1277,65 +1113,56 @@
         },
         {
          "nome": "olio extravergine",
-         "quantita": 15,
+         "quantita": 18,
          "unita": "ml",
          "reparto": "Dispensa",
-         "costo": 0.14
+         "costo": 0.16
         }
        ],
-       "kcal": 698,
-       "proteine": 31,
-       "carboidrati": 94,
+       "kcal": 606,
+       "proteine": 23,
+       "carboidrati": 80,
        "grassi": 24,
-       "tag": [
-        "legumi"
-       ]
+       "tag": []
       },
       {
        "tipo": "cena",
-       "piatto": "Petto di pollo alla piastra con patate e finocchi",
-       "minuti": 30,
+       "piatto": "Petto di pollo con zucca, pane integrale e olio extravergine",
+       "minuti": 25,
        "ingredienti": [
         {
          "nome": "petto di pollo",
-         "quantita": 170,
+         "quantita": 190,
          "unita": "g",
          "reparto": "Carne e pesce",
-         "costo": 1.61
+         "costo": 1.8
         },
         {
-         "nome": "patate",
-         "quantita": 200,
+         "nome": "zucca",
+         "quantita": 250,
          "unita": "g",
          "reparto": "Frutta e verdura",
-         "costo": 0.24
-        },
-        {
-         "nome": "finocchi",
-         "quantita": 200,
-         "unita": "g",
-         "reparto": "Frutta e verdura",
-         "costo": 0.4
+         "costo": 0.45
         },
         {
          "nome": "pane integrale",
-         "quantita": 50,
+         "quantita": 70,
          "unita": "g",
          "reparto": "Panetteria",
-         "costo": 0.2
+         "costo": 0.28
         },
         {
          "nome": "olio extravergine",
-         "quantita": 15,
+         "quantita": 20,
          "unita": "ml",
          "reparto": "Dispensa",
-         "costo": 0.14
+         "costo": 0.18
         }
        ],
-       "kcal": 650,
-       "proteine": 50,
-       "carboidrati": 70,
-       "grassi": 18,
+       "kcal": 612,
+       "proteine": 52,
+       "carboidrati": 46,
+       "grassi": 24,
        "tag": [
         "carne bianca"
        ]
@@ -1348,136 +1175,9 @@
      "pasti": [
       {
        "tipo": "colazione",
-       "piatto": "Yogurt greco con pera, mandorle e cioccolato fondente",
-       "minuti": 5,
+       "piatto": "Pane integrale con burro, marmellata, yogurt greco e arancia",
+       "minuti": 10,
        "ingredienti": [
-        {
-         "nome": "yogurt greco 0%",
-         "quantita": 200,
-         "unita": "g",
-         "reparto": "Latticini e uova",
-         "costo": 0.9
-        },
-        {
-         "nome": "fiocchi d'avena",
-         "quantita": 50,
-         "unita": "g",
-         "reparto": "Dispensa",
-         "costo": 0.17
-        },
-        {
-         "nome": "pera",
-         "quantita": 150,
-         "unita": "g",
-         "reparto": "Frutta e verdura",
-         "costo": 0.36
-        },
-        {
-         "nome": "mandorle",
-         "quantita": 15,
-         "unita": "g",
-         "reparto": "Dispensa",
-         "costo": 0.21
-        },
-        {
-         "nome": "cioccolato fondente",
-         "quantita": 10,
-         "unita": "g",
-         "reparto": "Dispensa",
-         "costo": 0.18
-        }
-       ],
-       "kcal": 532,
-       "proteine": 31,
-       "carboidrati": 67,
-       "grassi": 16,
-       "tag": [
-        "frutta secca"
-       ]
-      },
-      {
-       "tipo": "pranzo",
-       "piatto": "Risotto alla zucca con parmigiano, noci e bresaola",
-       "minuti": 30,
-       "ingredienti": [
-        {
-         "nome": "riso",
-         "quantita": 90,
-         "unita": "g",
-         "reparto": "Dispensa",
-         "costo": 0.23
-        },
-        {
-         "nome": "zucca",
-         "quantita": 200,
-         "unita": "g",
-         "reparto": "Frutta e verdura",
-         "costo": 0.36
-        },
-        {
-         "nome": "cipolle",
-         "quantita": 30,
-         "unita": "g",
-         "reparto": "Frutta e verdura",
-         "costo": 0.04
-        },
-        {
-         "nome": "parmigiano",
-         "quantita": 20,
-         "unita": "g",
-         "reparto": "Latticini e uova",
-         "costo": 0.4
-        },
-        {
-         "nome": "noci",
-         "quantita": 10,
-         "unita": "g",
-         "reparto": "Dispensa",
-         "costo": 0.14
-        },
-        {
-         "nome": "olio extravergine",
-         "quantita": 15,
-         "unita": "ml",
-         "reparto": "Dispensa",
-         "costo": 0.14
-        },
-        {
-         "nome": "bresaola",
-         "quantita": 60,
-         "unita": "g",
-         "reparto": "Carne e pesce",
-         "costo": 1.92
-        }
-       ],
-       "kcal": 735,
-       "proteine": 36,
-       "carboidrati": 86,
-       "grassi": 28,
-       "tag": [
-        "frutta secca",
-        "salumi"
-       ]
-      },
-      {
-       "tipo": "cena",
-       "piatto": "Filetti di merluzzo al limone con broccoli e pane integrale",
-       "minuti": 25,
-       "ingredienti": [
-        {
-         "nome": "merluzzo",
-         "quantita": 200,
-         "unita": "g",
-         "reparto": "Carne e pesce",
-         "costo": 2.8
-        },
-        {
-         "nome": "broccoli",
-         "quantita": 250,
-         "unita": "g",
-         "reparto": "Frutta e verdura",
-         "costo": 0.62
-        },
         {
          "nome": "pane integrale",
          "quantita": 80,
@@ -1486,18 +1186,25 @@
          "costo": 0.32
         },
         {
-         "nome": "limone",
-         "quantita": 30,
+         "nome": "burro",
+         "quantita": 10,
          "unita": "g",
-         "reparto": "Frutta e verdura",
-         "costo": 0.07
+         "reparto": "Latticini e uova",
+         "costo": 0.09
         },
         {
-         "nome": "olio extravergine",
+         "nome": "marmellata",
          "quantita": 15,
-         "unita": "ml",
+         "unita": "g",
          "reparto": "Dispensa",
-         "costo": 0.14
+         "costo": 0.09
+        },
+        {
+         "nome": "yogurt greco 0%",
+         "quantita": 120,
+         "unita": "g",
+         "reparto": "Latticini e uova",
+         "costo": 0.54
         },
         {
          "nome": "arancia",
@@ -1507,10 +1214,92 @@
          "costo": 0.27
         }
        ],
-       "kcal": 650,
+       "kcal": 451,
+       "proteine": 21,
+       "carboidrati": 68,
+       "grassi": 11,
+       "tag": []
+      },
+      {
+       "tipo": "pranzo",
+       "piatto": "Riso integrale con lenticchie cotte, carote e olio extravergine",
+       "minuti": 30,
+       "ingredienti": [
+        {
+         "nome": "riso integrale",
+         "quantita": 90,
+         "unita": "g",
+         "reparto": "Dispensa",
+         "costo": 0.29
+        },
+        {
+         "nome": "lenticchie cotte",
+         "quantita": 160,
+         "unita": "g",
+         "reparto": "Dispensa",
+         "costo": 0.4
+        },
+        {
+         "nome": "carote",
+         "quantita": 180,
+         "unita": "g",
+         "reparto": "Frutta e verdura",
+         "costo": 0.25
+        },
+        {
+         "nome": "olio extravergine",
+         "quantita": 18,
+         "unita": "ml",
+         "reparto": "Dispensa",
+         "costo": 0.16
+        }
+       ],
+       "kcal": 686,
+       "proteine": 21,
+       "carboidrati": 108,
+       "grassi": 20,
+       "tag": [
+        "legumi"
+       ]
+      },
+      {
+       "tipo": "cena",
+       "piatto": "Merluzzo con cavolfiore, patate e olio extravergine",
+       "minuti": 30,
+       "ingredienti": [
+        {
+         "nome": "merluzzo",
+         "quantita": 240,
+         "unita": "g",
+         "reparto": "Carne e pesce",
+         "costo": 3.36
+        },
+        {
+         "nome": "cavolfiore",
+         "quantita": 200,
+         "unita": "g",
+         "reparto": "Frutta e verdura",
+         "costo": 0.4
+        },
+        {
+         "nome": "patate",
+         "quantita": 220,
+         "unita": "g",
+         "reparto": "Frutta e verdura",
+         "costo": 0.26
+        },
+        {
+         "nome": "olio extravergine",
+         "quantita": 22,
+         "unita": "ml",
+         "reparto": "Dispensa",
+         "costo": 0.2
+        }
+       ],
+       "kcal": 595,
        "proteine": 52,
-       "carboidrati": 74,
-       "grassi": 19,
+       "carboidrati": 47,
+       "grassi": 23,
        "tag": [
         "pesce"
        ]
@@ -1523,8 +1312,8 @@
      "pasti": [
       {
        "tipo": "colazione",
-       "piatto": "Fette biscottate con ricotta, marmellata e kiwi",
-       "minuti": 5,
+       "piatto": "Fette biscottate con ricotta, pera e mandorle",
+       "minuti": 10,
        "ingredienti": [
         {
          "nome": "fette biscottate",
@@ -1535,141 +1324,108 @@
         },
         {
          "nome": "ricotta",
-         "quantita": 90,
+         "quantita": 110,
          "unita": "g",
          "reparto": "Latticini e uova",
-         "costo": 0.63
+         "costo": 0.77
         },
         {
-         "nome": "marmellata",
-         "quantita": 20,
-         "unita": "g",
-         "reparto": "Dispensa",
-         "costo": 0.12
-        },
-        {
-         "nome": "kiwi",
-         "quantita": 150,
+         "nome": "pera",
+         "quantita": 140,
          "unita": "g",
          "reparto": "Frutta e verdura",
-         "costo": 0.45
+         "costo": 0.34
         },
         {
-         "nome": "latte parzialmente scremato",
-         "quantita": 150,
-         "unita": "ml",
-         "reparto": "Latticini e uova",
-         "costo": 0.23
+         "nome": "mandorle",
+         "quantita": 15,
+         "unita": "g",
+         "reparto": "Dispensa",
+         "costo": 0.21
         }
        ],
-       "kcal": 549,
-       "proteine": 21,
-       "carboidrati": 81,
-       "grassi": 16,
-       "tag": []
+       "kcal": 537,
+       "proteine": 19,
+       "carboidrati": 64,
+       "grassi": 23,
+       "tag": [
+        "frutta secca"
+       ]
       },
       {
        "tipo": "pranzo",
-       "piatto": "Zuppa di farro e lenticchie con carote e sedano",
+       "piatto": "Farro con ceci cotti, spinaci e olio extravergine",
        "minuti": 30,
        "ingredienti": [
         {
          "nome": "farro",
-         "quantita": 80,
+         "quantita": 90,
          "unita": "g",
          "reparto": "Dispensa",
-         "costo": 0.32
+         "costo": 0.36
         },
         {
-         "nome": "lenticchie cotte",
-         "quantita": 150,
+         "nome": "ceci cotti",
+         "quantita": 160,
          "unita": "g",
          "reparto": "Dispensa",
-         "costo": 0.38
+         "costo": 0.4
         },
         {
-         "nome": "carote",
-         "quantita": 100,
+         "nome": "spinaci",
+         "quantita": 180,
          "unita": "g",
          "reparto": "Frutta e verdura",
-         "costo": 0.14
-        },
-        {
-         "nome": "sedano",
-         "quantita": 50,
-         "unita": "g",
-         "reparto": "Frutta e verdura",
-         "costo": 0.1
-        },
-        {
-         "nome": "passata di pomodoro",
-         "quantita": 100,
-         "unita": "g",
-         "reparto": "Dispensa",
-         "costo": 0.16
+         "costo": 0.72
         },
         {
          "nome": "olio extravergine",
-         "quantita": 15,
+         "quantita": 18,
          "unita": "ml",
          "reparto": "Dispensa",
-         "costo": 0.14
-        },
-        {
-         "nome": "pane integrale",
-         "quantita": 30,
-         "unita": "g",
-         "reparto": "Panetteria",
-         "costo": 0.12
+         "costo": 0.16
         }
        ],
-       "kcal": 698,
-       "proteine": 29,
-       "carboidrati": 105,
-       "grassi": 18,
+       "kcal": 686,
+       "proteine": 30,
+       "carboidrati": 93,
+       "grassi": 24,
        "tag": [
         "legumi"
        ]
       },
       {
        "tipo": "cena",
-       "piatto": "Frittata con spinaci, patate dolci e radicchio",
+       "piatto": "Lonza di maiale con radicchio, finocchi, pane integrale e olio extravergine",
        "minuti": 25,
        "ingredienti": [
         {
-         "nome": "uova",
-         "quantita": 2,
-         "unita": "pz",
-         "reparto": "Latticini e uova",
-         "costo": 0.6
-        },
-        {
-         "nome": "spinaci",
-         "quantita": 150,
+         "nome": "lonza di maiale",
+         "quantita": 160,
          "unita": "g",
-         "reparto": "Frutta e verdura",
-         "costo": 0.6
-        },
-        {
-         "nome": "patate dolci",
-         "quantita": 180,
-         "unita": "g",
-         "reparto": "Frutta e verdura",
-         "costo": 0.5
+         "reparto": "Carne e pesce",
+         "costo": 1.44
         },
         {
          "nome": "radicchio",
-         "quantita": 100,
+         "quantita": 180,
          "unita": "g",
          "reparto": "Frutta e verdura",
-         "costo": 0.3
+         "costo": 0.54
+        },
+        {
+         "nome": "finocchi",
+         "quantita": 180,
+         "unita": "g",
+         "reparto": "Frutta e verdura",
+         "costo": 0.36
         },
         {
          "nome": "pane integrale",
-         "quantita": 50,
+         "quantita": 60,
          "unita": "g",
          "reparto": "Panetteria",
-         "costo": 0.2
+         "costo": 0.24
         },
         {
          "nome": "olio extravergine",
@@ -1679,12 +1435,12 @@
          "costo": 0.14
         }
        ],
-       "kcal": 631,
-       "proteine": 28,
-       "carboidrati": 69,
-       "grassi": 28,
+       "kcal": 609,
+       "proteine": 44,
+       "carboidrati": 48,
+       "grassi": 27,
        "tag": [
-        "uova"
+        "carne rossa"
        ]
       }
      ]
@@ -1695,166 +1451,8 @@
      "pasti": [
       {
        "tipo": "colazione",
-       "piatto": "Pane integrale tostato con burro di arachidi, banana e latte",
-       "minuti": 5,
-       "ingredienti": [
-        {
-         "nome": "pane integrale",
-         "quantita": 80,
-         "unita": "g",
-         "reparto": "Panetteria",
-         "costo": 0.32
-        },
-        {
-         "nome": "burro di arachidi",
-         "quantita": 25,
-         "unita": "g",
-         "reparto": "Dispensa",
-         "costo": 0.23
-        },
-        {
-         "nome": "banana",
-         "quantita": 120,
-         "unita": "g",
-         "reparto": "Frutta e verdura",
-         "costo": 0.24
-        },
-        {
-         "nome": "latte parzialmente scremato",
-         "quantita": 200,
-         "unita": "ml",
-         "reparto": "Latticini e uova",
-         "costo": 0.3
-        }
-       ],
-       "kcal": 549,
-       "proteine": 22,
-       "carboidrati": 79,
-       "grassi": 19,
-       "tag": []
-      },
-      {
-       "tipo": "pranzo",
-       "piatto": "Pasta di semola al ragù magro di manzo con parmigiano",
-       "minuti": 30,
-       "ingredienti": [
-        {
-         "nome": "pasta di semola",
-         "quantita": 90,
-         "unita": "g",
-         "reparto": "Dispensa",
-         "costo": 0.14
-        },
-        {
-         "nome": "macinato di manzo magro",
-         "quantita": 110,
-         "unita": "g",
-         "reparto": "Carne e pesce",
-         "costo": 1.32
-        },
-        {
-         "nome": "passata di pomodoro",
-         "quantita": 150,
-         "unita": "g",
-         "reparto": "Dispensa",
-         "costo": 0.24
-        },
-        {
-         "nome": "carote",
-         "quantita": 50,
-         "unita": "g",
-         "reparto": "Frutta e verdura",
-         "costo": 0.07
-        },
-        {
-         "nome": "cipolle",
-         "quantita": 30,
-         "unita": "g",
-         "reparto": "Frutta e verdura",
-         "costo": 0.04
-        },
-        {
-         "nome": "parmigiano",
-         "quantita": 15,
-         "unita": "g",
-         "reparto": "Latticini e uova",
-         "costo": 0.3
-        },
-        {
-         "nome": "olio extravergine",
-         "quantita": 15,
-         "unita": "ml",
-         "reparto": "Dispensa",
-         "costo": 0.14
-        }
-       ],
-       "kcal": 727,
-       "proteine": 42,
-       "carboidrati": 80,
-       "grassi": 27,
-       "tag": [
-        "carne rossa"
-       ]
-      },
-      {
-       "tipo": "cena",
-       "piatto": "Orata al cartoccio con carciofi e patate",
-       "minuti": 30,
-       "ingredienti": [
-        {
-         "nome": "orata",
-         "quantita": 200,
-         "unita": "g",
-         "reparto": "Carne e pesce",
-         "costo": 2.8
-        },
-        {
-         "nome": "carciofi",
-         "quantita": 180,
-         "unita": "g",
-         "reparto": "Frutta e verdura",
-         "costo": 0.72
-        },
-        {
-         "nome": "patate",
-         "quantita": 180,
-         "unita": "g",
-         "reparto": "Frutta e verdura",
-         "costo": 0.22
-        },
-        {
-         "nome": "olio extravergine",
-         "quantita": 15,
-         "unita": "ml",
-         "reparto": "Dispensa",
-         "costo": 0.14
-        },
-        {
-         "nome": "mandarini",
-         "quantita": 150,
-         "unita": "g",
-         "reparto": "Frutta e verdura",
-         "costo": 0.33
-        }
-       ],
-       "kcal": 625,
-       "proteine": 48,
-       "carboidrati": 70,
-       "grassi": 20,
-       "tag": [
-        "pesce"
-       ]
-      }
-     ]
-    },
-    {
-     "giorno": "venerdì",
-     "data": "2026-12-18",
-     "pasti": [
-      {
-       "tipo": "colazione",
-       "piatto": "Yogurt bianco con fiocchi d'avena, nocciole e mela",
-       "minuti": 5,
+       "piatto": "Yogurt bianco con fiocchi d'avena, mandarini e nocciole",
+       "minuti": 10,
        "ingredienti": [
         {
          "nome": "yogurt bianco",
@@ -1865,10 +1463,17 @@
         },
         {
          "nome": "fiocchi d'avena",
-         "quantita": 60,
+         "quantita": 55,
          "unita": "g",
          "reparto": "Dispensa",
-         "costo": 0.21
+         "costo": 0.19
+        },
+        {
+         "nome": "mandarini",
+         "quantita": 150,
+         "unita": "g",
+         "reparto": "Frutta e verdura",
+         "costo": 0.33
         },
         {
          "nome": "nocciole",
@@ -1876,271 +1481,40 @@
          "unita": "g",
          "reparto": "Dispensa",
          "costo": 0.24
-        },
-        {
-         "nome": "mela",
-         "quantita": 150,
-         "unita": "g",
-         "reparto": "Frutta e verdura",
-         "costo": 0.33
-        },
-        {
-         "nome": "miele",
-         "quantita": 10,
-         "unita": "g",
-         "reparto": "Dispensa",
-         "costo": 0.1
         }
        ],
-       "kcal": 548,
+       "kcal": 500,
        "proteine": 19,
-       "carboidrati": 78,
-       "grassi": 18,
+       "carboidrati": 65,
+       "grassi": 17,
        "tag": [
         "frutta secca"
        ]
       },
       {
        "tipo": "pranzo",
-       "piatto": "Orzotto con funghi champignon, piselli e fiocchi di latte",
+       "piatto": "Polenta con macinato di manzo magro, passata di pomodoro e olio extravergine",
        "minuti": 30,
        "ingredienti": [
         {
-         "nome": "orzo perlato",
-         "quantita": 90,
+         "nome": "polenta (farina di mais)",
+         "quantita": 95,
          "unita": "g",
          "reparto": "Dispensa",
-         "costo": 0.23
+         "costo": 0.19
         },
         {
-         "nome": "funghi champignon",
-         "quantita": 180,
-         "unita": "g",
-         "reparto": "Frutta e verdura",
-         "costo": 1.08
-        },
-        {
-         "nome": "piselli surgelati",
-         "quantita": 100,
-         "unita": "g",
-         "reparto": "Surgelati",
-         "costo": 0.3
-        },
-        {
-         "nome": "parmigiano",
-         "quantita": 15,
-         "unita": "g",
-         "reparto": "Latticini e uova",
-         "costo": 0.3
-        },
-        {
-         "nome": "olio extravergine",
-         "quantita": 15,
-         "unita": "ml",
-         "reparto": "Dispensa",
-         "costo": 0.14
-        },
-        {
-         "nome": "fiocchi di latte",
-         "quantita": 80,
-         "unita": "g",
-         "reparto": "Latticini e uova",
-         "costo": 0.64
-        }
-       ],
-       "kcal": 685,
-       "proteine": 34,
-       "carboidrati": 86,
-       "grassi": 23,
-       "tag": [
-        "legumi"
-       ]
-      },
-      {
-       "tipo": "cena",
-       "piatto": "Sgombro al forno con cavolo verza stufato e pane integrale",
-       "minuti": 30,
-       "ingredienti": [
-        {
-         "nome": "sgombro",
-         "quantita": 150,
-         "unita": "g",
-         "reparto": "Carne e pesce",
-         "costo": 1.5
-        },
-        {
-         "nome": "cavolo verza",
-         "quantita": 250,
-         "unita": "g",
-         "reparto": "Frutta e verdura",
-         "costo": 0.4
-        },
-        {
-         "nome": "pane integrale",
-         "quantita": 80,
-         "unita": "g",
-         "reparto": "Panetteria",
-         "costo": 0.32
-        },
-        {
-         "nome": "olio extravergine",
-         "quantita": 12,
-         "unita": "ml",
-         "reparto": "Dispensa",
-         "costo": 0.11
-        },
-        {
-         "nome": "pompelmo",
-         "quantita": 150,
-         "unita": "g",
-         "reparto": "Frutta e verdura",
-         "costo": 0.33
-        }
-       ],
-       "kcal": 736,
-       "proteine": 42,
-       "carboidrati": 68,
-       "grassi": 35,
-       "tag": [
-        "pesce"
-       ]
-      }
-     ]
-    },
-    {
-     "giorno": "sabato",
-     "data": "2026-12-19",
-     "pasti": [
-      {
-       "tipo": "colazione",
-       "piatto": "Pancake d'avena e albume con pera e cioccolato fondente",
-       "minuti": 15,
-       "ingredienti": [
-        {
-         "nome": "fiocchi d'avena",
-         "quantita": 65,
-         "unita": "g",
-         "reparto": "Dispensa",
-         "costo": 0.23
-        },
-        {
-         "nome": "albume",
-         "quantita": 120,
-         "unita": "g",
-         "reparto": "Latticini e uova",
-         "costo": 0.72
-        },
-        {
-         "nome": "uova",
-         "quantita": 1,
-         "unita": "pz",
-         "reparto": "Latticini e uova",
-         "costo": 0.3
-        },
-        {
-         "nome": "pera",
-         "quantita": 150,
-         "unita": "g",
-         "reparto": "Frutta e verdura",
-         "costo": 0.36
-        },
-        {
-         "nome": "cioccolato fondente",
-         "quantita": 15,
-         "unita": "g",
-         "reparto": "Dispensa",
-         "costo": 0.27
-        },
-        {
-         "nome": "miele",
-         "quantita": 5,
-         "unita": "g",
-         "reparto": "Dispensa",
-         "costo": 0.05
-        }
-       ],
-       "kcal": 571,
-       "proteine": 31,
-       "carboidrati": 72,
-       "grassi": 17,
-       "tag": [
-        "uova"
-       ]
-      },
-      {
-       "tipo": "pranzo",
-       "piatto": "Couscous con gamberi, carote e hummus",
-       "minuti": 25,
-       "ingredienti": [
-        {
-         "nome": "couscous",
-         "quantita": 90,
-         "unita": "g",
-         "reparto": "Dispensa",
-         "costo": 0.27
-        },
-        {
-         "nome": "gamberi",
+         "nome": "macinato di manzo magro",
          "quantita": 160,
          "unita": "g",
          "reparto": "Carne e pesce",
-         "costo": 2.88
+         "costo": 1.92
         },
         {
-         "nome": "carote",
+         "nome": "passata di pomodoro",
          "quantita": 150,
          "unita": "g",
-         "reparto": "Frutta e verdura",
-         "costo": 0.21
-        },
-        {
-         "nome": "hummus",
-         "quantita": 45,
-         "unita": "g",
-         "reparto": "Latticini e uova",
-         "costo": 0.41
-        },
-        {
-         "nome": "olio extravergine",
-         "quantita": 15,
-         "unita": "ml",
          "reparto": "Dispensa",
-         "costo": 0.14
-        }
-       ],
-       "kcal": 747,
-       "proteine": 45,
-       "carboidrati": 89,
-       "grassi": 25,
-       "tag": [
-        "legumi",
-        "pesce"
-       ]
-      },
-      {
-       "tipo": "cena",
-       "piatto": "Scaloppine di petto di tacchino con cavolfiore e patate",
-       "minuti": 30,
-       "ingredienti": [
-        {
-         "nome": "petto di tacchino",
-         "quantita": 170,
-         "unita": "g",
-         "reparto": "Carne e pesce",
-         "costo": 1.7
-        },
-        {
-         "nome": "cavolfiore",
-         "quantita": 250,
-         "unita": "g",
-         "reparto": "Frutta e verdura",
-         "costo": 0.5
-        },
-        {
-         "nome": "patate",
-         "quantita": 200,
-         "unita": "g",
-         "reparto": "Frutta e verdura",
          "costo": 0.24
         },
         {
@@ -2149,32 +1523,74 @@
          "unita": "ml",
          "reparto": "Dispensa",
          "costo": 0.14
+        }
+       ],
+       "kcal": 733,
+       "proteine": 43,
+       "carboidrati": 80,
+       "grassi": 25,
+       "tag": [
+        "carne rossa"
+       ]
+      },
+      {
+       "tipo": "cena",
+       "piatto": "Uova con cavolo verza, carote, pane integrale e olio extravergine",
+       "minuti": 25,
+       "ingredienti": [
+        {
+         "nome": "uova",
+         "quantita": 3,
+         "unita": "pz",
+         "reparto": "Latticini e uova",
+         "costo": 0.9
+        },
+        {
+         "nome": "cavolo verza",
+         "quantita": 200,
+         "unita": "g",
+         "reparto": "Frutta e verdura",
+         "costo": 0.32
+        },
+        {
+         "nome": "carote",
+         "quantita": 160,
+         "unita": "g",
+         "reparto": "Frutta e verdura",
+         "costo": 0.22
         },
         {
          "nome": "pane integrale",
-         "quantita": 40,
+         "quantita": 60,
          "unita": "g",
          "reparto": "Panetteria",
-         "costo": 0.16
+         "costo": 0.24
+        },
+        {
+         "nome": "olio extravergine",
+         "quantita": 12,
+         "unita": "ml",
+         "reparto": "Dispensa",
+         "costo": 0.11
         }
        ],
-       "kcal": 617,
-       "proteine": 53,
-       "carboidrati": 64,
-       "grassi": 18,
+       "kcal": 625,
+       "proteine": 34,
+       "carboidrati": 56,
+       "grassi": 30,
        "tag": [
-        "carne bianca"
+        "uova"
        ]
       }
      ]
     },
     {
-     "giorno": "domenica",
-     "data": "2026-12-20",
+     "giorno": "venerdì",
+     "data": "2026-12-18",
      "pasti": [
       {
        "tipo": "colazione",
-       "piatto": "Pane bianco tostato con ricotta, miele, noci e arancia",
+       "piatto": "Pane bianco con miele, latte parzialmente scremato, kiwi e noci",
        "minuti": 10,
        "ingredienti": [
         {
@@ -2185,18 +1601,25 @@
          "costo": 0.24
         },
         {
-         "nome": "ricotta",
-         "quantita": 90,
-         "unita": "g",
-         "reparto": "Latticini e uova",
-         "costo": 0.63
-        },
-        {
          "nome": "miele",
-         "quantita": 15,
+         "quantita": 12,
          "unita": "g",
          "reparto": "Dispensa",
-         "costo": 0.15
+         "costo": 0.12
+        },
+        {
+         "nome": "latte parzialmente scremato",
+         "quantita": 200,
+         "unita": "ml",
+         "reparto": "Latticini e uova",
+         "costo": 0.3
+        },
+        {
+         "nome": "kiwi",
+         "quantita": 150,
+         "unita": "g",
+         "reparto": "Frutta e verdura",
+         "costo": 0.45
         },
         {
          "nome": "noci",
@@ -2204,111 +1627,222 @@
          "unita": "g",
          "reparto": "Dispensa",
          "costo": 0.21
-        },
-        {
-         "nome": "arancia",
-         "quantita": 200,
-         "unita": "g",
-         "reparto": "Frutta e verdura",
-         "costo": 0.36
         }
        ],
-       "kcal": 572,
-       "proteine": 19,
-       "carboidrati": 84,
-       "grassi": 21,
+       "kcal": 523,
+       "proteine": 17,
+       "carboidrati": 87,
+       "grassi": 15,
        "tag": [
         "frutta secca"
        ]
       },
       {
        "tipo": "pranzo",
-       "piatto": "Polenta con ragù di vitello e funghi champignon",
+       "piatto": "Orzo perlato con gamberi, carciofi e olio extravergine",
        "minuti": 30,
        "ingredienti": [
         {
-         "nome": "polenta (farina di mais)",
-         "quantita": 90,
+         "nome": "orzo perlato",
+         "quantita": 95,
          "unita": "g",
          "reparto": "Dispensa",
-         "costo": 0.18
+         "costo": 0.24
         },
         {
-         "nome": "vitello",
-         "quantita": 140,
+         "nome": "gamberi",
+         "quantita": 180,
          "unita": "g",
          "reparto": "Carne e pesce",
-         "costo": 2.8
+         "costo": 3.24
         },
         {
-         "nome": "funghi champignon",
-         "quantita": 150,
+         "nome": "carciofi",
+         "quantita": 200,
          "unita": "g",
          "reparto": "Frutta e verdura",
-         "costo": 0.9
-        },
-        {
-         "nome": "passata di pomodoro",
-         "quantita": 100,
-         "unita": "g",
-         "reparto": "Dispensa",
-         "costo": 0.16
-        },
-        {
-         "nome": "parmigiano",
-         "quantita": 15,
-         "unita": "g",
-         "reparto": "Latticini e uova",
-         "costo": 0.3
+         "costo": 0.8
         },
         {
          "nome": "olio extravergine",
-         "quantita": 15,
+         "quantita": 18,
          "unita": "ml",
          "reparto": "Dispensa",
-         "costo": 0.14
+         "costo": 0.16
         }
        ],
-       "kcal": 722,
+       "kcal": 726,
        "proteine": 48,
-       "carboidrati": 78,
+       "carboidrati": 93,
+       "grassi": 20,
+       "tag": [
+        "pesce"
+       ]
+      },
+      {
+       "tipo": "cena",
+       "piatto": "Petto di tacchino con patate dolci, broccoli e olio extravergine",
+       "minuti": 30,
+       "ingredienti": [
+        {
+         "nome": "petto di tacchino",
+         "quantita": 170,
+         "unita": "g",
+         "reparto": "Carne e pesce",
+         "costo": 1.7
+        },
+        {
+         "nome": "patate dolci",
+         "quantita": 220,
+         "unita": "g",
+         "reparto": "Frutta e verdura",
+         "costo": 0.62
+        },
+        {
+         "nome": "broccoli",
+         "quantita": 180,
+         "unita": "g",
+         "reparto": "Frutta e verdura",
+         "costo": 0.45
+        },
+        {
+         "nome": "olio extravergine",
+         "quantita": 18,
+         "unita": "ml",
+         "reparto": "Dispensa",
+         "costo": 0.16
+        }
+       ],
+       "kcal": 575,
+       "proteine": 49,
+       "carboidrati": 57,
+       "grassi": 19,
+       "tag": [
+        "carne bianca"
+       ]
+      }
+     ]
+    },
+    {
+     "giorno": "sabato",
+     "data": "2026-12-19",
+     "pasti": [
+      {
+       "tipo": "colazione",
+       "piatto": "Fiocchi d'avena con latte intero, pompelmo, cioccolato fondente e mandorle",
+       "minuti": 10,
+       "ingredienti": [
+        {
+         "nome": "fiocchi d'avena",
+         "quantita": 55,
+         "unita": "g",
+         "reparto": "Dispensa",
+         "costo": 0.19
+        },
+        {
+         "nome": "latte intero",
+         "quantita": 200,
+         "unita": "ml",
+         "reparto": "Latticini e uova",
+         "costo": 0.32
+        },
+        {
+         "nome": "pompelmo",
+         "quantita": 160,
+         "unita": "g",
+         "reparto": "Frutta e verdura",
+         "costo": 0.35
+        },
+        {
+         "nome": "cioccolato fondente",
+         "quantita": 15,
+         "unita": "g",
+         "reparto": "Dispensa",
+         "costo": 0.27
+        },
+        {
+         "nome": "mandorle",
+         "quantita": 12,
+         "unita": "g",
+         "reparto": "Dispensa",
+         "costo": 0.17
+        }
+       ],
+       "kcal": 560,
+       "proteine": 19,
+       "carboidrati": 69,
        "grassi": 24,
+       "tag": [
+        "frutta secca"
+       ]
+      },
+      {
+       "tipo": "pranzo",
+       "piatto": "Manzo magro con patate dolci, spinaci e olio extravergine",
+       "minuti": 30,
+       "ingredienti": [
+        {
+         "nome": "manzo magro",
+         "quantita": 180,
+         "unita": "g",
+         "reparto": "Carne e pesce",
+         "costo": 2.88
+        },
+        {
+         "nome": "patate dolci",
+         "quantita": 250,
+         "unita": "g",
+         "reparto": "Frutta e verdura",
+         "costo": 0.7
+        },
+        {
+         "nome": "spinaci",
+         "quantita": 180,
+         "unita": "g",
+         "reparto": "Frutta e verdura",
+         "costo": 0.72
+        },
+        {
+         "nome": "olio extravergine",
+         "quantita": 18,
+         "unita": "ml",
+         "reparto": "Dispensa",
+         "costo": 0.16
+        }
+       ],
+       "kcal": 637,
+       "proteine": 49,
+       "carboidrati": 56,
+       "grassi": 25,
        "tag": [
         "carne rossa"
        ]
       },
       {
        "tipo": "cena",
-       "piatto": "Insalatona con tonno al naturale, fagioli cannellini, mozzarella e rucola",
-       "minuti": 15,
+       "piatto": "Orata con finocchi, cavolfiore, pane integrale e olio extravergine",
+       "minuti": 30,
        "ingredienti": [
         {
-         "nome": "tonno al naturale",
-         "quantita": 110,
+         "nome": "orata",
+         "quantita": 210,
          "unita": "g",
          "reparto": "Carne e pesce",
-         "costo": 1.54
+         "costo": 2.94
         },
         {
-         "nome": "fagioli cannellini cotti",
-         "quantita": 120,
-         "unita": "g",
-         "reparto": "Dispensa",
-         "costo": 0.28
-        },
-        {
-         "nome": "mozzarella",
-         "quantita": 60,
-         "unita": "g",
-         "reparto": "Latticini e uova",
-         "costo": 0.54
-        },
-        {
-         "nome": "rucola",
-         "quantita": 80,
+         "nome": "finocchi",
+         "quantita": 200,
          "unita": "g",
          "reparto": "Frutta e verdura",
-         "costo": 0.64
+         "costo": 0.4
+        },
+        {
+         "nome": "cavolfiore",
+         "quantita": 180,
+         "unita": "g",
+         "reparto": "Frutta e verdura",
+         "costo": 0.36
         },
         {
          "nome": "pane integrale",
@@ -2319,19 +1853,171 @@
         },
         {
          "nome": "olio extravergine",
+         "quantita": 20,
+         "unita": "ml",
+         "reparto": "Dispensa",
+         "costo": 0.18
+        }
+       ],
+       "kcal": 655,
+       "proteine": 52,
+       "carboidrati": 54,
+       "grassi": 27,
+       "tag": [
+        "pesce"
+       ]
+      }
+     ]
+    },
+    {
+     "giorno": "domenica",
+     "data": "2026-12-20",
+     "pasti": [
+      {
+       "tipo": "colazione",
+       "piatto": "Pane integrale con ricotta, miele, pera e nocciole",
+       "minuti": 10,
+       "ingredienti": [
+        {
+         "nome": "pane integrale",
+         "quantita": 70,
+         "unita": "g",
+         "reparto": "Panetteria",
+         "costo": 0.28
+        },
+        {
+         "nome": "ricotta",
+         "quantita": 110,
+         "unita": "g",
+         "reparto": "Latticini e uova",
+         "costo": 0.77
+        },
+        {
+         "nome": "miele",
+         "quantita": 10,
+         "unita": "g",
+         "reparto": "Dispensa",
+         "costo": 0.1
+        },
+        {
+         "nome": "pera",
+         "quantita": 140,
+         "unita": "g",
+         "reparto": "Frutta e verdura",
+         "costo": 0.34
+        },
+        {
+         "nome": "nocciole",
+         "quantita": 15,
+         "unita": "g",
+         "reparto": "Dispensa",
+         "costo": 0.24
+        }
+       ],
+       "kcal": 543,
+       "proteine": 19,
+       "carboidrati": 67,
+       "grassi": 23,
+       "tag": [
+        "frutta secca"
+       ]
+      },
+      {
+       "tipo": "pranzo",
+       "piatto": "Pasta di semola con fagioli borlotti cotti, radicchio, pecorino e olio extravergine",
+       "minuti": 25,
+       "ingredienti": [
+        {
+         "nome": "pasta di semola",
+         "quantita": 90,
+         "unita": "g",
+         "reparto": "Dispensa",
+         "costo": 0.14
+        },
+        {
+         "nome": "fagioli borlotti cotti",
+         "quantita": 160,
+         "unita": "g",
+         "reparto": "Dispensa",
+         "costo": 0.37
+        },
+        {
+         "nome": "radicchio",
+         "quantita": 180,
+         "unita": "g",
+         "reparto": "Frutta e verdura",
+         "costo": 0.54
+        },
+        {
+         "nome": "pecorino",
+         "quantita": 15,
+         "unita": "g",
+         "reparto": "Latticini e uova",
+         "costo": 0.26
+        },
+        {
+         "nome": "olio extravergine",
+         "quantita": 18,
+         "unita": "ml",
+         "reparto": "Dispensa",
+         "costo": 0.16
+        }
+       ],
+       "kcal": 713,
+       "proteine": 29,
+       "carboidrati": 97,
+       "grassi": 24,
+       "tag": [
+        "legumi"
+       ]
+      },
+      {
+       "tipo": "cena",
+       "piatto": "Vitello con cavolo verza, zucca, pane integrale e olio extravergine",
+       "minuti": 30,
+       "ingredienti": [
+        {
+         "nome": "vitello",
+         "quantita": 180,
+         "unita": "g",
+         "reparto": "Carne e pesce",
+         "costo": 3.6
+        },
+        {
+         "nome": "cavolo verza",
+         "quantita": 200,
+         "unita": "g",
+         "reparto": "Frutta e verdura",
+         "costo": 0.32
+        },
+        {
+         "nome": "zucca",
+         "quantita": 200,
+         "unita": "g",
+         "reparto": "Frutta e verdura",
+         "costo": 0.36
+        },
+        {
+         "nome": "pane integrale",
+         "quantita": 60,
+         "unita": "g",
+         "reparto": "Panetteria",
+         "costo": 0.24
+        },
+        {
+         "nome": "olio extravergine",
          "quantita": 15,
          "unita": "ml",
          "reparto": "Dispensa",
          "costo": 0.14
         }
        ],
-       "kcal": 696,
-       "proteine": 55,
-       "carboidrati": 52,
-       "grassi": 30,
+       "kcal": 576,
+       "proteine": 49,
+       "carboidrati": 51,
+       "grassi": 21,
        "tag": [
-        "legumi",
-        "pesce"
+        "carne rossa"
        ]
       }
      ]
@@ -2406,116 +2092,95 @@
  ],
  "spesa": [
   {
-   "nome": "bresaola",
-   "quantita": 140,
+   "nome": "gamberi",
+   "quantita": 420,
    "unita": "g",
    "reparto": "Carne e pesce",
-   "costo": 4.48
+   "costo": 7.56
   },
   {
-   "nome": "gamberi",
-   "quantita": 360,
+   "nome": "lonza di maiale",
+   "quantita": 380,
    "unita": "g",
    "reparto": "Carne e pesce",
-   "costo": 6.48
+   "costo": 3.42
   },
   {
    "nome": "macinato di manzo magro",
-   "quantita": 260,
+   "quantita": 380,
    "unita": "g",
    "reparto": "Carne e pesce",
-   "costo": 3.12
+   "costo": 4.56
+  },
+  {
+   "nome": "manzo magro",
+   "quantita": 420,
+   "unita": "g",
+   "reparto": "Carne e pesce",
+   "costo": 6.72
   },
   {
    "nome": "merluzzo",
-   "quantita": 450,
+   "quantita": 560,
    "unita": "g",
    "reparto": "Carne e pesce",
-   "costo": 6.3
+   "costo": 7.84
   },
   {
    "nome": "orata",
-   "quantita": 450,
+   "quantita": 490,
    "unita": "g",
    "reparto": "Carne e pesce",
-   "costo": 6.3
+   "costo": 6.86
   },
   {
    "nome": "petto di pollo",
-   "quantita": 390,
+   "quantita": 450,
    "unita": "g",
    "reparto": "Carne e pesce",
-   "costo": 3.7
+   "costo": 4.27
   },
   {
    "nome": "petto di tacchino",
-   "quantita": 390,
+   "quantita": 400,
    "unita": "g",
    "reparto": "Carne e pesce",
-   "costo": 3.9
-  },
-  {
-   "nome": "sgombro",
-   "quantita": 350,
-   "unita": "g",
-   "reparto": "Carne e pesce",
-   "costo": 3.5
-  },
-  {
-   "nome": "tonno al naturale",
-   "quantita": 250,
-   "unita": "g",
-   "reparto": "Carne e pesce",
-   "costo": 3.5
+   "costo": 4.0
   },
   {
    "nome": "vitello",
-   "quantita": 320,
+   "quantita": 420,
    "unita": "g",
    "reparto": "Carne e pesce",
-   "costo": 6.4
-  },
-  {
-   "nome": "burro di arachidi",
-   "quantita": 60,
-   "unita": "g",
-   "reparto": "Dispensa",
-   "costo": 0.55
+   "costo": 8.4
   },
   {
    "nome": "ceci cotti",
-   "quantita": 320,
+   "quantita": 380,
    "unita": "g",
    "reparto": "Dispensa",
-   "costo": 0.8
+   "costo": 0.95
   },
   {
    "nome": "cioccolato fondente",
-   "quantita": 60,
+   "quantita": 40,
    "unita": "g",
    "reparto": "Dispensa",
-   "costo": 1.08
+   "costo": 0.72
   },
   {
-   "nome": "couscous",
-   "quantita": 220,
+   "nome": "fagioli borlotti cotti",
+   "quantita": 380,
    "unita": "g",
    "reparto": "Dispensa",
-   "costo": 0.66
-  },
-  {
-   "nome": "fagioli cannellini cotti",
-   "quantita": 270,
-   "unita": "g",
-   "reparto": "Dispensa",
-   "costo": 0.62
+   "costo": 0.88
   },
   {
    "nome": "farro",
-   "quantita": 190,
+   "quantita": 225,
    "unita": "g",
    "reparto": "Dispensa",
-   "costo": 0.76
+   "costo": 0.9
   },
   {
    "nome": "fette biscottate",
@@ -2526,311 +2191,262 @@
   },
   {
    "nome": "fiocchi d'avena",
-   "quantita": 570,
+   "quantita": 425,
    "unita": "g",
    "reparto": "Dispensa",
-   "costo": 2.0
+   "costo": 1.49
   },
   {
    "nome": "lenticchie cotte",
-   "quantita": 350,
-   "unita": "g",
-   "reparto": "Dispensa",
-   "costo": 0.88
-  },
-  {
-   "nome": "mandorle",
-   "quantita": 40,
-   "unita": "g",
-   "reparto": "Dispensa",
-   "costo": 0.56
-  },
-  {
-   "nome": "marmellata",
-   "quantita": 50,
-   "unita": "g",
-   "reparto": "Dispensa",
-   "costo": 0.3
-  },
-  {
-   "nome": "miele",
-   "quantita": 95,
+   "quantita": 380,
    "unita": "g",
    "reparto": "Dispensa",
    "costo": 0.95
   },
   {
-   "nome": "nocciole",
+   "nome": "mandorle",
+   "quantita": 72,
+   "unita": "g",
+   "reparto": "Dispensa",
+   "costo": 1.01
+  },
+  {
+   "nome": "marmellata",
    "quantita": 40,
    "unita": "g",
    "reparto": "Dispensa",
-   "costo": 0.64
+   "costo": 0.24
+  },
+  {
+   "nome": "miele",
+   "quantita": 82,
+   "unita": "g",
+   "reparto": "Dispensa",
+   "costo": 0.82
+  },
+  {
+   "nome": "nocciole",
+   "quantita": 80,
+   "unita": "g",
+   "reparto": "Dispensa",
+   "costo": 1.28
   },
   {
    "nome": "noci",
-   "quantita": 100,
+   "quantita": 80,
    "unita": "g",
    "reparto": "Dispensa",
-   "costo": 1.4
+   "costo": 1.12
   },
   {
    "nome": "olio extravergine",
-   "quantita": 507,
+   "quantita": 575,
    "unita": "ml",
    "reparto": "Dispensa",
-   "costo": 4.65
+   "costo": 5.23
   },
   {
    "nome": "orzo perlato",
-   "quantita": 220,
+   "quantita": 235,
+   "unita": "g",
+   "reparto": "Dispensa",
+   "costo": 0.59
+  },
+  {
+   "nome": "passata di pomodoro",
+   "quantita": 350,
    "unita": "g",
    "reparto": "Dispensa",
    "costo": 0.56
   },
   {
-   "nome": "passata di pomodoro",
-   "quantita": 720,
-   "unita": "g",
-   "reparto": "Dispensa",
-   "costo": 1.15
-  },
-  {
    "nome": "pasta di semola",
-   "quantita": 220,
+   "quantita": 225,
    "unita": "g",
    "reparto": "Dispensa",
    "costo": 0.34
   },
   {
    "nome": "pasta integrale",
-   "quantita": 220,
+   "quantita": 235,
    "unita": "g",
    "reparto": "Dispensa",
-   "costo": 0.49
+   "costo": 0.52
   },
   {
    "nome": "polenta (farina di mais)",
-   "quantita": 220,
+   "quantita": 235,
    "unita": "g",
    "reparto": "Dispensa",
-   "costo": 0.44
+   "costo": 0.47
   },
   {
-   "nome": "riso",
+   "nome": "riso integrale",
    "quantita": 220,
    "unita": "g",
    "reparto": "Dispensa",
-   "costo": 0.56
+   "costo": 0.71
   },
   {
    "nome": "arancia",
-   "quantita": 700,
+   "quantita": 330,
    "unita": "g",
    "reparto": "Frutta e verdura",
-   "costo": 1.26
-  },
-  {
-   "nome": "banana",
-   "quantita": 270,
-   "unita": "g",
-   "reparto": "Frutta e verdura",
-   "costo": 0.54
+   "costo": 0.59
   },
   {
    "nome": "broccoli",
-   "quantita": 500,
+   "quantita": 830,
    "unita": "g",
    "reparto": "Frutta e verdura",
-   "costo": 1.24
+   "costo": 2.07
   },
   {
    "nome": "carciofi",
-   "quantita": 380,
-   "unita": "g",
-   "reparto": "Frutta e verdura",
-   "costo": 1.52
-  },
-  {
-   "nome": "carote",
-   "quantita": 600,
-   "unita": "g",
-   "reparto": "Frutta e verdura",
-   "costo": 0.84
-  },
-  {
-   "nome": "cavolfiore",
-   "quantita": 500,
-   "unita": "g",
-   "reparto": "Frutta e verdura",
-   "costo": 1.0
-  },
-  {
-   "nome": "cavolo verza",
-   "quantita": 500,
-   "unita": "g",
-   "reparto": "Frutta e verdura",
-   "costo": 0.8
-  },
-  {
-   "nome": "cipolle",
-   "quantita": 130,
-   "unita": "g",
-   "reparto": "Frutta e verdura",
-   "costo": 0.18
-  },
-  {
-   "nome": "finocchi",
-   "quantita": 400,
-   "unita": "g",
-   "reparto": "Frutta e verdura",
-   "costo": 0.8
-  },
-  {
-   "nome": "funghi champignon",
-   "quantita": 680,
-   "unita": "g",
-   "reparto": "Frutta e verdura",
-   "costo": 4.08
-  },
-  {
-   "nome": "kiwi",
-   "quantita": 300,
-   "unita": "g",
-   "reparto": "Frutta e verdura",
-   "costo": 0.9
-  },
-  {
-   "nome": "limone",
-   "quantita": 60,
-   "unita": "g",
-   "reparto": "Frutta e verdura",
-   "costo": 0.14
-  },
-  {
-   "nome": "mandarini",
-   "quantita": 300,
-   "unita": "g",
-   "reparto": "Frutta e verdura",
-   "costo": 0.66
-  },
-  {
-   "nome": "mela",
-   "quantita": 600,
-   "unita": "g",
-   "reparto": "Frutta e verdura",
-   "costo": 1.32
-  },
-  {
-   "nome": "patate",
-   "quantita": 1430,
-   "unita": "g",
-   "reparto": "Frutta e verdura",
-   "costo": 1.72
-  },
-  {
-   "nome": "patate dolci",
-   "quantita": 430,
-   "unita": "g",
-   "reparto": "Frutta e verdura",
-   "costo": 1.2
-  },
-  {
-   "nome": "pera",
-   "quantita": 600,
-   "unita": "g",
-   "reparto": "Frutta e verdura",
-   "costo": 1.44
-  },
-  {
-   "nome": "pompelmo",
-   "quantita": 300,
-   "unita": "g",
-   "reparto": "Frutta e verdura",
-   "costo": 0.66
-  },
-  {
-   "nome": "radicchio",
-   "quantita": 200,
-   "unita": "g",
-   "reparto": "Frutta e verdura",
-   "costo": 0.6
-  },
-  {
-   "nome": "rucola",
-   "quantita": 160,
-   "unita": "g",
-   "reparto": "Frutta e verdura",
-   "costo": 1.28
-  },
-  {
-   "nome": "sedano",
-   "quantita": 100,
-   "unita": "g",
-   "reparto": "Frutta e verdura",
-   "costo": 0.2
-  },
-  {
-   "nome": "spinaci",
-   "quantita": 600,
-   "unita": "g",
-   "reparto": "Frutta e verdura",
-   "costo": 2.4
-  },
-  {
-   "nome": "zucca",
    "quantita": 450,
    "unita": "g",
    "reparto": "Frutta e verdura",
-   "costo": 0.81
+   "costo": 1.8
   },
   {
-   "nome": "albume",
+   "nome": "carote",
+   "quantita": 740,
+   "unita": "g",
+   "reparto": "Frutta e verdura",
+   "costo": 1.03
+  },
+  {
+   "nome": "cavolfiore",
+   "quantita": 830,
+   "unita": "g",
+   "reparto": "Frutta e verdura",
+   "costo": 1.66
+  },
+  {
+   "nome": "cavolo verza",
+   "quantita": 900,
+   "unita": "g",
+   "reparto": "Frutta e verdura",
+   "costo": 1.44
+  },
+  {
+   "nome": "finocchi",
+   "quantita": 830,
+   "unita": "g",
+   "reparto": "Frutta e verdura",
+   "costo": 1.66
+  },
+  {
+   "nome": "kiwi",
+   "quantita": 330,
+   "unita": "g",
+   "reparto": "Frutta e verdura",
+   "costo": 0.99
+  },
+  {
+   "nome": "mandarini",
+   "quantita": 350,
+   "unita": "g",
+   "reparto": "Frutta e verdura",
+   "costo": 0.77
+  },
+  {
+   "nome": "mela",
    "quantita": 270,
    "unita": "g",
-   "reparto": "Latticini e uova",
-   "costo": 1.62
+   "reparto": "Frutta e verdura",
+   "costo": 0.59
   },
   {
-   "nome": "fiocchi di latte",
-   "quantita": 180,
+   "nome": "patate",
+   "quantita": 540,
    "unita": "g",
+   "reparto": "Frutta e verdura",
+   "costo": 0.64
+  },
+  {
+   "nome": "patate dolci",
+   "quantita": 1120,
+   "unita": "g",
+   "reparto": "Frutta e verdura",
+   "costo": 3.14
+  },
+  {
+   "nome": "pera",
+   "quantita": 640,
+   "unita": "g",
+   "reparto": "Frutta e verdura",
+   "costo": 1.54
+  },
+  {
+   "nome": "pompelmo",
+   "quantita": 360,
+   "unita": "g",
+   "reparto": "Frutta e verdura",
+   "costo": 0.79
+  },
+  {
+   "nome": "radicchio",
+   "quantita": 760,
+   "unita": "g",
+   "reparto": "Frutta e verdura",
+   "costo": 2.28
+  },
+  {
+   "nome": "spinaci",
+   "quantita": 760,
+   "unita": "g",
+   "reparto": "Frutta e verdura",
+   "costo": 3.04
+  },
+  {
+   "nome": "zucca",
+   "quantita": 1000,
+   "unita": "g",
+   "reparto": "Frutta e verdura",
+   "costo": 1.8
+  },
+  {
+   "nome": "burro",
+   "quantita": 25,
+   "unita": "g",
+   "reparto": "Latticini e uova",
+   "costo": 0.23
+  },
+  {
+   "nome": "latte intero",
+   "quantita": 900,
+   "unita": "ml",
    "reparto": "Latticini e uova",
    "costo": 1.44
   },
   {
-   "nome": "hummus",
-   "quantita": 105,
-   "unita": "g",
-   "reparto": "Latticini e uova",
-   "costo": 0.95
-  },
-  {
    "nome": "latte parzialmente scremato",
-   "quantita": 1250,
+   "quantita": 450,
    "unita": "ml",
    "reparto": "Latticini e uova",
-   "costo": 1.89
-  },
-  {
-   "nome": "mozzarella",
-   "quantita": 140,
-   "unita": "g",
-   "reparto": "Latticini e uova",
-   "costo": 1.26
+   "costo": 0.68
   },
   {
    "nome": "parmigiano",
-   "quantita": 200,
+   "quantita": 40,
    "unita": "g",
    "reparto": "Latticini e uova",
-   "costo": 4.0
+   "costo": 0.8
+  },
+  {
+   "nome": "pecorino",
+   "quantita": 40,
+   "unita": "g",
+   "reparto": "Latticini e uova",
+   "costo": 0.68
   },
   {
    "nome": "ricotta",
-   "quantita": 420,
+   "quantita": 520,
    "unita": "g",
    "reparto": "Latticini e uova",
-   "costo": 2.94
+   "costo": 3.64
   },
   {
    "nome": "uova",
@@ -2848,32 +2464,25 @@
   },
   {
    "nome": "yogurt greco 0%",
-   "quantita": 450,
+   "quantita": 270,
    "unita": "g",
    "reparto": "Latticini e uova",
-   "costo": 2.02
+   "costo": 1.22
   },
   {
    "nome": "pane bianco",
-   "quantita": 175,
+   "quantita": 185,
    "unita": "g",
    "reparto": "Panetteria",
-   "costo": 0.56
+   "costo": 0.59
   },
   {
    "nome": "pane integrale",
-   "quantita": 1200,
+   "quantita": 1220,
    "unita": "g",
    "reparto": "Panetteria",
-   "costo": 4.8
-  },
-  {
-   "nome": "piselli surgelati",
-   "quantita": 220,
-   "unita": "g",
-   "reparto": "Surgelati",
-   "costo": 0.66
+   "costo": 4.88
   }
  ],
- "costo_stimato": 118.92
+ "costo_stimato": 116.52
 }
