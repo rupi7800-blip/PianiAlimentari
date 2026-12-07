@@ -1,0 +1,4 @@
+Metti qui il file json di un nuovo piano (formato in docs/SCHEMA.md).
+Appena lo carichi, GitHub lo elabora da solo: calcola calorie, macro e spesa,
+controlla il piano, crea PDF ed Excel, aggiorna il sito e toglie il file da qui.
+Se c'è un problema, qui resta il file e accanto compare <nome>.errori.txt.

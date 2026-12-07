@@ -1,0 +1,1408 @@
+{
+ "_nota": "Valori per 100 g (kcal, p=proteine, c=carboidrati, g=grassi). euro_kg = prezzo medio indicativo al chilo o al litro: aggiornalo con i tuoi prezzi. unita ml: densita in g/ml. peso_pz: grammi di un pezzo. Per aggiungere un alimento copia una riga.",
+ "alimenti": {
+  "pasta integrale": {
+   "kcal": 350,
+   "p": 13,
+   "c": 70,
+   "g": 2.5,
+   "euro_kg": 2.2,
+   "reparto": "Dispensa",
+   "categoria": "cereali",
+   "contiene": [
+    "glutine"
+   ]
+  },
+  "pasta di semola": {
+   "kcal": 350,
+   "p": 12,
+   "c": 72,
+   "g": 1.5,
+   "euro_kg": 1.5,
+   "reparto": "Dispensa",
+   "categoria": "cereali",
+   "contiene": [
+    "glutine"
+   ]
+  },
+  "pasta di riso": {
+   "kcal": 355,
+   "p": 7,
+   "c": 79,
+   "g": 0.6,
+   "euro_kg": 4.5,
+   "reparto": "Dispensa",
+   "categoria": "cereali"
+  },
+  "riso": {
+   "kcal": 350,
+   "p": 7,
+   "c": 78,
+   "g": 0.6,
+   "euro_kg": 2.5,
+   "reparto": "Dispensa",
+   "categoria": "cereali"
+  },
+  "riso integrale": {
+   "kcal": 340,
+   "p": 7.5,
+   "c": 72,
+   "g": 2.7,
+   "euro_kg": 3.2,
+   "reparto": "Dispensa",
+   "categoria": "cereali"
+  },
+  "fiocchi d'avena": {
+   "kcal": 370,
+   "p": 13,
+   "c": 60,
+   "g": 7,
+   "euro_kg": 3.5,
+   "reparto": "Dispensa",
+   "categoria": "cereali",
+   "contiene": [
+    "glutine"
+   ]
+  },
+  "farro": {
+   "kcal": 340,
+   "p": 15,
+   "c": 64,
+   "g": 2.5,
+   "euro_kg": 4.0,
+   "reparto": "Dispensa",
+   "categoria": "cereali",
+   "contiene": [
+    "glutine"
+   ]
+  },
+  "orzo perlato": {
+   "kcal": 350,
+   "p": 10,
+   "c": 73,
+   "g": 1.2,
+   "euro_kg": 2.5,
+   "reparto": "Dispensa",
+   "categoria": "cereali",
+   "contiene": [
+    "glutine"
+   ]
+  },
+  "couscous": {
+   "kcal": 360,
+   "p": 12,
+   "c": 73,
+   "g": 1.5,
+   "euro_kg": 3.0,
+   "reparto": "Dispensa",
+   "categoria": "cereali",
+   "contiene": [
+    "glutine"
+   ]
+  },
+  "quinoa": {
+   "kcal": 370,
+   "p": 14,
+   "c": 64,
+   "g": 6,
+   "euro_kg": 7.0,
+   "reparto": "Dispensa",
+   "categoria": "cereali"
+  },
+  "polenta (farina di mais)": {
+   "kcal": 360,
+   "p": 8,
+   "c": 76,
+   "g": 1.2,
+   "euro_kg": 2.0,
+   "reparto": "Dispensa",
+   "categoria": "cereali"
+  },
+  "pane integrale": {
+   "kcal": 250,
+   "p": 9,
+   "c": 45,
+   "g": 3,
+   "euro_kg": 4.0,
+   "reparto": "Panetteria",
+   "categoria": "cereali",
+   "contiene": [
+    "glutine"
+   ]
+  },
+  "pane bianco": {
+   "kcal": 270,
+   "p": 8.5,
+   "c": 57,
+   "g": 1,
+   "euro_kg": 3.2,
+   "reparto": "Panetteria",
+   "categoria": "cereali",
+   "contiene": [
+    "glutine"
+   ]
+  },
+  "fette biscottate": {
+   "kcal": 410,
+   "p": 11,
+   "c": 72,
+   "g": 6,
+   "euro_kg": 5.5,
+   "reparto": "Dispensa",
+   "categoria": "cereali",
+   "contiene": [
+    "glutine"
+   ]
+  },
+  "gallette di riso": {
+   "kcal": 380,
+   "p": 8,
+   "c": 82,
+   "g": 1,
+   "euro_kg": 6.0,
+   "reparto": "Dispensa",
+   "categoria": "cereali"
+  },
+  "patate": {
+   "kcal": 77,
+   "p": 2,
+   "c": 17,
+   "g": 0.1,
+   "euro_kg": 1.2,
+   "reparto": "Frutta e verdura",
+   "categoria": "vegetale"
+  },
+  "patate dolci": {
+   "kcal": 86,
+   "p": 1.6,
+   "c": 20,
+   "g": 0.1,
+   "euro_kg": 2.8,
+   "reparto": "Frutta e verdura",
+   "categoria": "vegetale",
+   "stagione": [
+    "autunno",
+    "inverno"
+   ]
+  },
+  "ceci cotti": {
+   "kcal": 120,
+   "p": 7,
+   "c": 18,
+   "g": 2.6,
+   "euro_kg": 2.5,
+   "reparto": "Dispensa",
+   "categoria": "legumi",
+   "tag": [
+    "legumi"
+   ]
+  },
+  "ceci secchi": {
+   "kcal": 360,
+   "p": 20,
+   "c": 61,
+   "g": 3,
+   "euro_kg": 3.5,
+   "reparto": "Dispensa",
+   "categoria": "legumi",
+   "tag": [
+    "legumi"
+   ]
+  },
+  "lenticchie secche": {
+   "kcal": 330,
+   "p": 23,
+   "c": 52,
+   "g": 1.5,
+   "euro_kg": 4.0,
+   "reparto": "Dispensa",
+   "categoria": "legumi",
+   "tag": [
+    "legumi"
+   ]
+  },
+  "lenticchie cotte": {
+   "kcal": 100,
+   "p": 8,
+   "c": 16,
+   "g": 0.5,
+   "euro_kg": 2.5,
+   "reparto": "Dispensa",
+   "categoria": "legumi",
+   "tag": [
+    "legumi"
+   ]
+  },
+  "fagioli cannellini cotti": {
+   "kcal": 90,
+   "p": 7,
+   "c": 14,
+   "g": 0.5,
+   "euro_kg": 2.3,
+   "reparto": "Dispensa",
+   "categoria": "legumi",
+   "tag": [
+    "legumi"
+   ]
+  },
+  "fagioli borlotti cotti": {
+   "kcal": 95,
+   "p": 7,
+   "c": 15,
+   "g": 0.5,
+   "euro_kg": 2.3,
+   "reparto": "Dispensa",
+   "categoria": "legumi",
+   "tag": [
+    "legumi"
+   ]
+  },
+  "piselli surgelati": {
+   "kcal": 70,
+   "p": 5,
+   "c": 12,
+   "g": 0.4,
+   "euro_kg": 3.0,
+   "reparto": "Surgelati",
+   "categoria": "legumi",
+   "tag": [
+    "legumi"
+   ]
+  },
+  "tofu": {
+   "kcal": 120,
+   "p": 12,
+   "c": 2,
+   "g": 7,
+   "euro_kg": 9.0,
+   "reparto": "Latticini e uova",
+   "categoria": "legumi",
+   "tag": [
+    "legumi"
+   ],
+   "contiene": [
+    "soia"
+   ]
+  },
+  "hummus": {
+   "kcal": 230,
+   "p": 8,
+   "c": 14,
+   "g": 18,
+   "euro_kg": 9.0,
+   "reparto": "Latticini e uova",
+   "categoria": "legumi",
+   "tag": [
+    "legumi"
+   ]
+  },
+  "petto di pollo": {
+   "kcal": 110,
+   "p": 23,
+   "c": 0,
+   "g": 1.5,
+   "euro_kg": 9.5,
+   "reparto": "Carne e pesce",
+   "categoria": "carne",
+   "tag": [
+    "carne bianca"
+   ]
+  },
+  "petto di tacchino": {
+   "kcal": 105,
+   "p": 24,
+   "c": 0,
+   "g": 1,
+   "euro_kg": 10.0,
+   "reparto": "Carne e pesce",
+   "categoria": "carne",
+   "tag": [
+    "carne bianca"
+   ]
+  },
+  "manzo magro": {
+   "kcal": 130,
+   "p": 22,
+   "c": 0,
+   "g": 4,
+   "euro_kg": 16.0,
+   "reparto": "Carne e pesce",
+   "categoria": "carne",
+   "tag": [
+    "carne rossa"
+   ]
+  },
+  "macinato di manzo magro": {
+   "kcal": 140,
+   "p": 21,
+   "c": 0,
+   "g": 6,
+   "euro_kg": 12.0,
+   "reparto": "Carne e pesce",
+   "categoria": "carne",
+   "tag": [
+    "carne rossa"
+   ]
+  },
+  "vitello": {
+   "kcal": 110,
+   "p": 21,
+   "c": 0,
+   "g": 3,
+   "euro_kg": 20.0,
+   "reparto": "Carne e pesce",
+   "categoria": "carne",
+   "tag": [
+    "carne rossa"
+   ]
+  },
+  "lonza di maiale": {
+   "kcal": 150,
+   "p": 21,
+   "c": 0,
+   "g": 7,
+   "euro_kg": 9.0,
+   "reparto": "Carne e pesce",
+   "categoria": "carne",
+   "tag": [
+    "carne rossa"
+   ]
+  },
+  "prosciutto cotto": {
+   "kcal": 145,
+   "p": 20,
+   "c": 1,
+   "g": 7,
+   "euro_kg": 16.0,
+   "reparto": "Carne e pesce",
+   "categoria": "carne",
+   "tag": [
+    "salumi"
+   ]
+  },
+  "bresaola": {
+   "kcal": 150,
+   "p": 32,
+   "c": 0,
+   "g": 2,
+   "euro_kg": 32.0,
+   "reparto": "Carne e pesce",
+   "categoria": "carne",
+   "tag": [
+    "salumi"
+   ]
+  },
+  "merluzzo": {
+   "kcal": 82,
+   "p": 18,
+   "c": 0,
+   "g": 0.7,
+   "euro_kg": 14.0,
+   "reparto": "Carne e pesce",
+   "categoria": "pesce",
+   "tag": [
+    "pesce"
+   ],
+   "contiene": [
+    "pesce"
+   ]
+  },
+  "salmone": {
+   "kcal": 200,
+   "p": 20,
+   "c": 0,
+   "g": 13,
+   "euro_kg": 19.0,
+   "reparto": "Carne e pesce",
+   "categoria": "pesce",
+   "tag": [
+    "pesce"
+   ],
+   "contiene": [
+    "pesce"
+   ]
+  },
+  "tonno al naturale": {
+   "kcal": 110,
+   "p": 25,
+   "c": 0,
+   "g": 1,
+   "euro_kg": 14.0,
+   "reparto": "Carne e pesce",
+   "categoria": "pesce",
+   "tag": [
+    "pesce"
+   ],
+   "contiene": [
+    "pesce"
+   ]
+  },
+  "tonno fresco": {
+   "kcal": 144,
+   "p": 23,
+   "c": 0,
+   "g": 5,
+   "euro_kg": 28.0,
+   "reparto": "Carne e pesce",
+   "categoria": "pesce",
+   "tag": [
+    "pesce"
+   ],
+   "contiene": [
+    "pesce"
+   ]
+  },
+  "orata": {
+   "kcal": 100,
+   "p": 19,
+   "c": 0,
+   "g": 2.5,
+   "euro_kg": 14.0,
+   "reparto": "Carne e pesce",
+   "categoria": "pesce",
+   "tag": [
+    "pesce"
+   ],
+   "contiene": [
+    "pesce"
+   ]
+  },
+  "branzino": {
+   "kcal": 97,
+   "p": 18,
+   "c": 0,
+   "g": 2.5,
+   "euro_kg": 15.0,
+   "reparto": "Carne e pesce",
+   "categoria": "pesce",
+   "tag": [
+    "pesce"
+   ],
+   "contiene": [
+    "pesce"
+   ]
+  },
+  "sgombro": {
+   "kcal": 205,
+   "p": 19,
+   "c": 0,
+   "g": 14,
+   "euro_kg": 10.0,
+   "reparto": "Carne e pesce",
+   "categoria": "pesce",
+   "tag": [
+    "pesce"
+   ],
+   "contiene": [
+    "pesce"
+   ]
+  },
+  "sardine": {
+   "kcal": 135,
+   "p": 21,
+   "c": 0,
+   "g": 5,
+   "euro_kg": 8.0,
+   "reparto": "Carne e pesce",
+   "categoria": "pesce",
+   "tag": [
+    "pesce"
+   ],
+   "contiene": [
+    "pesce"
+   ]
+  },
+  "alici": {
+   "kcal": 120,
+   "p": 20,
+   "c": 0,
+   "g": 4,
+   "euro_kg": 11.0,
+   "reparto": "Carne e pesce",
+   "categoria": "pesce",
+   "tag": [
+    "pesce"
+   ],
+   "contiene": [
+    "pesce"
+   ]
+  },
+  "platessa": {
+   "kcal": 90,
+   "p": 17,
+   "c": 0,
+   "g": 1.5,
+   "euro_kg": 13.0,
+   "reparto": "Carne e pesce",
+   "categoria": "pesce",
+   "tag": [
+    "pesce"
+   ],
+   "contiene": [
+    "pesce"
+   ]
+  },
+  "gamberi": {
+   "kcal": 85,
+   "p": 18,
+   "c": 1,
+   "g": 1,
+   "euro_kg": 18.0,
+   "reparto": "Carne e pesce",
+   "categoria": "pesce",
+   "tag": [
+    "pesce"
+   ],
+   "contiene": [
+    "crostacei"
+   ]
+  },
+  "uova": {
+   "kcal": 143,
+   "p": 12.6,
+   "c": 0.7,
+   "g": 9.5,
+   "euro_kg": 5.0,
+   "reparto": "Latticini e uova",
+   "categoria": "uova",
+   "tag": [
+    "uova"
+   ],
+   "contiene": [
+    "uova"
+   ],
+   "peso_pz": 60,
+   "alias": [
+    "uovo"
+   ]
+  },
+  "albume": {
+   "kcal": 50,
+   "p": 11,
+   "c": 0.7,
+   "g": 0.2,
+   "euro_kg": 6.0,
+   "reparto": "Latticini e uova",
+   "categoria": "uova",
+   "tag": [
+    "uova"
+   ],
+   "contiene": [
+    "uova"
+   ]
+  },
+  "latte parzialmente scremato": {
+   "kcal": 46,
+   "p": 3.4,
+   "c": 5,
+   "g": 1.6,
+   "euro_kg": 1.5,
+   "reparto": "Latticini e uova",
+   "categoria": "latticini",
+   "contiene": [
+    "lattosio"
+   ],
+   "densita": 1.03
+  },
+  "latte intero": {
+   "kcal": 64,
+   "p": 3.3,
+   "c": 5,
+   "g": 3.6,
+   "euro_kg": 1.6,
+   "reparto": "Latticini e uova",
+   "categoria": "latticini",
+   "contiene": [
+    "lattosio"
+   ],
+   "densita": 1.03
+  },
+  "latte senza lattosio": {
+   "kcal": 46,
+   "p": 3.4,
+   "c": 5,
+   "g": 1.6,
+   "euro_kg": 1.9,
+   "reparto": "Latticini e uova",
+   "categoria": "latticini",
+   "densita": 1.03
+  },
+  "latte di soia": {
+   "kcal": 40,
+   "p": 3.3,
+   "c": 2.5,
+   "g": 1.8,
+   "euro_kg": 2.2,
+   "reparto": "Latticini e uova",
+   "categoria": "vegetale",
+   "densita": 1.03,
+   "contiene": [
+    "soia"
+   ]
+  },
+  "yogurt greco 0%": {
+   "kcal": 57,
+   "p": 10,
+   "c": 4,
+   "g": 0.2,
+   "euro_kg": 4.5,
+   "reparto": "Latticini e uova",
+   "categoria": "latticini",
+   "contiene": [
+    "lattosio"
+   ],
+   "alias": [
+    "yogurt greco"
+   ]
+  },
+  "yogurt bianco": {
+   "kcal": 60,
+   "p": 4,
+   "c": 5,
+   "g": 2,
+   "euro_kg": 3.0,
+   "reparto": "Latticini e uova",
+   "categoria": "latticini",
+   "contiene": [
+    "lattosio"
+   ]
+  },
+  "ricotta": {
+   "kcal": 146,
+   "p": 9,
+   "c": 3.5,
+   "g": 10.9,
+   "euro_kg": 7.0,
+   "reparto": "Latticini e uova",
+   "categoria": "latticini",
+   "contiene": [
+    "lattosio"
+   ]
+  },
+  "mozzarella": {
+   "kcal": 250,
+   "p": 18,
+   "c": 1,
+   "g": 19,
+   "euro_kg": 9.0,
+   "reparto": "Latticini e uova",
+   "categoria": "latticini",
+   "contiene": [
+    "lattosio"
+   ]
+  },
+  "parmigiano": {
+   "kcal": 392,
+   "p": 33,
+   "c": 0,
+   "g": 28,
+   "euro_kg": 20.0,
+   "reparto": "Latticini e uova",
+   "categoria": "latticini",
+   "alias": [
+    "grana"
+   ]
+  },
+  "pecorino": {
+   "kcal": 390,
+   "p": 27,
+   "c": 0,
+   "g": 31,
+   "euro_kg": 17.0,
+   "reparto": "Latticini e uova",
+   "categoria": "latticini",
+   "contiene": [
+    "lattosio"
+   ]
+  },
+  "fiocchi di latte": {
+   "kcal": 100,
+   "p": 12,
+   "c": 3,
+   "g": 4,
+   "euro_kg": 8.0,
+   "reparto": "Latticini e uova",
+   "categoria": "latticini",
+   "contiene": [
+    "lattosio"
+   ]
+  },
+  "burro": {
+   "kcal": 750,
+   "p": 0.8,
+   "c": 0.1,
+   "g": 83,
+   "euro_kg": 9.0,
+   "reparto": "Latticini e uova",
+   "categoria": "latticini",
+   "contiene": [
+    "lattosio"
+   ]
+  },
+  "mela": {
+   "kcal": 52,
+   "p": 0.3,
+   "c": 14,
+   "g": 0.2,
+   "euro_kg": 2.2,
+   "reparto": "Frutta e verdura",
+   "categoria": "vegetale",
+   "stagione": [
+    "autunno",
+    "inverno",
+    "primavera"
+   ]
+  },
+  "pera": {
+   "kcal": 57,
+   "p": 0.4,
+   "c": 15,
+   "g": 0.1,
+   "euro_kg": 2.4,
+   "reparto": "Frutta e verdura",
+   "categoria": "vegetale",
+   "stagione": [
+    "autunno",
+    "inverno"
+   ]
+  },
+  "banana": {
+   "kcal": 89,
+   "p": 1.1,
+   "c": 23,
+   "g": 0.3,
+   "euro_kg": 2.0,
+   "reparto": "Frutta e verdura",
+   "categoria": "vegetale"
+  },
+  "arancia": {
+   "kcal": 47,
+   "p": 0.9,
+   "c": 12,
+   "g": 0.1,
+   "euro_kg": 1.8,
+   "reparto": "Frutta e verdura",
+   "categoria": "vegetale",
+   "stagione": [
+    "inverno",
+    "primavera"
+   ]
+  },
+  "mandarini": {
+   "kcal": 53,
+   "p": 0.8,
+   "c": 13,
+   "g": 0.3,
+   "euro_kg": 2.2,
+   "reparto": "Frutta e verdura",
+   "categoria": "vegetale",
+   "stagione": [
+    "autunno",
+    "inverno"
+   ]
+  },
+  "kiwi": {
+   "kcal": 61,
+   "p": 1.1,
+   "c": 15,
+   "g": 0.5,
+   "euro_kg": 3.0,
+   "reparto": "Frutta e verdura",
+   "categoria": "vegetale",
+   "stagione": [
+    "inverno",
+    "primavera"
+   ]
+  },
+  "pompelmo": {
+   "kcal": 42,
+   "p": 0.8,
+   "c": 11,
+   "g": 0.1,
+   "euro_kg": 2.2,
+   "reparto": "Frutta e verdura",
+   "categoria": "vegetale",
+   "stagione": [
+    "inverno"
+   ]
+  },
+  "cachi": {
+   "kcal": 70,
+   "p": 0.6,
+   "c": 19,
+   "g": 0.2,
+   "euro_kg": 3.5,
+   "reparto": "Frutta e verdura",
+   "categoria": "vegetale",
+   "stagione": [
+    "autunno"
+   ]
+  },
+  "uva": {
+   "kcal": 70,
+   "p": 0.6,
+   "c": 17,
+   "g": 0.2,
+   "euro_kg": 3.0,
+   "reparto": "Frutta e verdura",
+   "categoria": "vegetale",
+   "stagione": [
+    "estate",
+    "autunno"
+   ]
+  },
+  "fragole": {
+   "kcal": 32,
+   "p": 0.7,
+   "c": 8,
+   "g": 0.3,
+   "euro_kg": 6.0,
+   "reparto": "Frutta e verdura",
+   "categoria": "vegetale",
+   "stagione": [
+    "primavera",
+    "estate"
+   ]
+  },
+  "pesca": {
+   "kcal": 39,
+   "p": 0.9,
+   "c": 10,
+   "g": 0.3,
+   "euro_kg": 3.0,
+   "reparto": "Frutta e verdura",
+   "categoria": "vegetale",
+   "stagione": [
+    "estate"
+   ]
+  },
+  "albicocche": {
+   "kcal": 48,
+   "p": 1.4,
+   "c": 11,
+   "g": 0.4,
+   "euro_kg": 3.5,
+   "reparto": "Frutta e verdura",
+   "categoria": "vegetale",
+   "stagione": [
+    "estate"
+   ]
+  },
+  "ciliegie": {
+   "kcal": 63,
+   "p": 1.1,
+   "c": 16,
+   "g": 0.2,
+   "euro_kg": 7.0,
+   "reparto": "Frutta e verdura",
+   "categoria": "vegetale",
+   "stagione": [
+    "primavera",
+    "estate"
+   ]
+  },
+  "anguria": {
+   "kcal": 30,
+   "p": 0.6,
+   "c": 8,
+   "g": 0.2,
+   "euro_kg": 0.9,
+   "reparto": "Frutta e verdura",
+   "categoria": "vegetale",
+   "stagione": [
+    "estate"
+   ]
+  },
+  "melone": {
+   "kcal": 34,
+   "p": 0.8,
+   "c": 8,
+   "g": 0.2,
+   "euro_kg": 1.5,
+   "reparto": "Frutta e verdura",
+   "categoria": "vegetale",
+   "stagione": [
+    "estate"
+   ]
+  },
+  "fichi": {
+   "kcal": 74,
+   "p": 0.8,
+   "c": 19,
+   "g": 0.3,
+   "euro_kg": 6.0,
+   "reparto": "Frutta e verdura",
+   "categoria": "vegetale",
+   "stagione": [
+    "estate",
+    "autunno"
+   ]
+  },
+  "limone": {
+   "kcal": 29,
+   "p": 1.1,
+   "c": 9,
+   "g": 0.3,
+   "euro_kg": 2.5,
+   "reparto": "Frutta e verdura",
+   "categoria": "vegetale"
+  },
+  "verdure miste": {
+   "kcal": 25,
+   "p": 2,
+   "c": 4,
+   "g": 0.3,
+   "euro_kg": 3.0,
+   "reparto": "Surgelati",
+   "categoria": "vegetale",
+   "alias": [
+    "verdure miste surgelate"
+   ]
+  },
+  "spinaci": {
+   "kcal": 23,
+   "p": 2.9,
+   "c": 3.6,
+   "g": 0.4,
+   "euro_kg": 4.0,
+   "reparto": "Frutta e verdura",
+   "categoria": "vegetale",
+   "stagione": [
+    "autunno",
+    "inverno",
+    "primavera"
+   ]
+  },
+  "broccoli": {
+   "kcal": 34,
+   "p": 2.8,
+   "c": 7,
+   "g": 0.4,
+   "euro_kg": 2.5,
+   "reparto": "Frutta e verdura",
+   "categoria": "vegetale",
+   "stagione": [
+    "autunno",
+    "inverno"
+   ]
+  },
+  "cavolfiore": {
+   "kcal": 25,
+   "p": 2,
+   "c": 5,
+   "g": 0.3,
+   "euro_kg": 2.0,
+   "reparto": "Frutta e verdura",
+   "categoria": "vegetale",
+   "stagione": [
+    "autunno",
+    "inverno"
+   ]
+  },
+  "cavolo verza": {
+   "kcal": 27,
+   "p": 2,
+   "c": 6,
+   "g": 0.1,
+   "euro_kg": 1.6,
+   "reparto": "Frutta e verdura",
+   "categoria": "vegetale",
+   "stagione": [
+    "autunno",
+    "inverno"
+   ]
+  },
+  "radicchio": {
+   "kcal": 23,
+   "p": 1.4,
+   "c": 4.5,
+   "g": 0.1,
+   "euro_kg": 3.0,
+   "reparto": "Frutta e verdura",
+   "categoria": "vegetale",
+   "stagione": [
+    "autunno",
+    "inverno"
+   ]
+  },
+  "finocchi": {
+   "kcal": 31,
+   "p": 1.2,
+   "c": 7,
+   "g": 0.2,
+   "euro_kg": 2.0,
+   "reparto": "Frutta e verdura",
+   "categoria": "vegetale",
+   "stagione": [
+    "autunno",
+    "inverno"
+   ]
+  },
+  "zucca": {
+   "kcal": 26,
+   "p": 1,
+   "c": 6,
+   "g": 0.1,
+   "euro_kg": 1.8,
+   "reparto": "Frutta e verdura",
+   "categoria": "vegetale",
+   "stagione": [
+    "autunno",
+    "inverno"
+   ]
+  },
+  "carciofi": {
+   "kcal": 47,
+   "p": 3,
+   "c": 11,
+   "g": 0.2,
+   "euro_kg": 4.0,
+   "reparto": "Frutta e verdura",
+   "categoria": "vegetale",
+   "stagione": [
+    "inverno",
+    "primavera"
+   ]
+  },
+  "asparagi": {
+   "kcal": 20,
+   "p": 2.2,
+   "c": 3.9,
+   "g": 0.1,
+   "euro_kg": 7.0,
+   "reparto": "Frutta e verdura",
+   "categoria": "vegetale",
+   "stagione": [
+    "primavera"
+   ]
+  },
+  "bietole": {
+   "kcal": 19,
+   "p": 1.8,
+   "c": 3.7,
+   "g": 0.2,
+   "euro_kg": 2.5,
+   "reparto": "Frutta e verdura",
+   "categoria": "vegetale",
+   "stagione": [
+    "primavera",
+    "autunno"
+   ]
+  },
+  "barbabietola": {
+   "kcal": 43,
+   "p": 1.6,
+   "c": 10,
+   "g": 0.2,
+   "euro_kg": 2.0,
+   "reparto": "Frutta e verdura",
+   "categoria": "vegetale",
+   "stagione": [
+    "autunno",
+    "inverno"
+   ]
+  },
+  "zucchine": {
+   "kcal": 17,
+   "p": 1.2,
+   "c": 3.1,
+   "g": 0.3,
+   "euro_kg": 2.0,
+   "reparto": "Frutta e verdura",
+   "categoria": "vegetale",
+   "stagione": [
+    "estate"
+   ]
+  },
+  "melanzane": {
+   "kcal": 25,
+   "p": 1,
+   "c": 6,
+   "g": 0.2,
+   "euro_kg": 2.5,
+   "reparto": "Frutta e verdura",
+   "categoria": "vegetale",
+   "stagione": [
+    "estate"
+   ]
+  },
+  "peperoni": {
+   "kcal": 26,
+   "p": 1,
+   "c": 6,
+   "g": 0.3,
+   "euro_kg": 3.0,
+   "reparto": "Frutta e verdura",
+   "categoria": "vegetale",
+   "stagione": [
+    "estate"
+   ]
+  },
+  "pomodori": {
+   "kcal": 18,
+   "p": 0.9,
+   "c": 3.9,
+   "g": 0.2,
+   "euro_kg": 3.0,
+   "reparto": "Frutta e verdura",
+   "categoria": "vegetale",
+   "stagione": [
+    "estate"
+   ]
+  },
+  "cetrioli": {
+   "kcal": 15,
+   "p": 0.7,
+   "c": 3.6,
+   "g": 0.1,
+   "euro_kg": 1.8,
+   "reparto": "Frutta e verdura",
+   "categoria": "vegetale",
+   "stagione": [
+    "estate"
+   ]
+  },
+  "fagiolini": {
+   "kcal": 31,
+   "p": 1.8,
+   "c": 7,
+   "g": 0.2,
+   "euro_kg": 3.0,
+   "reparto": "Frutta e verdura",
+   "categoria": "vegetale",
+   "stagione": [
+    "estate"
+   ]
+  },
+  "insalata": {
+   "kcal": 15,
+   "p": 1.4,
+   "c": 2,
+   "g": 0.2,
+   "euro_kg": 3.0,
+   "reparto": "Frutta e verdura",
+   "categoria": "vegetale",
+   "stagione": [
+    "primavera",
+    "estate",
+    "autunno"
+   ]
+  },
+  "rucola": {
+   "kcal": 25,
+   "p": 2.6,
+   "c": 3.7,
+   "g": 0.7,
+   "euro_kg": 8.0,
+   "reparto": "Frutta e verdura",
+   "categoria": "vegetale"
+  },
+  "carote": {
+   "kcal": 41,
+   "p": 0.9,
+   "c": 10,
+   "g": 0.2,
+   "euro_kg": 1.4,
+   "reparto": "Frutta e verdura",
+   "categoria": "vegetale"
+  },
+  "sedano": {
+   "kcal": 16,
+   "p": 0.7,
+   "c": 3,
+   "g": 0.2,
+   "euro_kg": 2.0,
+   "reparto": "Frutta e verdura",
+   "categoria": "vegetale"
+  },
+  "cipolle": {
+   "kcal": 40,
+   "p": 1.1,
+   "c": 9,
+   "g": 0.1,
+   "euro_kg": 1.5,
+   "reparto": "Frutta e verdura",
+   "categoria": "vegetale"
+  },
+  "funghi champignon": {
+   "kcal": 22,
+   "p": 3,
+   "c": 3,
+   "g": 0.3,
+   "euro_kg": 6.0,
+   "reparto": "Frutta e verdura",
+   "categoria": "vegetale"
+  },
+  "passata di pomodoro": {
+   "kcal": 30,
+   "p": 1.5,
+   "c": 5,
+   "g": 0.3,
+   "euro_kg": 1.6,
+   "reparto": "Dispensa",
+   "categoria": "vegetale"
+  },
+  "noci": {
+   "kcal": 654,
+   "p": 15,
+   "c": 14,
+   "g": 65,
+   "euro_kg": 14.0,
+   "reparto": "Dispensa",
+   "categoria": "altro",
+   "tag": [
+    "frutta secca"
+   ],
+   "contiene": [
+    "frutta a guscio"
+   ]
+  },
+  "mandorle": {
+   "kcal": 610,
+   "p": 21,
+   "c": 22,
+   "g": 53,
+   "euro_kg": 14.0,
+   "reparto": "Dispensa",
+   "categoria": "altro",
+   "tag": [
+    "frutta secca"
+   ],
+   "contiene": [
+    "frutta a guscio"
+   ]
+  },
+  "nocciole": {
+   "kcal": 650,
+   "p": 15,
+   "c": 17,
+   "g": 61,
+   "euro_kg": 16.0,
+   "reparto": "Dispensa",
+   "categoria": "altro",
+   "tag": [
+    "frutta secca"
+   ],
+   "contiene": [
+    "frutta a guscio"
+   ]
+  },
+  "pinoli": {
+   "kcal": 670,
+   "p": 14,
+   "c": 13,
+   "g": 68,
+   "euro_kg": 60.0,
+   "reparto": "Dispensa",
+   "categoria": "altro",
+   "tag": [
+    "frutta secca"
+   ],
+   "contiene": [
+    "frutta a guscio"
+   ]
+  },
+  "burro di arachidi": {
+   "kcal": 590,
+   "p": 25,
+   "c": 20,
+   "g": 50,
+   "euro_kg": 9.0,
+   "reparto": "Dispensa",
+   "categoria": "altro",
+   "contiene": [
+    "arachidi"
+   ]
+  },
+  "semi di chia": {
+   "kcal": 490,
+   "p": 17,
+   "c": 42,
+   "g": 31,
+   "euro_kg": 16.0,
+   "reparto": "Dispensa",
+   "categoria": "altro"
+  },
+  "semi di lino": {
+   "kcal": 530,
+   "p": 18,
+   "c": 29,
+   "g": 42,
+   "euro_kg": 8.0,
+   "reparto": "Dispensa",
+   "categoria": "altro"
+  },
+  "uvetta": {
+   "kcal": 300,
+   "p": 3,
+   "c": 79,
+   "g": 0.5,
+   "euro_kg": 8.0,
+   "reparto": "Dispensa",
+   "categoria": "altro"
+  },
+  "olio extravergine": {
+   "kcal": 884,
+   "p": 0,
+   "c": 0,
+   "g": 100,
+   "euro_kg": 9.0,
+   "reparto": "Dispensa",
+   "categoria": "altro",
+   "densita": 0.92,
+   "alias": [
+    "olio evo",
+    "olio d'oliva"
+   ]
+  },
+  "miele": {
+   "kcal": 304,
+   "p": 0.3,
+   "c": 82,
+   "g": 0,
+   "euro_kg": 10.0,
+   "reparto": "Dispensa",
+   "categoria": "animale"
+  },
+  "zucchero": {
+   "kcal": 400,
+   "p": 0,
+   "c": 100,
+   "g": 0,
+   "euro_kg": 1.5,
+   "reparto": "Dispensa",
+   "categoria": "altro"
+  },
+  "marmellata": {
+   "kcal": 250,
+   "p": 0.5,
+   "c": 60,
+   "g": 0,
+   "euro_kg": 6.0,
+   "reparto": "Dispensa",
+   "categoria": "altro"
+  },
+  "cioccolato fondente": {
+   "kcal": 560,
+   "p": 7,
+   "c": 34,
+   "g": 40,
+   "euro_kg": 18.0,
+   "reparto": "Dispensa",
+   "categoria": "altro"
+  },
+  "seitan": {
+   "kcal": 120,
+   "p": 24,
+   "c": 4,
+   "g": 2,
+   "euro_kg": 14.0,
+   "reparto": "Latticini e uova",
+   "categoria": "vegetale",
+   "contiene": [
+    "glutine"
+   ],
+   "tag": []
+  }
+ }
+}
