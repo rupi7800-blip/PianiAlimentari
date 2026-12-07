@@ -21,7 +21,7 @@ const ICONE = {
 const SEZIONI = [["piano", "Piano"], ["spesa", "Spesa"], ["famiglia", "Famiglia"], ["dispensa", "Dispensa"], ["regole", "Regole"], ["archivio", "Archivio"], ["carica", "Carica"]];
 const PASTI = ["colazione", "spuntino", "pranzo", "merenda", "cena"];
 const CFG = { repo: null, ramo: "main" };
-const S = { famiglia: { persone: [] }, pref: {}, editaPref: false, edita: null, indice: null, piano: null, persona: null, giorno: 0, modo: leggi("modo", "giorno"), scope: leggi("scope", "persona") };
+const S = { famiglia: { persone: [] }, pref: pulisciPref({}), editaPref: false, edita: null, indice: null, piano: null, persona: null, giorno: 0, modo: leggi("modo", "giorno"), scope: leggi("scope", "persona") };
 
 /* ---------- caricamento ---------- */
 async function json(url) {
@@ -302,27 +302,34 @@ function pulisciPref(p) {
     tassativo: !!p.tassativo, solo_stagione: !!p.solo_stagione, zona: String(p.zona || ""), note: String(p.note || "") };
 }
 const testoFreq = f => Object.entries(f || {}).map(([k, v]) => `${k}:${v}`).join(", ");
-const testoProdotti = l => (l || []).map(x => [x.nome, x.quantita != null ? String(x.quantita).replace(".", ",") : "", x.unita || ""].filter(Boolean).join(" ")).join("\n");
+const testoProdotti = l => (l || []).map(x => [x.nome, x.quantita != null ? String(x.quantita).replace(".", ",") : "", x.quantita != null ? (x.unita || "pz") : ""].filter(Boolean).join(" ")).join("\n");
 const testoFissi = l => (l || []).map(x => [x.tipo || "", x.piatto, (x.giorni || []).join(", ")].join(" | ")).join("\n");
 function leggiFreq(t) {
   const out = {}, err = [];
   for (const parte of elenco(t)) { const m = parte.match(/^(.+?)\s*[:=]\s*(\d+)$/); if (!m || +m[2] > 21) err.push(`«${parte}»: scrivi alimento:volte (es. pesce:3)`); else out[m[1].trim().toLowerCase()] = +m[2]; }
   return { out, err };
 }
-function leggiProdotti(t) {
+const senzaAccenti = s => String(s).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").trim();
+const canonGiorno = x => GIORNI_SETT.find(g => senzaAccenti(g) === senzaAccenti(x));
+function leggiProdotti(t, prima = []) {
   return t.split("\n").map(r => r.trim()).filter(Boolean).map(r => {
-    const m = r.match(/^(.*?)(?:\s+([\d.,]+)\s*(g|kg|ml|l|pz))?$/i), q = m[2] ? parseFloat(m[2].replace(",", ".")) : null;
-    return { nome: m[1].trim(), ...(Number.isFinite(q) ? { quantita: q, unita: m[3].toLowerCase() } : {}) };
+    const m = r.match(/^(.*?)(?:\s+([\d.,]+)\s*(g|kg|ml|l|pz)?)?$/i), q = m[2] ? parseFloat(m[2].replace(",", ".")) : null, nome = m[1].trim();
+    const vecchio = prima.find(x => senzaAccenti(x.nome) === senzaAccenti(nome)) || {};  // si tengono i campi extra scritti a mano
+    const { quantita, unita, ...resto } = vecchio;
+    return { ...resto, nome, ...(Number.isFinite(q) ? { quantita: q, unita: (m[3] || "pz").toLowerCase() } : {}) };
   }).filter(x => x.nome);
 }
-function leggiFissi(t) {
+function leggiFissi(t, prima = []) {
   const out = [], err = [];
   for (const r of t.split("\n").map(x => x.trim()).filter(Boolean)) {
-    const [tipo, piatto, giorni = ""] = r.split("|").map(x => x.trim());
-    if (!PASTI.includes((tipo || "").toLowerCase()) || !piatto) { err.push(`«${r}»: scrivi tipo | piatto | giorni (tipo: ${PASTI.join(", ")})`); continue; }
-    const gg = elenco(giorni).map(x => x.toLowerCase()); const sconosciuti = gg.filter(x => !GIORNI_SETT.includes(x));
+    const campi = r.split("|").map(x => x.trim());
+    const [tipo, piatto, giorni = ""] = campi.length === 1 ? ["", campi[0]] : campi;  // senza «|» tutta la riga è il piatto
+    if ((tipo && !PASTI.includes(tipo.toLowerCase())) || !piatto) { err.push(`«${r}»: scrivi tipo | piatto | giorni (tipo facoltativo: ${PASTI.join(", ")})`); continue; }
+    const gg = elenco(giorni).map(x => ({ x, c: canonGiorno(x) })), sconosciuti = gg.filter(g => !g.c).map(g => g.x);
     if (sconosciuti.length) { err.push(`«${r}»: giorni non riconosciuti (${sconosciuti.join(", ")})`); continue; }
-    out.push({ tipo: tipo.toLowerCase(), piatto, giorni: gg });
+    const vecchio = prima.find(x => senzaAccenti(x.piatto) === senzaAccenti(piatto)) || {};
+    const { tipo: _t, piatto: _p, giorni: _g, ...resto } = vecchio;
+    out.push({ ...resto, ...(tipo ? { tipo: tipo.toLowerCase() } : {}), piatto, giorni: gg.map(g => g.c) });
   }
   return { out, err };
 }
@@ -382,10 +389,10 @@ function vRegole() {
     const min = $("#r-min").value ? parseInt($("#r-min").value, 10) : null, bud = $("#r-bud").value ? parseFloat($("#r-bud").value) : null;
     if (min != null && !(min >= 5 && min <= 240)) err.push("Minuti per pasto tra 5 e 240.");
     if (bud != null && !(bud >= 0)) err.push("Il budget non può essere negativo.");
-    const f = leggiFreq($("#r-fre").value), x = leggiFissi($("#r-fissi").value); err.push(...f.err, ...x.err);
+    const f = leggiFreq($("#r-fre").value), x = leggiFissi($("#r-fissi").value, pr.pasti_fissi); err.push(...f.err, ...x.err);
     if (err.length) return ($("#r-err").textContent = err.join(" "));
     const valori = { pasti, giorni: parseInt($("#r-gg").value, 10), minuti_per_pasto: min, budget_settimanale: bud, zona: $("#r-zona").value, frequenze: f.out, tassativo: $("#r-tass").checked, solo_stagione: $("#r-stag").checked,
-      in_casa: elenco($("#r-casa").value), prodotti_abituali: leggiProdotti($("#r-prod").value), pasti_fissi: x.out, note: $("#r-note").value.trim() };
+      in_casa: elenco($("#r-casa").value), prodotti_abituali: leggiProdotti($("#r-prod").value, pr.prodotti_abituali), pasti_fissi: x.out, note: $("#r-note").value.trim() };
     const btn = $("#r-salva"); btn.disabled = true; $("#r-err").textContent = "Salvo su GitHub…";
     let r; try { r = await salvaPreferenze(valori, "Aggiorna le preferenze"); } catch (e) { r = { ok: false, testo: "Errore di rete: " + e.message }; }
     if (!r.ok) { btn.disabled = false; $("#r-err").textContent = r.testo; return; }
@@ -438,6 +445,7 @@ Sei il dietista-cuoco della famiglia. Scegli piatti e grammature: **calorie, mac
 
 - Campi del piano: \`id\`, \`titolo\`, \`dal\`, \`al\` (date AAAA-MM-GG), \`stagione\`, \`persone\`.
 - Per ogni persona: \`id\` (**uguale a quello dei dati**) e \`giorni\`. Nome e profilo sono già noti: non servono.
+- **Non scrivere** il blocco \`preferenze\`: si usano quelle dei dati (se lo scrivi, sostituisce le preferenze vere).
 - Ogni giorno: \`giorno\` (minuscolo, in italiano), \`data\`, \`pasti\`. Ogni pasto: \`tipo\` (colazione, spuntino, pranzo, merenda, cena), \`piatto\`, \`minuti\` (facoltativo), \`ingredienti\`.
 - Ogni ingrediente: \`nome\`, \`quantita\` (numero), \`unita\` (\`g\`, \`ml\`, oppure \`pz\` solo per gli alimenti che hanno \`peso_pz\`).
 - Non scrivere: calorie, proteine, carboidrati, grassi, costi, reparti, lista della spesa, avvisi.
@@ -473,7 +481,7 @@ function vArchivio() {
     <div class="intest"><h2>Archivio dei piani</h2><span class="mu">${S.indice.piani.length} salvati</span></div>
     ${S.indice.piani.length ? `<div class="elenco-piani">${S.indice.piani.map(v => `
     <div class="piano-riga ${v.id === id ? "attuale" : ""}"><div><h3>${esc(v.titolo)}${v.esempio ? ' <span class="etic t">esempio</span>' : ""}</h3><span class="mu piccolo">${data(v.dal)} – ${data(v.al)} · ${v.persone.map(esc).join(", ")}${v.costo_stimato ? " · " + euro(v.costo_stimato) : ""}</span></div>
-    <div class="formati"><button class="tasto ${v.id === id ? "" : "pieno"}" type="button" data-apri="${esc(v.id)}">${v.id === id ? "In consultazione" : "Apri"}</button>${Object.entries(v.backup || {}).map(([f, u]) => `<a class="tasto" href="${esc(u)}" download>${nomi[f] || f}</a>`).join("")}</div></div>`).join("")}</div>` : '<div class="vuoto"><h3>Ancora nessun piano</h3><p>Quelli che pubblichi compaiono qui.</p></div>'}`);
+    <div class="formati"><button class="tasto ${v.id === id ? "" : "pieno"}" type="button" data-apri="${esc(v.id)}">${v.id === id ? "In consultazione" : "Apri"}</button>${Object.entries(v.backup || {}).map(([f, u]) => `<a class="tasto" href="${esc(u)}" download>${esc(nomi[f] || f)}</a>`).join("")}</div></div>`).join("")}</div>` : '<div class="vuoto"><h3>Ancora nessun piano</h3><p>Quelli che pubblichi compaiono qui.</p></div>'}`);
   document.querySelectorAll("[data-apri]").forEach(b => b.onclick = async () => { await caricaPiano(b.dataset.apri); location.hash = "#/piano"; });
   const esito = (t, c = "") => { const e = $("#x-esito"); e.textContent = t; e.className = "piccolo " + c; };
   const prepara = async () => {
