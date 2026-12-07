@@ -19,8 +19,8 @@ Esempio minimo: `docs/esempio-grezzo.json`.
 ### Profili della famiglia (`dati/famiglia.json`)
 I profili si modificano dal sito (scheda **Famiglia**) e finiscono in `dati/famiglia.json`:
 `{"persone": [{"id", "nome", "profilo": {...}, "obiettivi?": {"kcal"}}]}`.
-Nel piano basta indicare l'`id` della persona e i `giorni`: nome, profilo e calorie decise da te si prendono da lì.
-Quello che scrivi nel piano ha la precedenza sul profilo della famiglia.
+Nel piano basta indicare l'`id` (meglio anche il `nome`) e i `giorni`: profilo e calorie decise da te si prendono da lì.
+Il **nome** impostato dal sito prevale sempre su quello scritto nel piano; per il resto del profilo ha la precedenza il piano, tranne `salute` ed `evita`, che si uniscono.
 
 ### Preferenze (`dati/preferenze.json`)
 Si modificano dal sito (scheda **Regole**): pasti, giorni, minuti per pasto, budget, frequenze, cosa hai in casa,

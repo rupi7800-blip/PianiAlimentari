@@ -137,7 +137,7 @@ def completa(p):
     for pe in p.get("persone", []):
         f = famiglia.get(str(pe.get("id")))
         if f:  # profilo dalla scheda Famiglia del sito; quello scritto nel piano ha la precedenza
-            pe.setdefault("nome", f.get("nome", pe["id"]))
+            pe["nome"] = f.get("nome") or pe.get("nome") or str(pe["id"])  # il nome impostato dal sito prevale su quello scritto nel piano
             pf, pp = f.get("profilo") or {}, pe.get("profilo") or {}
             pe["profilo"] = {**pf, **pp}
             for k in ("salute", "evita"):  # unione: il piano non può togliere celiachia, allergie o cibi da evitare
