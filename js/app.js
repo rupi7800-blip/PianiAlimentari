@@ -515,7 +515,13 @@ function controllaPiano(p) {
   if (!/^[a-z0-9-]+$/.test(p.id || "")) e.push("«id»: solo minuscole, numeri e trattini (es. 2026-12-14-famiglia).");
   for (const k of ["titolo", "dal", "al"]) if (!p[k]) e.push(`Manca «${k}».`);
   if (!Array.isArray(p.persone) || !p.persone.length) e.push("Manca «persone».");
-  else p.persone.forEach((x, i) => { if (!x.nome) e.push(`Persona ${i + 1}: manca «nome».`); if (!Array.isArray(x.giorni) || !x.giorni.length) e.push(`${x.nome || "Persona " + (i + 1)}: mancano i «giorni».`); });
+  else p.persone.forEach((x, i) => {
+    // il nome si può omettere se l'«id» è quello di una persona della scheda Famiglia (il nome viene da lì)
+    const noto = S.famiglia.persone.find(f => f.id === String(x.id ?? "")), nome = x.nome || noto?.nome;
+    if (!nome && !x.id) e.push(`Persona ${i + 1}: manca «id» o «nome».`);
+    else if (!nome && S.famiglia.persone.length) e.push(`Persona ${i + 1}: l'id «${x.id}» non è nella Famiglia (ci sono: ${S.famiglia.persone.map(f => f.id).join(", ")}). Scrivi anche «nome» o correggi l'id.`);  // se la Famiglia non si legge, controlla GitHub
+    if (!Array.isArray(x.giorni) || !x.giorni.length) e.push(`${nome || "Persona " + (i + 1)}: mancano i «giorni».`);
+  });
   return e;
 }
 async function caricaUno(testo, nome, log) {
