@@ -9,3 +9,6 @@ Sito di consultazione dei piani alimentari della famiglia (solo lettura, nessuna
 - **Alimenti e prezzi:** `dati/alimenti.json` (valori per 100 g, prezzi indicativi da aggiornare).
 - **Mettere online:** GitHub → Settings → Pages → «Deploy from a branch» → `main`, cartella `/ (root)`.
 - **Provare in locale:** `python3 -m http.server` e aprire `http://localhost:8000`.
+
+## Dopo aver modificato il sito
+Lancia `python3 tools/versione.py`: aggiorna il numero di versione dei file in `index.html`, così il telefono scarica subito la versione nuova invece di usare quella in memoria.
