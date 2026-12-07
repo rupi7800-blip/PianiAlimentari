@@ -21,6 +21,28 @@
      "soia"
     ]
    }
+  },
+  {
+   "id": "alice",
+   "nome": "Alice",
+   "profilo": {
+    "sesso": "donna",
+    "eta": 35,
+    "peso_kg": 72,
+    "altezza_cm": 170,
+    "attivita": "moderata",
+    "obiettivo": "dimagrire",
+    "alimentazione": "mediterranea",
+    "salute": [],
+    "evita": [
+     "Tofu",
+     "tempeh",
+     "seitan",
+     "barbabietola",
+     "quinoa",
+     "soia"
+    ]
+   }
   }
  ]
 }
