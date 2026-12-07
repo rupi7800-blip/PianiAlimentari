@@ -39,7 +39,7 @@
   "carote",
   "mele"
  ],
- "costo_stimato": 88.47,
+ "costo_stimato": 84.23,
  "persone": [
   {
    "id": "persona-a",
@@ -67,6 +67,16 @@
     {
      "livello": "info",
      "testo": "Dati di esempio: non sono i tuoi."
+    },
+    {
+     "livello": "attenzione",
+     "testo": "Calorie lontane più del 10% dall'obiettivo (2300): martedì 2012 kcal",
+     "auto": true
+    },
+    {
+     "livello": "info",
+     "testo": "Fuori stagione (inverno): pomodori",
+     "auto": true
     }
    ],
    "giorni": [
@@ -78,7 +88,9 @@
        "tipo": "colazione",
        "piatto": "Porridge di avena con mela e noci",
        "minuti": 10,
-       "tag": [],
+       "tag": [
+        "frutta secca"
+       ],
        "ingredienti": [
         {
          "nome": "fiocchi d'avena",
@@ -92,7 +104,7 @@
          "quantita": 280,
          "unita": "ml",
          "reparto": "Latticini e uova",
-         "costo": 0.42
+         "costo": 0.43
         },
         {
          "nome": "mela",
@@ -109,16 +121,18 @@
          "costo": 0.21
         }
        ],
-       "kcal": 572,
-       "proteine": 21,
-       "carboidrati": 81,
-       "grassi": 19
+       "kcal": 576,
+       "proteine": 22,
+       "carboidrati": 82,
+       "grassi": 20
       },
       {
        "tipo": "spuntino",
        "piatto": "Mandarini e noci",
        "minuti": 2,
-       "tag": [],
+       "tag": [
+        "frutta secca"
+       ],
        "ingredienti": [
         {
          "nome": "mandarini",
@@ -153,7 +167,7 @@
          "quantita": 110,
          "unita": "g",
          "reparto": "Dispensa",
-         "costo": 0.22
+         "costo": 0.24
         },
         {
          "nome": "ceci cotti",
@@ -174,7 +188,7 @@
          "quantita": 15,
          "unita": "ml",
          "reparto": "Dispensa",
-         "costo": 0.14
+         "costo": 0.12
         },
         {
          "nome": "parmigiano",
@@ -184,10 +198,10 @@
          "costo": 0.3
         }
        ],
-       "kcal": 840,
+       "kcal": 829,
        "proteine": 33,
        "carboidrati": 121,
-       "grassi": 27
+       "grassi": 25
       },
       {
        "tipo": "cena",
@@ -223,13 +237,13 @@
          "quantita": 15,
          "unita": "ml",
          "reparto": "Dispensa",
-         "costo": 0.14
+         "costo": 0.12
         }
        ],
-       "kcal": 625,
+       "kcal": 614,
        "proteine": 56,
        "carboidrati": 62,
-       "grassi": 18
+       "grassi": 17
       }
      ]
     },
@@ -241,7 +255,9 @@
        "tipo": "colazione",
        "piatto": "Yogurt greco, banana e avena",
        "minuti": 5,
-       "tag": [],
+       "tag": [
+        "frutta secca"
+       ],
        "ingredienti": [
         {
          "nome": "yogurt greco 0%",
@@ -281,7 +297,9 @@
        "tipo": "spuntino",
        "piatto": "Mandarini e noci",
        "minuti": 2,
-       "tag": [],
+       "tag": [
+        "frutta secca"
+       ],
        "ingredienti": [
         {
          "nome": "mandarini",
@@ -314,7 +332,7 @@
          "quantita": 110,
          "unita": "g",
          "reparto": "Dispensa",
-         "costo": 0.22
+         "costo": 0.24
         },
         {
          "nome": "pomodori",
@@ -335,7 +353,7 @@
          "quantita": 15,
          "unita": "ml",
          "reparto": "Dispensa",
-         "costo": 0.14
+         "costo": 0.12
         },
         {
          "nome": "parmigiano",
@@ -345,10 +363,10 @@
          "costo": 0.3
         }
        ],
-       "kcal": 646,
+       "kcal": 636,
        "proteine": 25,
        "carboidrati": 90,
-       "grassi": 23
+       "grassi": 22
       },
       {
        "tipo": "cena",
@@ -384,13 +402,13 @@
          "quantita": 15,
          "unita": "ml",
          "reparto": "Dispensa",
-         "costo": 0.14
+         "costo": 0.12
         }
        ],
-       "kcal": 603,
+       "kcal": 592,
        "proteine": 63,
        "carboidrati": 42,
-       "grassi": 21
+       "grassi": 20
       }
      ]
     },
@@ -442,7 +460,9 @@
        "tipo": "spuntino",
        "piatto": "Mandarini e noci",
        "minuti": 2,
-       "tag": [],
+       "tag": [
+        "frutta secca"
+       ],
        "ingredienti": [
         {
          "nome": "mandarini",
@@ -498,13 +518,13 @@
          "quantita": 15,
          "unita": "ml",
          "reparto": "Dispensa",
-         "costo": 0.14
+         "costo": 0.12
         }
        ],
-       "kcal": 737,
+       "kcal": 726,
        "proteine": 22,
        "carboidrati": 123,
-       "grassi": 17
+       "grassi": 16
       },
       {
        "tipo": "cena",
@@ -525,7 +545,7 @@
          "nome": "verdure miste",
          "quantita": 280,
          "unita": "g",
-         "reparto": "Frutta e verdura",
+         "reparto": "Surgelati",
          "costo": 0.84
         },
         {
@@ -540,7 +560,7 @@
          "quantita": 10,
          "unita": "ml",
          "reparto": "Dispensa",
-         "costo": 0.09
+         "costo": 0.08
         },
         {
          "nome": "pane integrale",
@@ -550,10 +570,10 @@
          "costo": 0.22
         }
        ],
-       "kcal": 655,
+       "kcal": 648,
        "proteine": 42,
        "carboidrati": 37,
-       "grassi": 37
+       "grassi": 36
       }
      ]
     },
@@ -565,7 +585,9 @@
        "tipo": "colazione",
        "piatto": "Porridge di avena con mela e noci",
        "minuti": 10,
-       "tag": [],
+       "tag": [
+        "frutta secca"
+       ],
        "ingredienti": [
         {
          "nome": "fiocchi d'avena",
@@ -579,7 +601,7 @@
          "quantita": 280,
          "unita": "ml",
          "reparto": "Latticini e uova",
-         "costo": 0.42
+         "costo": 0.43
         },
         {
          "nome": "mela",
@@ -596,16 +618,18 @@
          "costo": 0.21
         }
        ],
-       "kcal": 572,
-       "proteine": 21,
-       "carboidrati": 81,
-       "grassi": 19
+       "kcal": 576,
+       "proteine": 22,
+       "carboidrati": 82,
+       "grassi": 20
       },
       {
        "tipo": "spuntino",
        "piatto": "Mandarini e noci",
        "minuti": 2,
-       "tag": [],
+       "tag": [
+        "frutta secca"
+       ],
        "ingredienti": [
         {
          "nome": "mandarini",
@@ -668,13 +692,13 @@
          "quantita": 15,
          "unita": "ml",
          "reparto": "Dispensa",
-         "costo": 0.14
+         "costo": 0.12
         }
        ],
-       "kcal": 674,
+       "kcal": 663,
        "proteine": 37,
        "carboidrati": 94,
-       "grassi": 17
+       "grassi": 16
       },
       {
        "tipo": "cena",
@@ -695,7 +719,7 @@
          "nome": "verdure miste",
          "quantita": 350,
          "unita": "g",
-         "reparto": "Frutta e verdura",
+         "reparto": "Surgelati",
          "costo": 1.05
         },
         {
@@ -710,13 +734,13 @@
          "quantita": 15,
          "unita": "ml",
          "reparto": "Dispensa",
-         "costo": 0.14
+         "costo": 0.12
         }
        ],
-       "kcal": 676,
+       "kcal": 665,
        "proteine": 33,
        "carboidrati": 90,
-       "grassi": 19
+       "grassi": 18
       }
      ]
     },
@@ -728,7 +752,9 @@
        "tipo": "colazione",
        "piatto": "Yogurt greco, banana e avena",
        "minuti": 5,
-       "tag": [],
+       "tag": [
+        "frutta secca"
+       ],
        "ingredienti": [
         {
          "nome": "yogurt greco 0%",
@@ -768,7 +794,9 @@
        "tipo": "spuntino",
        "piatto": "Mandarini e noci",
        "minuti": 2,
-       "tag": [],
+       "tag": [
+        "frutta secca"
+       ],
        "ingredienti": [
         {
          "nome": "mandarini",
@@ -803,7 +831,7 @@
          "quantita": 110,
          "unita": "g",
          "reparto": "Dispensa",
-         "costo": 0.22
+         "costo": 0.24
         },
         {
          "nome": "ceci cotti",
@@ -824,7 +852,7 @@
          "quantita": 15,
          "unita": "ml",
          "reparto": "Dispensa",
-         "costo": 0.14
+         "costo": 0.12
         },
         {
          "nome": "parmigiano",
@@ -834,10 +862,10 @@
          "costo": 0.3
         }
        ],
-       "kcal": 840,
+       "kcal": 829,
        "proteine": 33,
        "carboidrati": 121,
-       "grassi": 27
+       "grassi": 25
       },
       {
        "tipo": "cena",
@@ -873,13 +901,13 @@
          "quantita": 15,
          "unita": "ml",
          "reparto": "Dispensa",
-         "costo": 0.14
+         "costo": 0.12
         }
        ],
-       "kcal": 603,
+       "kcal": 592,
        "proteine": 63,
        "carboidrati": 42,
-       "grassi": 21
+       "grassi": 20
       }
      ]
     },
@@ -931,7 +959,9 @@
        "tipo": "spuntino",
        "piatto": "Mandarini e noci",
        "minuti": 2,
-       "tag": [],
+       "tag": [
+        "frutta secca"
+       ],
        "ingredienti": [
         {
          "nome": "mandarini",
@@ -964,7 +994,7 @@
          "quantita": 110,
          "unita": "g",
          "reparto": "Dispensa",
-         "costo": 0.22
+         "costo": 0.24
         },
         {
          "nome": "pomodori",
@@ -985,7 +1015,7 @@
          "quantita": 15,
          "unita": "ml",
          "reparto": "Dispensa",
-         "costo": 0.14
+         "costo": 0.12
         },
         {
          "nome": "parmigiano",
@@ -995,10 +1025,10 @@
          "costo": 0.3
         }
        ],
-       "kcal": 646,
+       "kcal": 636,
        "proteine": 25,
        "carboidrati": 90,
-       "grassi": 23
+       "grassi": 22
       },
       {
        "tipo": "cena",
@@ -1034,13 +1064,13 @@
          "quantita": 10,
          "unita": "ml",
          "reparto": "Dispensa",
-         "costo": 0.09
+         "costo": 0.08
         }
        ],
-       "kcal": 697,
+       "kcal": 690,
        "proteine": 44,
        "carboidrati": 55,
-       "grassi": 34
+       "grassi": 33
       }
      ]
     },
@@ -1087,7 +1117,9 @@
        "tipo": "spuntino",
        "piatto": "Mandarini e noci",
        "minuti": 2,
-       "tag": [],
+       "tag": [
+        "frutta secca"
+       ],
        "ingredienti": [
         {
          "nome": "mandarini",
@@ -1143,13 +1175,13 @@
          "quantita": 15,
          "unita": "ml",
          "reparto": "Dispensa",
-         "costo": 0.14
+         "costo": 0.12
         }
        ],
-       "kcal": 737,
+       "kcal": 726,
        "proteine": 22,
        "carboidrati": 123,
-       "grassi": 17
+       "grassi": 16
       },
       {
        "tipo": "cena",
@@ -1170,7 +1202,7 @@
          "nome": "verdure miste",
          "quantita": 350,
          "unita": "g",
-         "reparto": "Frutta e verdura",
+         "reparto": "Surgelati",
          "costo": 1.05
         },
         {
@@ -1185,13 +1217,13 @@
          "quantita": 15,
          "unita": "ml",
          "reparto": "Dispensa",
-         "costo": 0.14
+         "costo": 0.12
         }
        ],
-       "kcal": 676,
+       "kcal": 665,
        "proteine": 33,
        "carboidrati": 90,
-       "grassi": 19
+       "grassi": 18
       }
      ]
     }
@@ -1223,6 +1255,16 @@
     {
      "livello": "info",
      "testo": "Dati di esempio: non sono i tuoi."
+    },
+    {
+     "livello": "attenzione",
+     "testo": "Calorie lontane più del 10% dall'obiettivo (1800): martedì 1537 kcal, domenica 1582 kcal",
+     "auto": true
+    },
+    {
+     "livello": "info",
+     "testo": "Fuori stagione (inverno): pomodori",
+     "auto": true
     }
    ],
    "giorni": [
@@ -1234,7 +1276,9 @@
        "tipo": "colazione",
        "piatto": "Porridge di avena con mela e noci",
        "minuti": 10,
-       "tag": [],
+       "tag": [
+        "frutta secca"
+       ],
        "ingredienti": [
         {
          "nome": "fiocchi d'avena",
@@ -1248,7 +1292,7 @@
          "quantita": 220,
          "unita": "ml",
          "reparto": "Latticini e uova",
-         "costo": 0.33
+         "costo": 0.34
         },
         {
          "nome": "mela",
@@ -1265,7 +1309,7 @@
          "costo": 0.14
         }
        ],
-       "kcal": 438,
+       "kcal": 441,
        "proteine": 17,
        "carboidrati": 64,
        "grassi": 14
@@ -1274,7 +1318,9 @@
        "tipo": "spuntino",
        "piatto": "Mandarini e noci",
        "minuti": 2,
-       "tag": [],
+       "tag": [
+        "frutta secca"
+       ],
        "ingredienti": [
         {
          "nome": "mandarini",
@@ -1309,7 +1355,7 @@
          "quantita": 85,
          "unita": "g",
          "reparto": "Dispensa",
-         "costo": 0.17
+         "costo": 0.19
         },
         {
          "nome": "ceci cotti",
@@ -1330,7 +1376,7 @@
          "quantita": 10,
          "unita": "ml",
          "reparto": "Dispensa",
-         "costo": 0.09
+         "costo": 0.08
         },
         {
          "nome": "parmigiano",
@@ -1340,10 +1386,10 @@
          "costo": 0.2
         }
        ],
-       "kcal": 632,
+       "kcal": 625,
        "proteine": 25,
        "carboidrati": 94,
-       "grassi": 19
+       "grassi": 18
       },
       {
        "tipo": "cena",
@@ -1379,13 +1425,13 @@
          "quantita": 10,
          "unita": "ml",
          "reparto": "Dispensa",
-         "costo": 0.09
+         "costo": 0.08
         }
        ],
-       "kcal": 474,
+       "kcal": 467,
        "proteine": 44,
        "carboidrati": 49,
-       "grassi": 12
+       "grassi": 11
       }
      ]
     },
@@ -1397,7 +1443,9 @@
        "tipo": "colazione",
        "piatto": "Yogurt greco, banana e avena",
        "minuti": 5,
-       "tag": [],
+       "tag": [
+        "frutta secca"
+       ],
        "ingredienti": [
         {
          "nome": "yogurt greco 0%",
@@ -1437,7 +1485,9 @@
        "tipo": "spuntino",
        "piatto": "Mandarini e noci",
        "minuti": 2,
-       "tag": [],
+       "tag": [
+        "frutta secca"
+       ],
        "ingredienti": [
         {
          "nome": "mandarini",
@@ -1470,7 +1520,7 @@
          "quantita": 85,
          "unita": "g",
          "reparto": "Dispensa",
-         "costo": 0.17
+         "costo": 0.19
         },
         {
          "nome": "pomodori",
@@ -1491,7 +1541,7 @@
          "quantita": 10,
          "unita": "ml",
          "reparto": "Dispensa",
-         "costo": 0.09
+         "costo": 0.08
         },
         {
          "nome": "parmigiano",
@@ -1501,10 +1551,10 @@
          "costo": 0.2
         }
        ],
-       "kcal": 480,
+       "kcal": 473,
        "proteine": 19,
        "carboidrati": 70,
-       "grassi": 16
+       "grassi": 15
       },
       {
        "tipo": "cena",
@@ -1540,13 +1590,13 @@
          "quantita": 10,
          "unita": "ml",
          "reparto": "Dispensa",
-         "costo": 0.09
+         "costo": 0.08
         }
        ],
-       "kcal": 458,
+       "kcal": 451,
        "proteine": 49,
        "carboidrati": 33,
-       "grassi": 15
+       "grassi": 14
       }
      ]
     },
@@ -1598,7 +1648,9 @@
        "tipo": "spuntino",
        "piatto": "Mandarini e noci",
        "minuti": 2,
-       "tag": [],
+       "tag": [
+        "frutta secca"
+       ],
        "ingredienti": [
         {
          "nome": "mandarini",
@@ -1654,10 +1706,10 @@
          "quantita": 10,
          "unita": "ml",
          "reparto": "Dispensa",
-         "costo": 0.09
+         "costo": 0.08
         }
        ],
-       "kcal": 557,
+       "kcal": 550,
        "proteine": 18,
        "carboidrati": 95,
        "grassi": 11
@@ -1681,7 +1733,7 @@
          "nome": "verdure miste",
          "quantita": 220,
          "unita": "g",
-         "reparto": "Frutta e verdura",
+         "reparto": "Surgelati",
          "costo": 0.66
         },
         {
@@ -1696,7 +1748,7 @@
          "quantita": 10,
          "unita": "ml",
          "reparto": "Dispensa",
-         "costo": 0.09
+         "costo": 0.08
         },
         {
          "nome": "pane integrale",
@@ -1706,7 +1758,7 @@
          "costo": 0.18
         }
        ],
-       "kcal": 531,
+       "kcal": 524,
        "proteine": 33,
        "carboidrati": 30,
        "grassi": 30
@@ -1721,7 +1773,9 @@
        "tipo": "colazione",
        "piatto": "Porridge di avena con mela e noci",
        "minuti": 10,
-       "tag": [],
+       "tag": [
+        "frutta secca"
+       ],
        "ingredienti": [
         {
          "nome": "fiocchi d'avena",
@@ -1735,7 +1789,7 @@
          "quantita": 220,
          "unita": "ml",
          "reparto": "Latticini e uova",
-         "costo": 0.33
+         "costo": 0.34
         },
         {
          "nome": "mela",
@@ -1752,7 +1806,7 @@
          "costo": 0.14
         }
        ],
-       "kcal": 438,
+       "kcal": 441,
        "proteine": 17,
        "carboidrati": 64,
        "grassi": 14
@@ -1761,7 +1815,9 @@
        "tipo": "spuntino",
        "piatto": "Mandarini e noci",
        "minuti": 2,
-       "tag": [],
+       "tag": [
+        "frutta secca"
+       ],
        "ingredienti": [
         {
          "nome": "mandarini",
@@ -1824,13 +1880,13 @@
          "quantita": 10,
          "unita": "ml",
          "reparto": "Dispensa",
-         "costo": 0.09
+         "costo": 0.08
         }
        ],
-       "kcal": 499,
+       "kcal": 492,
        "proteine": 28,
        "carboidrati": 71,
-       "grassi": 12
+       "grassi": 11
       },
       {
        "tipo": "cena",
@@ -1851,7 +1907,7 @@
          "nome": "verdure miste",
          "quantita": 275,
          "unita": "g",
-         "reparto": "Frutta e verdura",
+         "reparto": "Surgelati",
          "costo": 0.82
         },
         {
@@ -1866,10 +1922,10 @@
          "quantita": 10,
          "unita": "ml",
          "reparto": "Dispensa",
-         "costo": 0.09
+         "costo": 0.08
         }
        ],
-       "kcal": 509,
+       "kcal": 502,
        "proteine": 25,
        "carboidrati": 70,
        "grassi": 13
@@ -1884,7 +1940,9 @@
        "tipo": "colazione",
        "piatto": "Yogurt greco, banana e avena",
        "minuti": 5,
-       "tag": [],
+       "tag": [
+        "frutta secca"
+       ],
        "ingredienti": [
         {
          "nome": "yogurt greco 0%",
@@ -1924,7 +1982,9 @@
        "tipo": "spuntino",
        "piatto": "Mandarini e noci",
        "minuti": 2,
-       "tag": [],
+       "tag": [
+        "frutta secca"
+       ],
        "ingredienti": [
         {
          "nome": "mandarini",
@@ -1959,7 +2019,7 @@
          "quantita": 85,
          "unita": "g",
          "reparto": "Dispensa",
-         "costo": 0.17
+         "costo": 0.19
         },
         {
          "nome": "ceci cotti",
@@ -1980,7 +2040,7 @@
          "quantita": 10,
          "unita": "ml",
          "reparto": "Dispensa",
-         "costo": 0.09
+         "costo": 0.08
         },
         {
          "nome": "parmigiano",
@@ -1990,10 +2050,10 @@
          "costo": 0.2
         }
        ],
-       "kcal": 632,
+       "kcal": 625,
        "proteine": 25,
        "carboidrati": 94,
-       "grassi": 19
+       "grassi": 18
       },
       {
        "tipo": "cena",
@@ -2029,13 +2089,13 @@
          "quantita": 10,
          "unita": "ml",
          "reparto": "Dispensa",
-         "costo": 0.09
+         "costo": 0.08
         }
        ],
-       "kcal": 458,
+       "kcal": 451,
        "proteine": 49,
        "carboidrati": 33,
-       "grassi": 15
+       "grassi": 14
       }
      ]
     },
@@ -2087,7 +2147,9 @@
        "tipo": "spuntino",
        "piatto": "Mandarini e noci",
        "minuti": 2,
-       "tag": [],
+       "tag": [
+        "frutta secca"
+       ],
        "ingredienti": [
         {
          "nome": "mandarini",
@@ -2120,7 +2182,7 @@
          "quantita": 85,
          "unita": "g",
          "reparto": "Dispensa",
-         "costo": 0.17
+         "costo": 0.19
         },
         {
          "nome": "pomodori",
@@ -2141,7 +2203,7 @@
          "quantita": 10,
          "unita": "ml",
          "reparto": "Dispensa",
-         "costo": 0.09
+         "costo": 0.08
         },
         {
          "nome": "parmigiano",
@@ -2151,10 +2213,10 @@
          "costo": 0.2
         }
        ],
-       "kcal": 480,
+       "kcal": 473,
        "proteine": 19,
        "carboidrati": 70,
-       "grassi": 16
+       "grassi": 15
       },
       {
        "tipo": "cena",
@@ -2190,13 +2252,13 @@
          "quantita": 10,
          "unita": "ml",
          "reparto": "Dispensa",
-         "costo": 0.09
+         "costo": 0.08
         }
        ],
-       "kcal": 564,
+       "kcal": 557,
        "proteine": 34,
        "carboidrati": 43,
-       "grassi": 29
+       "grassi": 28
       }
      ]
     },
@@ -2243,7 +2305,9 @@
        "tipo": "spuntino",
        "piatto": "Mandarini e noci",
        "minuti": 2,
-       "tag": [],
+       "tag": [
+        "frutta secca"
+       ],
        "ingredienti": [
         {
          "nome": "mandarini",
@@ -2299,10 +2363,10 @@
          "quantita": 10,
          "unita": "ml",
          "reparto": "Dispensa",
-         "costo": 0.09
+         "costo": 0.08
         }
        ],
-       "kcal": 557,
+       "kcal": 550,
        "proteine": 18,
        "carboidrati": 95,
        "grassi": 11
@@ -2326,7 +2390,7 @@
          "nome": "verdure miste",
          "quantita": 275,
          "unita": "g",
-         "reparto": "Frutta e verdura",
+         "reparto": "Surgelati",
          "costo": 0.82
         },
         {
@@ -2341,10 +2405,10 @@
          "quantita": 10,
          "unita": "ml",
          "reparto": "Dispensa",
-         "costo": 0.09
+         "costo": 0.08
         }
        ],
-       "kcal": 509,
+       "kcal": 502,
        "proteine": 25,
        "carboidrati": 70,
        "grassi": 13
@@ -2423,14 +2487,14 @@
    "quantita": 340,
    "unita": "ml",
    "reparto": "Dispensa",
-   "costo": 3.12
+   "costo": 2.72
   },
   {
    "nome": "pasta integrale",
    "quantita": 780,
    "unita": "g",
    "reparto": "Dispensa",
-   "costo": 1.56
+   "costo": 1.72
   },
   {
    "nome": "riso",
@@ -2510,13 +2574,6 @@
    "costo": 6.0
   },
   {
-   "nome": "verdure miste",
-   "quantita": 1750,
-   "unita": "g",
-   "reparto": "Frutta e verdura",
-   "costo": 5.24
-  },
-  {
    "nome": "zucca",
    "quantita": 1000,
    "unita": "g",
@@ -2528,7 +2585,7 @@
    "quantita": 1000,
    "unita": "ml",
    "reparto": "Latticini e uova",
-   "costo": 1.5
+   "costo": 1.54
   },
   {
    "nome": "parmigiano",
@@ -2564,6 +2621,13 @@
    "unita": "g",
    "reparto": "Panetteria",
    "costo": 4.1
+  },
+  {
+   "nome": "verdure miste",
+   "quantita": 1750,
+   "unita": "g",
+   "reparto": "Surgelati",
+   "costo": 5.24
   }
  ]
 }

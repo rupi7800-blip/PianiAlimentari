@@ -10,7 +10,7 @@
     "Persona A",
     "Persona B"
    ],
-   "costo_stimato": 88.47,
+   "costo_stimato": 84.23,
    "file": "dati/piani/esempio-settimana.json",
    "backup": {
     "json": "backup/esempio-settimana.json",

@@ -1,0 +1,17 @@
+{
+ "id": "esempio-minimo", "titolo": "Esempio minimo", "dal": "2026-12-14", "al": "2026-12-14", "stagione": "inverno",
+ "preferenze": {"pasti": ["colazione", "pranzo", "cena"], "budget_settimanale": 60, "frequenze": {"pesce": 1}, "in_casa": ["olio extravergine"]},
+ "persone": [{
+  "id": "mario", "nome": "Mario",
+  "profilo": {"sesso": "uomo", "eta": 40, "peso_kg": 80, "altezza_cm": 180, "attivita": "moderata", "obiettivo": "mantenere",
+              "alimentazione": "mediterranea", "salute": [], "evita": []},
+  "giorni": [{"giorno": "lunedì", "data": "2026-12-14", "pasti": [
+   {"tipo": "colazione", "piatto": "Yogurt greco con avena e noci", "minuti": 5, "ingredienti": [
+     {"nome": "yogurt greco 0%", "quantita": 170, "unita": "g"}, {"nome": "fiocchi d'avena", "quantita": 50, "unita": "g"}, {"nome": "noci", "quantita": 15, "unita": "g"}]},
+   {"tipo": "pranzo", "piatto": "Pasta integrale e ceci", "minuti": 25, "ingredienti": [
+     {"nome": "pasta integrale", "quantita": 90, "unita": "g"}, {"nome": "ceci cotti", "quantita": 150, "unita": "g"}, {"nome": "olio extravergine", "quantita": 10, "unita": "ml"}]},
+   {"tipo": "cena", "piatto": "Merluzzo con patate e broccoli", "minuti": 35, "ingredienti": [
+     {"nome": "merluzzo", "quantita": 200, "unita": "g"}, {"nome": "patate", "quantita": 250, "unita": "g"}, {"nome": "broccoli", "quantita": 200, "unita": "g"}, {"nome": "olio extravergine", "quantita": 10, "unita": "ml"}]}
+  ]}]
+ }]
+}

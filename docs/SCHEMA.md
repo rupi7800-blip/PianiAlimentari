@@ -1,4 +1,28 @@
-# Formato di un piano (`dati/piani/<id>.json`)
+# Formato di un piano
+
+## Cosa scrive il modello (file «grezzo»)
+
+Il modello (Claude, Gemini o altro) scrive **solo le scelte**: piatti, ingredienti e grammature.
+**Non scrive** calorie, macro, costi, tag, reparti, lista della spesa, avvisi: li calcola `tools/calcola.py`
+dalla tabella `dati/alimenti.json`.
+
+- Gli ingredienti devono avere il nome **esatto** di un alimento di `dati/alimenti.json` (o un suo alias).
+  Se manca un alimento, si aggiunge alla tabella (copia una riga, con valori per 100 g).
+- Unità: `g`, `ml`, oppure `pz` (solo per alimenti con `peso_pz`, come le uova).
+- Se manca `obiettivi.kcal`, si calcola dal `profilo` (sesso, eta, peso_kg, altezza_cm, attivita, obiettivo).
+- `persone[].profilo` serve per i controlli: `salute` (`celiachia`, `intolleranza-lattosio`, `insufficienza-renale`…),
+  `evita` (parole che non devono comparire), `alimentazione` (`vegetariana`, `vegana`, `mediterranea`…).
+
+Esempio minimo: `docs/esempio-grezzo.json`.
+
+### Controlli automatici
+Problemi **gravi** (glutine con celiachia, lattosio con intolleranza, carne a chi è vegetariano, un cibo della lista «evita»,
+frequenze tassative non rispettate) **bloccano** la pubblicazione. Gli altri (calorie lontane dall'obiettivo oltre il 10%,
+frequenze indicative, fuori stagione, tempi, budget superato, pasti mancanti) compaiono come avvisi nella scheda Famiglia.
+
+## Il file completo (`dati/piani/<id>.json`)
+
+Dopo il calcolo il piano contiene anche i campi sotto. Quelli con `?` sono facoltativi.
 
 Il sito legge solo questi file. Un piano = un file. Campi con `?` sono facoltativi.
 
@@ -41,14 +65,20 @@ Il sito legge solo questi file. Un piano = un file. Campi con `?` sono facoltati
 }
 ```
 
-- La lista della spesa **per persona** è calcolata dagli ingredienti. Per **tutta la famiglia** il sito usa `spesa` se c'è, altrimenti somma gli ingredienti di tutti.
+- La lista della spesa **per persona** è calcolata dagli ingredienti. Per **tutta la famiglia** il sito usa `spesa` (creata dal calcolo).
 - `costo` di un ingrediente è il costo di quella quantità, non il prezzo al chilo.
 - Unità consigliate: `g`, `ml`, `pz`.
 
 ## Pubblicare
 
+**Dal telefono, senza comandi:** su GitHub, nel repository, apri la cartella `inbox/` → *Add file* → *Upload files* →
+carica il json → *Commit changes* sul ramo `main`. Dopo circa un minuto il piano è sul sito (scheda *Actions* per l'esito).
+Se c'è un problema il file resta in `inbox/` con accanto `<nome>.errori.txt`.
+
+**Dal computer:**
 ```bash
-python3 tools/pubblica.py percorso/piano.json   # controlla, copia, crea backup e indice
+python3 tools/pubblica.py percorso/piano.json    # calcola, controlla, crea backup e indice
+python3 tools/pubblica.py percorso/piano.json --forza   # pubblica anche con problemi gravi
 git add -A && git commit -m "Nuovo piano" && git push
 ```
 Crea `backup/<id>.json`, `.xlsx`, `.pdf` e aggiorna `dati/index.json`. Servono `openpyxl` e `reportlab`.

@@ -1,18 +1,21 @@
 #!/usr/bin/env python3
 """Pubblica un piano alimentare.
 
-Uso:  python3 tools/pubblica.py percorso/del/piano.json
-      python3 tools/pubblica.py --indice      (rigenera solo l'indice)
+Uso:  python3 tools/pubblica.py percorso/del/piano.json [--forza]
+      python3 tools/pubblica.py --inbox        (elabora i file in inbox/)
+      python3 tools/pubblica.py --indice       (rigenera solo l'indice)
 
 Cosa fa:
-  1. controlla che il piano rispetti lo schema (docs/SCHEMA.md);
-  2. lo copia in dati/piani/<id>.json;
-  3. crea i backup in backup/<id>.json, .xlsx e .pdf;
+  1. calcola kcal, macro, costi e lista della spesa dagli ingredienti (dati/alimenti.json);
+  2. controlla schema, salute, gusti, frequenze, stagione e budget (docs/SCHEMA.md);
+  3. salva il piano in dati/piani/<id>.json e i backup in backup/<id>.json, .xlsx, .pdf;
   4. rigenera dati/index.json, che il sito legge.
+Un problema «grave» (es. glutine con celiachia) blocca la pubblicazione, salvo --forza.
 Dopo: git add -A && git commit && git push.
 """
 import json, pathlib, re, shutil, sys
 from xml.sax.saxutils import escape as xesc
+from calcola import completa, gravi
 
 RADICE = pathlib.Path(__file__).resolve().parent.parent
 PIANI, BACKUP, INDICE = RADICE/"dati/piani", RADICE/"backup", RADICE/"dati/index.json"
@@ -111,17 +114,46 @@ def indice():
     print(f"indice: {len(voci)} piani")
 
 
-def main():
-    if len(sys.argv) != 2: sys.exit(__doc__)
-    if sys.argv[1] == "--indice": return indice()
-    src = pathlib.Path(sys.argv[1]); p = json.loads(src.read_text(encoding="utf-8"))
-    err = controlla(p)
-    if err: sys.exit("Piano non valido:\n - " + "\n - ".join(err))
+def pubblica(src, forza=False):
+    """Calcola, controlla e pubblica un piano. Ritorna una lista di errori (vuota se ok)."""
+    p = json.loads(src.read_text(encoding="utf-8"))
+    p, err = completa(p)
+    err += controlla(p)
+    if err: return err
+    g = gravi(p)
+    if g and not forza:
+        return ["Problemi gravi (per pubblicare comunque: --forza):"] + g
     PIANI.mkdir(parents=True, exist_ok=True); BACKUP.mkdir(exist_ok=True)
     xlsx(p, BACKUP/f"{p['id']}.xlsx"); pdf(p, BACKUP/f"{p['id']}.pdf")  # prima i file che possono fallire
-    if src.resolve() != (PIANI/f"{p['id']}.json").resolve(): shutil.copy(src, PIANI/f"{p['id']}.json")
-    shutil.copy(PIANI/f"{p['id']}.json", BACKUP/f"{p['id']}.json")
-    indice(); print("pubblicato:", p["id"])
+    testo = json.dumps(p, ensure_ascii=False, indent=1)
+    (PIANI/f"{p['id']}.json").write_text(testo, encoding="utf-8")
+    (BACKUP/f"{p['id']}.json").write_text(testo, encoding="utf-8")
+    print("pubblicato:", p["id"], f"— spesa stimata {p['costo_stimato']:.2f} €")
+    for pe in p["persone"]:
+        for a in pe["avvisi"]:
+            if a.get("auto"): print(f"  [{a['livello']}] {pe['nome']}: {a['testo']}")
+    return []
+
+
+def inbox():
+    """Elabora i json in inbox/: quelli riusciti vengono tolti, gli altri restano con l'errore."""
+    cartella = RADICE/"inbox"; ok = ko = 0
+    for f in sorted(cartella.glob("*.json")):
+        print(f"== {f.name}")
+        e = pubblica(f, forza=False)
+        if e: ko += 1; print("NON PUBBLICATO:\n - " + "\n - ".join(e)); (cartella/(f.stem + ".errori.txt")).write_text("\n".join(e), encoding="utf-8")
+        else: ok += 1; f.unlink(); (cartella/(f.stem + ".errori.txt")).unlink(missing_ok=True)
+    indice(); print(f"inbox: {ok} pubblicati, {ko} con errori"); return ko
+
+
+def main():
+    a = [x for x in sys.argv[1:] if x != "--forza"]
+    if len(a) != 1: sys.exit(__doc__)
+    if a[0] == "--indice": return indice()
+    if a[0] == "--inbox": sys.exit(1 if inbox() else 0)
+    e = pubblica(pathlib.Path(a[0]), forza="--forza" in sys.argv)
+    if e: sys.exit("Piano non pubblicato:\n - " + "\n - ".join(e))
+    indice()
 
 
 main()
