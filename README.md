@@ -3,7 +3,7 @@
 Sito di consultazione dei piani alimentari della famiglia (solo lettura, nessuna chiave, nessun server).
 
 - **Come si usa:** i piani li crea il progetto Claude e li pubblica qui; si consultano da telefono e computer.
-- **Sezioni:** Piano (giorno e settimana), Spesa (per persona o famiglia, con budget), Famiglia, Dispensa e stagione, Regole, Archivio (scarico json, pdf, excel), Carica (nuovo piano).
+- **Sezioni:** Piano (giorno e settimana), Spesa (per persona o famiglia, con budget), Famiglia (profili modificabili: il salvataggio aggiorna il repository), Dispensa e stagione, Regole, Archivio (scarico json, pdf, excel), Carica (nuovo piano).
 - **Struttura:** `index.html`, `css/`, `js/` il sito · `dati/` piani e indice · `backup/` copie json, pdf, xlsx · `tools/` pubblicazione · `docs/` schema e istruzioni.
 - **Pubblicare un piano:** scheda **Carica** del sito (serve un token GitHub personale, una volta), oppure json in `inbox/` da GitHub: GitHub calcola calorie, macro e spesa, controlla il piano e aggiorna il sito. Dettagli in `docs/SCHEMA.md`.
 - **Alimenti e prezzi:** `dati/alimenti.json` (valori per 100 g, prezzi indicativi da aggiornare).

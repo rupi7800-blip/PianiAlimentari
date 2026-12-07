@@ -195,3 +195,9 @@ dl.dati dt{color:var(--mu)} dl.dati dd{margin:0;font-weight:600;text-align:right
 #registro{margin-top:12px}
 code{background:var(--sf2);border:1px solid var(--line);border-radius:6px;padding:0 6px}
 @media (max-width:480px){.menu a{font-size:.64rem;padding:6px 0}.menu{gap:0;padding-left:2px;padding-right:2px}}
+
+.griglia-campi{display:grid;gap:0 14px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+.campo select{font:inherit;color:var(--fg);background:var(--sf);border:1px solid var(--line2);border-radius:12px;padding:10px 12px;width:100%}
+.chip input{accent-color:var(--ac);vertical-align:-2px}
+.av-err{color:var(--terra);font-weight:600;min-height:1.2em;margin:8px 0}
+.griglia{align-items:start}
