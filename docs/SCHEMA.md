@@ -22,6 +22,16 @@ I profili si modificano dal sito (scheda **Famiglia**) e finiscono in `dati/fami
 Nel piano basta indicare l'`id` della persona e i `giorni`: nome, profilo e calorie decise da te si prendono da lì.
 Quello che scrivi nel piano ha la precedenza sul profilo della famiglia.
 
+### Preferenze (`dati/preferenze.json`)
+Si modificano dal sito (scheda **Regole**): pasti, giorni, minuti per pasto, budget, frequenze, cosa hai in casa,
+**prodotti da comprare sempre** (`prodotti_abituali`, finiscono nella lista della spesa della famiglia), pasti fissi, zona, note.
+Valgono per ogni piano nuovo; se il piano ha un suo blocco `preferenze`, quello ha la precedenza.
+
+### Pacchetto per l'IA
+Scheda **Archivio** → *Pacchetto per l'IA*: un solo file (`.md`, oppure `.json` con i soli dati) con istruzioni, formato della risposta,
+persone, preferenze, prodotti, tabella alimenti e piani recenti. Si carica in una IA (Claude, Gemini, ChatGPT…): la risposta è il json
+del piano, da caricare nella scheda **Carica**.
+
 ### Controlli automatici
 Problemi **gravi** (glutine con celiachia, lattosio con intolleranza, carne a chi è vegetariano, un cibo della lista «evita»,
 frequenze tassative non rispettate) **bloccano** la pubblicazione. Gli altri (calorie lontane dall'obiettivo oltre il 10%,

@@ -21,7 +21,7 @@ const ICONE = {
 const SEZIONI = [["piano", "Piano"], ["spesa", "Spesa"], ["famiglia", "Famiglia"], ["dispensa", "Dispensa"], ["regole", "Regole"], ["archivio", "Archivio"], ["carica", "Carica"]];
 const PASTI = ["colazione", "spuntino", "pranzo", "merenda", "cena"];
 const CFG = { repo: null, ramo: "main" };
-const S = { famiglia: { persone: [] }, edita: null, indice: null, piano: null, persona: null, giorno: 0, modo: leggi("modo", "giorno"), scope: leggi("scope", "persona") };
+const S = { famiglia: { persone: [] }, pref: pulisciPref({}), editaPref: false, edita: null, indice: null, piano: null, persona: null, giorno: 0, modo: leggi("modo", "giorno"), scope: leggi("scope", "persona") };
 
 /* ---------- caricamento ---------- */
 async function json(url) {
@@ -40,6 +40,7 @@ async function avvia() {
   document.querySelector(".salta").addEventListener("click", e => { e.preventDefault(); $("#contenuto").focus(); });
   try { Object.assign(CFG, await json("dati/config.json")); } catch {}
   try { S.famiglia = { persone: pulisciFamiglia((await json("dati/famiglia.json")).persone) }; } catch {}
+  try { S.pref = pulisciPref(await json("dati/preferenze.json")); } catch {}
   try { S.indice = await json("dati/index.json"); }
   catch (e) { S.indice = { piani: [] }; S.msg = `<div class="vuoto"><h3>Non riesco a leggere i piani</h3><p>${esc(e.message)}</p><p class="piccolo">Se apri il file direttamente dal computer, usa l'indirizzo online del sito.</p></div>`; return disegna(); }
   const lista = S.indice.piani;
@@ -77,7 +78,8 @@ function disegna() {
   if (!S.piano) {  // nessun piano: la scheda Carica funziona lo stesso
     document.querySelectorAll("#menu a").forEach(a => a.dataset.id === sez ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"));
     $("#scelta-persona").hidden = true; $("#avviso-esempio").hidden = true;
-    return sez === "carica" ? vCarica() : sez === "famiglia" ? vFamiglia() : mostra(S.msg || '<p class="caricamento">Carico i piani…</p>');
+    const v = { carica: vCarica, famiglia: vFamiglia, archivio: vArchivio, regole: vRegole }[sez];
+    return v ? v() : mostra(S.msg || '<p class="caricamento">Carico i piani…</p>');
   }
   document.querySelectorAll("#menu a").forEach(a => a.dataset.id === sez ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"));
   const conPersona = ["piano", "spesa", "regole"].includes(sez) && S.piano.persone.length > 1 && !(sez === "spesa" && S.scope === "famiglia");
@@ -287,26 +289,214 @@ function vDispensa() {
     <div class="griglia">${lista("Di stagione adesso", p.di_stagione)}${lista("Già in casa", pr.in_casa, "neutro")}</div>`);
 }
 
-/* ---------- Preferenze ---------- */
+/* ---------- Preferenze (dati/preferenze.json, modificabili dal sito) ---------- */
+const ZONE = [["", "Tutta Italia"], ["nord", "Nord Italia"], ["centro", "Centro Italia"], ["sud-isole", "Sud Italia e isole"]];
+const GIORNI_SETT = ["lunedì", "martedì", "mercoledì", "giovedì", "venerdì", "sabato", "domenica"];
+function pulisciPref(p) {
+  p = p && typeof p === "object" && !Array.isArray(p) ? p : {};
+  const lista = x => (Array.isArray(x) ? x : typeof x === "string" && x ? [x] : []).map(String);
+  const fre = p.frequenze && typeof p.frequenze === "object" && !Array.isArray(p.frequenze) ? Object.fromEntries(Object.entries(p.frequenze).filter(([, v]) => Number.isFinite(+v)).map(([k, v]) => [k, +v])) : {};
+  return { ...p, pasti: lista(p.pasti).filter(x => PASTI.includes(x)), frequenze: fre, in_casa: lista(p.in_casa),
+    prodotti_abituali: (Array.isArray(p.prodotti_abituali) ? p.prodotti_abituali : []).map(x => typeof x === "string" ? { nome: x } : x).filter(x => x && x.nome).map(x => ({ ...x, nome: String(x.nome) })),
+    pasti_fissi: (Array.isArray(p.pasti_fissi) ? p.pasti_fissi : []).map(x => typeof x === "string" ? { piatto: x } : x).filter(x => x && x.piatto).map(x => ({ ...x, piatto: String(x.piatto), giorni: lista(x.giorni) })),
+    tassativo: !!p.tassativo, solo_stagione: !!p.solo_stagione, zona: String(p.zona || ""), note: String(p.note || "") };
+}
+const testoFreq = f => Object.entries(f || {}).map(([k, v]) => `${k}:${v}`).join(", ");
+const testoProdotti = l => (l || []).map(x => [x.nome, x.quantita != null ? String(x.quantita).replace(".", ",") : "", x.quantita != null ? (x.unita || "pz") : ""].filter(Boolean).join(" ")).join("\n");
+const testoFissi = l => (l || []).map(x => [x.tipo || "", x.piatto, (x.giorni || []).join(", ")].join(" | ")).join("\n");
+function leggiFreq(t) {
+  const out = {}, err = [];
+  for (const parte of elenco(t)) { const m = parte.match(/^(.+?)\s*[:=]\s*(\d+)$/); if (!m || +m[2] > 21) err.push(`«${parte}»: scrivi alimento:volte (es. pesce:3)`); else out[m[1].trim().toLowerCase()] = +m[2]; }
+  return { out, err };
+}
+const senzaAccenti = s => String(s).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").trim();
+const canonGiorno = x => GIORNI_SETT.find(g => senzaAccenti(g) === senzaAccenti(x));
+function leggiProdotti(t, prima = []) {
+  return t.split("\n").map(r => r.trim()).filter(Boolean).map(r => {
+    // «latte 1,5 l» o «uova 6»: senza unità conta solo un numero positivo senza zeri iniziali («farina 00» resta il nome)
+    const m = r.match(/^(.*?)(?:\s+(?:([\d.,]+)\s*(g|kg|ml|l|pz)|([1-9]\d*(?:[.,]\d+)?)))?$/i), numero = m[2] ?? m[4], unitaLetta = m[3];
+    let q = numero ? parseFloat(numero.replace(",", ".")) : null, nome = m[1].trim();
+    if (q != null && !(q > 0)) { q = null; nome = r; }  // quantità zero o illeggibile: tutta la riga è il nome
+    const vecchio = prima.find(x => senzaAccenti(x.nome) === senzaAccenti(nome)) || {};  // si tengono i campi extra scritti a mano
+    const { quantita, unita, ...resto } = vecchio;
+    return { ...resto, nome, ...(Number.isFinite(q) ? { quantita: q, unita: (unitaLetta || "pz").toLowerCase() } : {}) };
+  }).filter(x => x.nome);
+}
+function leggiFissi(t, prima = []) {
+  const out = [], err = [];
+  for (const r of t.split("\n").map(x => x.trim()).filter(Boolean)) {
+    const campi = r.split("|").map(x => x.trim());
+    const [tipo, piatto, giorni = ""] = campi.length === 1 ? ["", campi[0]] : campi;  // senza «|» tutta la riga è il piatto
+    if ((tipo && !PASTI.includes(tipo.toLowerCase())) || !piatto) { err.push(`«${r}»: scrivi tipo | piatto | giorni (tipo facoltativo: ${PASTI.join(", ")})`); continue; }
+    const gg = elenco(giorni).map(x => ({ x, c: canonGiorno(x) })), sconosciuti = gg.filter(g => !g.c).map(g => g.x);
+    if (sconosciuti.length) { err.push(`«${r}»: giorni non riconosciuti (${sconosciuti.join(", ")})`); continue; }
+    const vecchio = prima.find(x => senzaAccenti(x.piatto) === senzaAccenti(piatto)) || {};
+    const { tipo: _t, piatto: _p, giorni: _g, ...resto } = vecchio;
+    out.push({ ...resto, ...(tipo ? { tipo: tipo.toLowerCase() } : {}), piatto, giorni: gg.map(g => g.c) });
+  }
+  return { out, err };
+}
+async function salvaPreferenze(valori, messaggio) {
+  const via = "dati/preferenze.json", ramo = CFG.ramo;
+  if (!leggi("gh_token", "") || !CFG.repo) return { ok: false, testo: "Per salvare serve il token di GitHub: salvalo nella scheda Carica." };
+  const cur = await gh("GET", `contents/${via}?ref=${ramo}`); let server = {};
+  if (cur.stato === 200) { try { server = JSON.parse(unb64(cur.dati.content)); } catch { return { ok: false, testo: "Il file delle preferenze su GitHub non è leggibile." }; } }
+  else if (cur.stato !== 404) return { ok: false, testo: cur.stato === 401 ? "Token non valido o scaduto." : `GitHub ha risposto ${cur.stato}.` };
+  const nuovo = { ...(server && typeof server === "object" && !Array.isArray(server) ? server : {}), ...valori };  // si tengono i campi che il modulo non conosce
+  const r = await gh("PUT", `contents/${via}`, { message: messaggio, content: b64(JSON.stringify(nuovo, null, 1) + "\n"), branch: ramo, ...(cur.stato === 200 ? { sha: cur.dati.sha } : {}) });
+  if (r.stato === 200 || r.stato === 201) return { ok: true, pref: nuovo };
+  if (r.stato === 403 || r.stato === 404) return { ok: false, testo: "Il token non può scrivere in questo repository (serve «Contents: Read and write»)." };
+  if (r.stato === 409 || r.stato === 422) return { ok: false, testo: "Nel frattempo il file è cambiato: riprova." };
+  return { ok: false, testo: `GitHub ha risposto ${r.stato}: ${r.dati?.message || "errore"}` };
+}
 function vRegole() {
-  const p = S.piano, pr = p.preferenze || {}, pe = persona();
+  const pr = S.pref, p = S.piano, pe = p ? persona() : null, ed = S.editaPref, haToken = !!leggi("gh_token", "");
   const conta = tag => pe.giorni.reduce((n, g) => n + g.pasti.filter(x => (x.tag || []).includes(tag)).length, 0);
   const fre = Object.entries(pr.frequenze || {});
-  mostra(`<div class="intest"><h2>Regole del piano</h2></div>
-    <div class="cifre"><div class="cifra"><b>${esc(pr.giorni ?? pe.giorni.length)}</b><span>giorni</span></div><div class="cifra"><b>${(pr.pasti || []).length || "—"}</b><span>pasti al giorno</span></div><div class="cifra"><b>${esc(pr.minuti_per_pasto ?? "—")}</b><span>minuti per pasto</span></div><div class="cifra"><b>${pr.budget_settimanale ? euro(pr.budget_settimanale) : "—"}</b><span>budget settimanale</span></div></div>
-    <div class="griglia"><article class="scheda"><h3>Quali pasti</h3><div class="chips">${(pr.pasti || []).map(x => `<span class="chip" style="text-transform:capitalize">${esc(x)}</span>`).join("")}</div></article>
-    <article class="scheda"><h3>Quante volte a settimana</h3>${fre.length ? fre.map(([k, v]) => { const n = conta(k), ok = n >= v; return `<div class="freq"><b>${esc(k)}</b><span class="esito ${ok ? "ok" : "ko"}">${n} su ${esc(v)} ${ok ? "✓" : ""}</span></div>`; }).join("") + `<p class="piccolo mu" style="margin-top:8px">${pr.tassativo ? "Frequenze tassative." : "Frequenze indicative."} Conteggio per ${esc(pe.nome)}.</p>` : `<p class="mu">Nessuna frequenza indicata.</p>`}</article>
-    ${pr.pasti_fissi?.length ? `<article class="scheda"><h3>Pasti fissi</h3><div class="chips">${pr.pasti_fissi.map(x => `<span class="chip neutro">${esc(typeof x === "string" ? x : x.piatto)}</span>`).join("")}</div></article>` : ""}
-    ${p.note ? `<article class="scheda"><h3>Note del piano</h3><p>${esc(p.note)}</p></article>` : ""}</div>`);
+  const chips = (a, cl = "") => a.length ? `<div class="chips">${a.map(x => `<span class="chip ${cl}">${esc(x)}</span>`).join("")}</div>` : '<p class="mu">Niente indicato.</p>';
+  const form = !ed ? "" : `<form class="scheda" id="fr" style="border-color:var(--ac);border-width:2px" novalidate><h3>Modifica le preferenze</h3>
+    <p class="mu piccolo" style="margin:0 0 4px">Quali pasti</p><div class="chips" id="r-pasti">${PASTI.map(x => `<label class="chip neutro" style="cursor:pointer"><input type="checkbox" value="${x}" ${pr.pasti.includes(x) ? "checked" : ""}> ${x}</label>`).join("")}</div>
+    <div class="griglia-campi">
+      <label class="campo">Giorni del piano<select id="r-gg">${[1, 2, 3, 4, 5, 6, 7].map(n => `<option ${n === (+pr.giorni || 7) ? "selected" : ""}>${n}</option>`).join("")}</select></label>
+      <label class="campo">Minuti per pasto<input id="r-min" type="number" inputmode="numeric" min="5" max="240" value="${esc(pr.minuti_per_pasto ?? "")}"></label>
+      <label class="campo">Budget settimanale (€)<input id="r-bud" type="number" inputmode="decimal" min="0" step="1" value="${esc(pr.budget_settimanale ?? "")}"></label>
+      <label class="campo">Zona d'Italia<select id="r-zona">${ZONE.map(([v, n]) => `<option value="${v}" ${v === pr.zona ? "selected" : ""}>${n}</option>`).join("")}</select></label>
+    </div>
+    <label class="campo">Quante volte a settimana (alimento:volte, separati da virgola)<input id="r-fre" value="${esc(testoFreq(pr.frequenze))}" placeholder="pesce:3, legumi:4"></label>
+    <div class="chips"><label class="chip neutro" style="cursor:pointer"><input type="checkbox" id="r-tass" ${pr.tassativo ? "checked" : ""}> frequenze tassative</label><label class="chip neutro" style="cursor:pointer"><input type="checkbox" id="r-stag" ${pr.solo_stagione ? "checked" : ""}> solo frutta e verdura di stagione</label></div>
+    <label class="campo">Cosa hai già in casa (separato da virgola)<input id="r-casa" value="${esc(pr.in_casa.join(", "))}" placeholder="olio extravergine, riso"></label>
+    <label class="campo">Prodotti da comprare sempre, uno per riga (es. «caffè» o «latte 1,5 l»)<textarea id="r-prod" rows="4" spellcheck="false">${esc(testoProdotti(pr.prodotti_abituali))}</textarea></label>
+    <label class="campo">Pasti fissi, uno per riga: tipo | piatto | giorni (es. «cena | pizza fatta in casa | sabato»)<textarea id="r-fissi" rows="3" spellcheck="false">${esc(testoFissi(pr.pasti_fissi))}</textarea></label>
+    <label class="campo">Note per chi prepara il piano<textarea id="r-note" rows="3">${esc(pr.note)}</textarea></label>
+    <p class="av-err" id="r-err" role="alert"></p>
+    <div class="azioni"><button class="tasto pieno" type="submit" id="r-salva">Salva su GitHub</button><button class="tasto" type="button" id="r-annulla">Annulla</button></div></form>`;
+  mostra(`<div class="intest"><h2>Preferenze</h2><div class="azioni" style="margin:0"><button class="tasto pieno" type="button" id="r-mod" ${ed ? "disabled" : ""}>Modifica</button></div></div>
+    ${!haToken ? '<div class="avviso attenzione">Per salvare le modifiche serve il token di GitHub: salvalo una volta nella scheda <a href="#/carica">Carica</a>.</div>' : ""}
+    <p class="mu piccolo">Valgono per tutti i piani nuovi (il piano può cambiarle). Finiscono nel pacchetto per l'IA.</p>${form}
+    <div class="cifre"><div class="cifra"><b>${esc(pr.giorni ?? "—")}</b><span>giorni</span></div><div class="cifra"><b>${pr.pasti.length || "—"}</b><span>pasti al giorno</span></div><div class="cifra"><b>${esc(pr.minuti_per_pasto ?? "—")}</b><span>minuti per pasto</span></div><div class="cifra"><b>${pr.budget_settimanale ? euro(pr.budget_settimanale) : "—"}</b><span>budget settimanale</span></div></div>
+    <div class="griglia"><article class="scheda"><h3>Quali pasti</h3>${chips(pr.pasti)}</article>
+    <article class="scheda"><h3>Quante volte a settimana</h3>${fre.length ? fre.map(([k, v]) => { const n = pe ? conta(k) : null; const ok = n != null && n >= v; return `<div class="freq"><b>${esc(k)}</b><span class="esito ${n == null ? "" : ok ? "ok" : "ko"}">${n == null ? esc(v) + " volte" : `${n} su ${esc(v)} ${ok ? "✓" : ""}`}</span></div>`; }).join("") + `<p class="piccolo mu" style="margin-top:8px">${pr.tassativo ? "Frequenze tassative." : "Frequenze indicative."}${pe ? ` Conteggio nel piano di ${esc(pe.nome)}.` : ""}</p>` : `<p class="mu">Nessuna frequenza indicata.</p>`}</article>
+    <article class="scheda"><h3>Già in casa</h3>${chips(pr.in_casa, "neutro")}</article>
+    <article class="scheda"><h3>Prodotti da comprare sempre</h3>${chips(pr.prodotti_abituali.map(x => x.nome + (x.quantita != null ? ` ${String(x.quantita).replace(".", ",")} ${x.unita || ""}` : "")), "neutro")}</article>
+    <article class="scheda"><h3>Pasti fissi</h3>${chips(pr.pasti_fissi.map(x => `${x.tipo ? x.tipo + ": " : ""}${x.piatto}${x.giorni.length ? " (" + x.giorni.join(", ") + ")" : ""}`), "neutro")}</article>
+    <article class="scheda"><h3>Stagione e zona</h3><p>${pr.solo_stagione ? "Solo frutta e verdura di stagione." : "Anche fuori stagione."} ${esc(ZONE.find(z => z[0] === pr.zona)?.[1] || "Tutta Italia")}.</p></article>
+    ${pr.note ? `<article class="scheda"><h3>Note</h3><p>${esc(pr.note)}</p></article>` : ""}
+    ${p?.note ? `<article class="scheda"><h3>Note del piano</h3><p>${esc(p.note)}</p></article>` : ""}</div>`);
+  $("#r-mod").onclick = () => { S.editaPref = true; vRegole(); $("#fr").scrollIntoView({ behavior: "smooth", block: "start" }); };
+  if (!ed) return;
+  $("#r-annulla").onclick = () => { S.editaPref = false; vRegole(); };
+  $("#fr").addEventListener("submit", async ev => {
+    ev.preventDefault(); const err = [];
+    const pasti = [...document.querySelectorAll("#r-pasti input:checked")].map(c => c.value);
+    if (!pasti.length) err.push("Scegli almeno un pasto.");
+    const min = $("#r-min").value ? parseInt($("#r-min").value, 10) : null, bud = $("#r-bud").value ? parseFloat($("#r-bud").value) : null;
+    if (min != null && !(min >= 5 && min <= 240)) err.push("Minuti per pasto tra 5 e 240.");
+    if (bud != null && !(bud >= 0)) err.push("Il budget non può essere negativo.");
+    const f = leggiFreq($("#r-fre").value), x = leggiFissi($("#r-fissi").value, pr.pasti_fissi); err.push(...f.err, ...x.err);
+    if (err.length) return ($("#r-err").textContent = err.join(" "));
+    const valori = { pasti, giorni: parseInt($("#r-gg").value, 10), minuti_per_pasto: min, budget_settimanale: bud, zona: $("#r-zona").value, frequenze: f.out, tassativo: $("#r-tass").checked, solo_stagione: $("#r-stag").checked,
+      in_casa: elenco($("#r-casa").value), prodotti_abituali: leggiProdotti($("#r-prod").value, pr.prodotti_abituali), pasti_fissi: x.out, note: $("#r-note").value.trim() };
+    const btn = $("#r-salva"); btn.disabled = true; $("#r-err").textContent = "Salvo su GitHub…";
+    let r; try { r = await salvaPreferenze(valori, "Aggiorna le preferenze"); } catch (e) { r = { ok: false, testo: "Errore di rete: " + e.message }; }
+    if (!r.ok) { btn.disabled = false; $("#r-err").textContent = r.testo; return; }
+    S.pref = pulisciPref(r.pref); S.editaPref = false; vRegole();
+    const a = document.createElement("div"); a.className = "avviso"; a.style.background = "var(--ac-soft)"; a.textContent = "Salvato su GitHub. Il sito online si aggiorna entro un minuto."; $("#vista").prepend(a);
+  });
 }
 
-/* ---------- Archivio ---------- */
+/* ---------- Archivio e pacchetto per l'IA ---------- */
+const stagioneDi = d => [12, 1, 2].includes(d.getMonth() + 1) ? "inverno" : d.getMonth() + 1 <= 5 ? "primavera" : d.getMonth() + 1 <= 8 ? "estate" : "autunno";
+const isoLocale = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+function prossimoLunedi() { const d = new Date(); d.setDate(d.getDate() + ((8 - d.getDay()) % 7 || 7)); return isoLocale(d); }
+const leggiTesto = async u => { try { const r = await fetch(u, { cache: "no-cache" }); return r.ok ? await r.text() : null; } catch { return null; } };
+async function costruisciPacchetto(o) {
+  const [esempio, alimTxt] = await Promise.all(["docs/esempio-grezzo.json", "dati/alimenti.json"].map(leggiTesto));
+  const alim = alimTxt ? JSON.parse(alimTxt).alimenti : {};
+  const dal = new Date(o.dal + "T12:00"), al = new Date(dal); al.setDate(al.getDate() + o.giorni - 1);
+  const stag = stagioneDi(dal);
+  const persone = S.famiglia.persone.filter(x => o.persone.includes(x.id)).map(x => ({ ...x, kcal_consigliate: x.obiettivi?.kcal || fabbisogno(x.profilo) }));
+  const recenti = [];
+  if (o.recenti) for (const v of S.indice.piani.filter(x => !x.esempio).slice(0, 3)) {
+    try { const pi = await json(v.file); recenti.push({ titolo: pi.titolo, dal: pi.dal, al: pi.al, costo_stimato: pi.costo_stimato, persone: pi.persone.map(pe => ({ id: pe.id, piatti_per_giorno: Object.fromEntries(pe.giorni.map(g => [g.giorno, g.pasti.map(x => x.piatto)])) })) }); } catch {}
+  }
+  const dati = {
+    formato: "pacchetto-ia/1", creato: new Date().toISOString().slice(0, 10),
+    piano_da_creare: { id_suggerito: `${o.dal}-famiglia`, dal: o.dal, al: isoLocale(al), giorni: o.giorni, stagione: stag, zona: S.pref.zona || null, note_per_questa_settimana: o.nota || null },
+    persone, preferenze: S.pref,
+    di_stagione: Object.entries(alim).filter(([, v]) => (v.stagione || []).includes(stag)).map(([n]) => n),
+    piani_recenti_da_non_ripetere: recenti,
+    ...(o.alimenti && alimTxt ? { alimenti_disponibili: alim } : {})
+  };
+  const conAlimenti = !!dati.alimenti_disponibili;
+  const md = `# Pacchetto dati per creare un piano alimentare
+
+Creato il ${dati.creato}. Questo file contiene tutto ciò che serve: istruzioni, formato della risposta e dati della famiglia.
+
+## 1. Cosa devi fare
+
+Sei il dietista-cuoco della famiglia. Scegli piatti e grammature: **calorie, macro, costi e lista della spesa li calcola un programma**, quindi non scriverli.
+
+1. Leggi i dati (sezione 3): persone, preferenze, prodotti da comprare sempre, piani recenti.
+2. ${conAlimenti ? "Usa **solo** alimenti di `alimenti_disponibili`, con il nome esatto (o un alias). Se te ne serve uno che manca, scegline un altro: i nomi sconosciuti fanno rifiutare il piano." : "La tabella degli alimenti non è allegata: usa nomi semplici e comuni (es. «petto di pollo», «pasta integrale»). I nomi sconosciuti verranno segnalati e andranno corretti."}
+3. Per ogni persona rispetta: salute (celiachia, lattosio, allergie), cosa non vuole mangiare (\`evita\`), tipo di alimentazione, calorie consigliate (entro il 10% ogni giorno), budget, minuti per pasto, frequenze (es. pesce:3), pasti fissi, stagione.
+4. Non ripetere i piatti dei piani recenti. Varia durante la settimana; lo stesso piatto per più persone va bene, con grammature diverse.
+5. Rispondi con **un solo file json**, senza altro testo, nel formato della sezione 2.
+
+**Per questa richiesta:** piano dal ${o.dal} al ${dati.piano_da_creare.al} (${o.giorni} giorni, stagione: ${stag}). Usa come \`id\` del piano: \`${dati.piano_da_creare.id_suggerito}\`.${o.nota ? `\nNote per questa settimana: ${o.nota}` : ""}
+
+## 2. Formato della risposta
+
+- Campi del piano: \`id\`, \`titolo\`, \`dal\`, \`al\` (date AAAA-MM-GG), \`stagione\`, \`persone\`.
+- Per ogni persona: \`id\` (**uguale a quello dei dati**) e \`giorni\`. Nome e profilo sono già noti: non servono.
+- **Non scrivere** il blocco \`preferenze\`: si usano quelle dei dati (se lo scrivi, sostituisce le preferenze vere).
+- Ogni giorno: \`giorno\` (minuscolo, in italiano), \`data\`, \`pasti\`. Ogni pasto: \`tipo\` (colazione, spuntino, pranzo, merenda, cena), \`piatto\`, \`minuti\` (facoltativo), \`ingredienti\`.
+- Ogni ingrediente: \`nome\`, \`quantita\` (numero), \`unita\` (\`g\`, \`ml\`, oppure \`pz\` solo per gli alimenti che hanno \`peso_pz\`).
+- Non scrivere: calorie, proteine, carboidrati, grassi, costi, reparti, lista della spesa, avvisi.
+- L'esempio sotto serve solo per il formato: non copiarne i contenuti.
+
+### Esempio
+
+\`\`\`json
+${esempio ? esempio.trim() : "{}"}
+\`\`\`
+
+## 3. Dati
+
+\`\`\`json
+${JSON.stringify(dati, null, 1)}
+\`\`\`
+`;
+  return { dati, md };
+}
+function scarica(nome, testo, tipo) { const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([testo], { type: tipo })); a.download = nome; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); }
 function vArchivio() {
-  const nomi = { json: "JSON", pdf: "PDF", xlsx: "Excel" };
-  mostra(`<div class="intest"><h2>Archivio dei piani</h2><span class="mu">${S.indice.piani.length} salvati</span></div><div class="elenco-piani">${S.indice.piani.map(v => `
-    <div class="piano-riga ${v.id === S.piano.id ? "attuale" : ""}"><div><h3>${esc(v.titolo)}${v.esempio ? ' <span class="etic t">esempio</span>' : ""}</h3><span class="mu piccolo">${data(v.dal)} – ${data(v.al)} · ${v.persone.map(esc).join(", ")}${v.costo_stimato ? " · " + euro(v.costo_stimato) : ""}</span></div>
-    <div class="formati"><button class="tasto ${v.id === S.piano.id ? "" : "pieno"}" type="button" data-apri="${esc(v.id)}">${v.id === S.piano.id ? "In consultazione" : "Apri"}</button>${Object.entries(v.backup || {}).map(([f, u]) => `<a class="tasto" href="${esc(u)}" download>${nomi[f] || f}</a>`).join("")}</div></div>`).join("")}</div>`);
+  const nomi = { json: "JSON", pdf: "PDF", xlsx: "Excel" }, fam = S.famiglia.persone, id = S.piano?.id;
+  mostra(`<article class="scheda"><h3>Pacchetto per l'IA</h3>
+      <p class="mu piccolo">Un unico file con persone, preferenze, prodotti, alimenti e piani recenti, più le istruzioni: caricalo in una IA (Claude, Gemini, ChatGPT…) per farti creare il file del piano, poi caricalo dalla scheda <a href="#/carica">Carica</a>.</p>
+      ${!fam.length ? '<div class="avviso attenzione">Non ci sono persone: aggiungile nella scheda <a href="#/famiglia">Famiglia</a>.</div>' : ""}
+      <div class="griglia-campi"><label class="campo">Il piano inizia il<input id="x-dal" type="date" value="${prossimoLunedi()}"></label>
+      <label class="campo">Giorni<select id="x-gg">${[1, 2, 3, 4, 5, 6, 7].map(n => `<option ${n === (+S.pref.giorni || 7) ? "selected" : ""}>${n}</option>`).join("")}</select></label></div>
+      <p class="mu piccolo" style="margin:8px 0 4px">Per chi</p><div class="chips" id="x-pers">${fam.map(x => `<label class="chip neutro" style="cursor:pointer"><input type="checkbox" value="${esc(x.id)}" checked> ${esc(x.nome)}</label>`).join("") || '<span class="mu">—</span>'}</div>
+      <div class="chips" style="margin-top:10px"><label class="chip neutro" style="cursor:pointer"><input type="checkbox" id="x-rec" checked> piani recenti (per variare)</label><label class="chip neutro" style="cursor:pointer"><input type="checkbox" id="x-ali" checked> tabella degli alimenti</label></div>
+      <label class="campo">Note per questa settimana (facoltative)<textarea id="x-nota" rows="2" placeholder="es. sabato siamo a cena fuori"></textarea></label>
+      <div class="azioni"><button class="tasto pieno" id="x-md" type="button">Scarica per l'IA (.md)</button><button class="tasto" id="x-json" type="button">Scarica i dati (.json)</button><button class="tasto" id="x-copia" type="button">Copia il testo</button></div>
+      <p class="piccolo" id="x-esito" role="status"></p></article>
+    <div class="intest"><h2>Archivio dei piani</h2><span class="mu">${S.indice.piani.length} salvati</span></div>
+    ${S.indice.piani.length ? `<div class="elenco-piani">${S.indice.piani.map(v => `
+    <div class="piano-riga ${v.id === id ? "attuale" : ""}"><div><h3>${esc(v.titolo)}${v.esempio ? ' <span class="etic t">esempio</span>' : ""}</h3><span class="mu piccolo">${data(v.dal)} – ${data(v.al)} · ${v.persone.map(esc).join(", ")}${v.costo_stimato ? " · " + euro(v.costo_stimato) : ""}</span></div>
+    <div class="formati"><button class="tasto ${v.id === id ? "" : "pieno"}" type="button" data-apri="${esc(v.id)}">${v.id === id ? "In consultazione" : "Apri"}</button>${Object.entries(v.backup || {}).map(([f, u]) => `<a class="tasto" href="${esc(u)}" download>${esc(nomi[f] || f)}</a>`).join("")}</div></div>`).join("")}</div>` : '<div class="vuoto"><h3>Ancora nessun piano</h3><p>Quelli che pubblichi compaiono qui.</p></div>'}`);
   document.querySelectorAll("[data-apri]").forEach(b => b.onclick = async () => { await caricaPiano(b.dataset.apri); location.hash = "#/piano"; });
+  const esito = (t, c = "") => { const e = $("#x-esito"); e.textContent = t; e.className = "piccolo " + c; };
+  const prepara = async () => {
+    const o = { dal: $("#x-dal").value, giorni: parseInt($("#x-gg").value, 10), persone: [...document.querySelectorAll("#x-pers input:checked")].map(c => c.value), recenti: $("#x-rec").checked, alimenti: $("#x-ali").checked, nota: $("#x-nota").value.trim() };
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(o.dal)) { esito("Scegli la data di inizio.", "ko"); return null; }
+    if (!o.persone.length) { esito("Scegli almeno una persona (si aggiungono dalla scheda Famiglia).", "ko"); return null; }
+    esito("Preparo il pacchetto…"); return costruisciPacchetto(o);
+  };
+  const nota = r => { const kb = Math.round(new TextEncoder().encode(r.md).length / 1024); return `Pronto: ${r.dati.persone.length} persone, ${S.pref.frequenze && Object.keys(S.pref.frequenze).length} frequenze, ${S.pref.prodotti_abituali.length} prodotti, ${Object.keys(r.dati.alimenti_disponibili || {}).length} alimenti, ${r.dati.piani_recenti_da_non_ripetere.length} piani recenti (${kb} KB).`; };
+  $("#x-md").onclick = async () => { const r = await prepara(); if (r) { scarica(`pacchetto-ia-${r.dati.piano_da_creare.dal}.md`, r.md, "text/markdown"); esito(nota(r), "ok"); } };
+  $("#x-json").onclick = async () => { const r = await prepara(); if (r) { scarica(`dati-ia-${r.dati.piano_da_creare.dal}.json`, JSON.stringify(r.dati, null, 1), "application/json"); esito(nota(r), "ok"); } };
+  $("#x-copia").onclick = async () => { const r = await prepara(); if (!r) return; try { await navigator.clipboard.writeText(r.md); esito("Copiato. " + nota(r), "ok"); } catch { esito("Copia non riuscita: usa «Scarica per l'IA».", "ko"); } };
 }
 
 /* ---------- Carica un piano (json -> inbox/ del repository, poi lo elabora GitHub) ---------- */
