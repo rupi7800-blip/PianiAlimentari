@@ -313,10 +313,13 @@ const senzaAccenti = s => String(s).toLowerCase().normalize("NFD").replace(/[\u0
 const canonGiorno = x => GIORNI_SETT.find(g => senzaAccenti(g) === senzaAccenti(x));
 function leggiProdotti(t, prima = []) {
   return t.split("\n").map(r => r.trim()).filter(Boolean).map(r => {
-    const m = r.match(/^(.*?)(?:\s+([\d.,]+)\s*(g|kg|ml|l|pz)?)?$/i), q = m[2] ? parseFloat(m[2].replace(",", ".")) : null, nome = m[1].trim();
+    // «latte 1,5 l» o «uova 6»: senza unità conta solo un numero positivo senza zeri iniziali («farina 00» resta il nome)
+    const m = r.match(/^(.*?)(?:\s+(?:([\d.,]+)\s*(g|kg|ml|l|pz)|([1-9]\d*(?:[.,]\d+)?)))?$/i), numero = m[2] ?? m[4], unitaLetta = m[3];
+    let q = numero ? parseFloat(numero.replace(",", ".")) : null, nome = m[1].trim();
+    if (q != null && !(q > 0)) { q = null; nome = r; }  // quantità zero o illeggibile: tutta la riga è il nome
     const vecchio = prima.find(x => senzaAccenti(x.nome) === senzaAccenti(nome)) || {};  // si tengono i campi extra scritti a mano
     const { quantita, unita, ...resto } = vecchio;
-    return { ...resto, nome, ...(Number.isFinite(q) ? { quantita: q, unita: (m[3] || "pz").toLowerCase() } : {}) };
+    return { ...resto, nome, ...(Number.isFinite(q) ? { quantita: q, unita: (unitaLetta || "pz").toLowerCase() } : {}) };
   }).filter(x => x.nome);
 }
 function leggiFissi(t, prima = []) {
