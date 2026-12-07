@@ -11,7 +11,8 @@ Cosa fa:
   4. rigenera dati/index.json, che il sito legge.
 Dopo: git add -A && git commit && git push.
 """
-import json, pathlib, shutil, sys
+import json, pathlib, re, shutil, sys
+from xml.sax.saxutils import escape as xesc
 
 RADICE = pathlib.Path(__file__).resolve().parent.parent
 PIANI, BACKUP, INDICE = RADICE/"dati/piani", RADICE/"backup", RADICE/"dati/index.json"
@@ -22,10 +23,18 @@ def controlla(p):
     err = []
     for k in ("id", "titolo", "dal", "al", "persone"):
         if k not in p: err.append(f"manca '{k}'")
+    if not re.fullmatch(r"[a-z0-9-]+", str(p.get("id", ""))): err.append("id: solo minuscole, numeri e trattini")
+    if not p.get("persone"): err.append("nessuna persona")
+    for v in p.get("spesa", []):
+        if not {"nome", "quantita", "unita"} <= v.keys(): err.append(f"spesa: voce incompleta {v}")
     for pe in p.get("persone", []):
         n = pe.get("nome", "?")
+        if not re.fullmatch(r"[a-z0-9-]+", str(pe.get("id", ""))): err.append(f"{n}: id persona mancante o non valido")
+        if not pe.get("giorni"): err.append(f"{n}: nessun giorno")
         if "kcal" not in pe.get("obiettivi", {}): err.append(f"{n}: manca obiettivi.kcal")
         for g in pe.get("giorni", []):
+            if not g.get("giorno"): err.append(f"{n}: giorno senza nome")
+            if not g.get("pasti"): err.append(f"{n} {g.get('giorno')}: nessun pasto")
             for pa in g.get("pasti", []):
                 if pa.get("tipo") not in PASTI: err.append(f"{n} {g.get('giorno')}: tipo pasto non valido")
                 for k in ("piatto", "ingredienti", "kcal"):
@@ -66,13 +75,13 @@ def pdf(p, dest):
     from reportlab.platypus import SimpleDocTemplate, Paragraph, Spacer, Table, TableStyle, PageBreak
     st = getSampleStyleSheet(); doc = SimpleDocTemplate(str(dest), pagesize=A4, title=p["titolo"],
                                                        leftMargin=36, rightMargin=36, topMargin=36, bottomMargin=36)
-    el = [Paragraph(p["titolo"], st["Title"]), Paragraph(f"dal {p['dal']} al {p['al']}", st["Normal"]), Spacer(1, 10)]
+    el = [Paragraph(xesc(p["titolo"]), st["Title"]), Paragraph(f"dal {p['dal']} al {p['al']}", st["Normal"]), Spacer(1, 10)]
     for n, pe in enumerate(p["persone"]):
         if n: el.append(PageBreak())
-        el.append(Paragraph(f"{pe['nome']} — {pe['obiettivi']['kcal']} kcal al giorno", st["Heading2"]))
+        el.append(Paragraph(xesc(f"{pe['nome']} — {pe['obiettivi']['kcal']} kcal al giorno"), st["Heading2"]))
         righe = [["Giorno", "Pasto", "Piatto", "kcal"]]
         for g in pe["giorni"]:
-            for pa in g["pasti"]: righe.append([g["giorno"], pa["tipo"], Paragraph(pa["piatto"], st["Normal"]), pa["kcal"]])
+            for pa in g["pasti"]: righe.append([g["giorno"], pa["tipo"], Paragraph(xesc(pa["piatto"]), st["Normal"]), pa["kcal"]])
         t = Table(righe, colWidths=[70, 70, 320, 40], repeatRows=1)
         t.setStyle(TableStyle([("BACKGROUND", (0, 0), (-1, 0), colors.HexColor("#2F7450")), ("TEXTCOLOR", (0, 0), (-1, 0), colors.white),
                                ("GRID", (0, 0), (-1, -1), .25, colors.HexColor("#cdd5cb")), ("VALIGN", (0, 0), (-1, -1), "TOP"),
@@ -108,9 +117,9 @@ def main():
     err = controlla(p)
     if err: sys.exit("Piano non valido:\n - " + "\n - ".join(err))
     PIANI.mkdir(parents=True, exist_ok=True); BACKUP.mkdir(exist_ok=True)
+    xlsx(p, BACKUP/f"{p['id']}.xlsx"); pdf(p, BACKUP/f"{p['id']}.pdf")  # prima i file che possono fallire
     if src.resolve() != (PIANI/f"{p['id']}.json").resolve(): shutil.copy(src, PIANI/f"{p['id']}.json")
     shutil.copy(PIANI/f"{p['id']}.json", BACKUP/f"{p['id']}.json")
-    xlsx(p, BACKUP/f"{p['id']}.xlsx"); pdf(p, BACKUP/f"{p['id']}.pdf")
     indice(); print("pubblicato:", p["id"])
 
 

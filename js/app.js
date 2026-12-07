@@ -42,14 +42,15 @@ async function avvia() {
   $("#sel-piano").onchange = e => caricaPiano(e.target.value);
   const voluto = new URLSearchParams(location.search).get("p");
   await caricaPiano(lista.find(p => p.id === voluto)?.id || lista.find(p => !p.esempio)?.id || lista[0].id);
-  window.addEventListener("hashchange", disegna);
+  window.addEventListener("hashchange", () => { if (location.hash.startsWith("#/") || !location.hash) disegna(); });
+  document.querySelector(".salta").addEventListener("click", e => { e.preventDefault(); $("#contenuto").focus(); });
 }
 async function caricaPiano(id) {
   const voce = S.indice.piani.find(p => p.id === id);
   try { S.piano = await json(voce.file); } catch (e) { return mostra(`<div class="vuoto"><h3>Piano non leggibile</h3><p>${esc(e.message)}</p></div>`); }
   S.voce = voce; $("#sel-piano").value = id;
   S.persona = S.piano.persone.find(p => p.id === S.persona)?.id || S.piano.persone[0]?.id;
-  const oggi = new Date().toISOString().slice(0, 10), g = S.piano.persone[0]?.giorni || [];
+  const oggi = oggiLocale(), g = S.piano.persone[0]?.giorni || [];
   const i = g.findIndex(x => x.data === oggi); S.giorno = i >= 0 ? i : 0;
   $("#sottotitolo").textContent = `${data(S.piano.dal)} – ${data(S.piano.al)}`;
   const av = $("#avviso-esempio");
@@ -62,7 +63,8 @@ async function caricaPiano(id) {
 const persona = () => S.piano.persone.find(p => p.id === S.persona) || S.piano.persone[0];
 const mostra = h => { $("#vista").innerHTML = h; };
 function sezione() { const h = (location.hash || "#/piano").slice(2); return SEZIONI.some(s => s[0] === h) ? h : "piano"; }
-const colore = t => `style="--cp:var(--c-${esc(t)},var(--ac))"`;
+const colore = t => `style="--cp:var(--c-${PASTI.includes(t) ? t : "x"},var(--ac))"`;
+const oggiLocale = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`; };
 const iniz = n => n.split(/\s+/).map(x => x[0]).join("").slice(0, 2).toUpperCase();
 function totaleGiorno(g) { return g.pasti.reduce((a, p) => ({ kcal: a.kcal + (p.kcal || 0), proteine: a.proteine + (p.proteine || 0), carboidrati: a.carboidrati + (p.carboidrati || 0), grassi: a.grassi + (p.grassi || 0) }), { kcal: 0, proteine: 0, carboidrati: 0, grassi: 0 }); }
 
@@ -82,14 +84,14 @@ function disegna() {
 /* ---------- Piano ---------- */
 function vPiano() {
   const pe = persona(), g = pe.giorni[S.giorno] || pe.giorni[0], t = totaleGiorno(g), ob = pe.obiettivi || {}, m = ob.macro_g || {};
-  const oggi = new Date().toISOString().slice(0, 10);
+  const oggi = oggiLocale();
   const giorni = pe.giorni.map((x, i) => `<button class="giorno ${x.data === oggi ? "oggi" : ""}" type="button" data-g="${i}" aria-pressed="${i === S.giorno}" aria-label="${esc(x.giorno)} ${x.data ? data(x.data) : ""}"><small>${esc(x.giorno.slice(0, 3))}</small><b>${x.data ? new Date(x.data + "T12:00").getDate() : i + 1}</b></button>`).join("");
   const perc = ob.kcal ? Math.min(100, Math.round(t.kcal / ob.kcal * 100)) : 0, sopra = ob.kcal && t.kcal > ob.kcal * 1.05;
   const riga = (n, v, o) => `<div class="riga"><span>${n}</span><div class="barra"><i style="width:${o ? Math.min(100, v / o * 100) : 0}%"></i></div><em>${num(v)}${o ? " / " + num(o) : ""} g</em></div>`;
   const giorno = `
     <div class="intest"><div><h2><span style="text-transform:capitalize">${esc(g.giorno)}</span>${g.data ? ` <span class="mu" style="font-weight:400">${data(g.data)}</span>` : ""}</h2></div></div>
     <div class="scheda sommario">
-      <div class="anello ${sopra ? "sopra" : ""}" style="--p:${perc}" role="img" aria-label="${num(t.kcal)} kcal su ${ob.kcal || "?"}"><div><b>${num(t.kcal)}</b><span>${ob.kcal ? "di " + num(ob.kcal) : "kcal"}</span></div></div>
+      <div class="anello ${sopra ? "sopra" : ""}" style="--p:${perc}" role="img" aria-label="${esc(num(t.kcal))} kcal su ${esc(ob.kcal || "?")}"><div><b>${num(t.kcal)}</b><span>${ob.kcal ? "di " + num(ob.kcal) : "kcal"}</span></div></div>
       <div class="macro">${riga("Proteine", t.proteine, m.proteine)}${riga("Carboidrati", t.carboidrati, m.carboidrati)}${riga("Grassi", t.grassi, m.grassi)}</div>
     </div>
     <div class="pasti">${[...g.pasti].sort((a, b) => PASTI.indexOf(a.tipo) - PASTI.indexOf(b.tipo)).map(pasto).join("")}</div>`;
@@ -104,7 +106,7 @@ function vPiano() {
 function pasto(p) {
   const tag = (p.tag || []).map(t => `<span class="etic t">${esc(t)}</span>`).join("");
   return `<article class="pasto" ${colore(p.tipo)}><div class="tipo">${esc(p.tipo)}</div><h3>${esc(p.piatto)}</h3>
-    <div class="meta"><span class="etic k">${num(p.kcal)} kcal</span>${p.proteine != null ? `<span class="etic">P ${num(p.proteine)}</span><span class="etic">C ${num(p.carboidrati)}</span><span class="etic">G ${num(p.grassi)}</span>` : ""}${p.minuti ? `<span class="etic">${p.minuti} min</span>` : ""}${tag}</div>
+    <div class="meta"><span class="etic k">${num(p.kcal)} kcal</span>${[["P", p.proteine], ["C", p.carboidrati], ["G", p.grassi]].filter(x => x[1] != null).map(x => `<span class="etic">${x[0]} ${esc(num(x[1]))}</span>`).join("")}${p.minuti ? `<span class="etic">${esc(p.minuti)} min</span>` : ""}${tag}</div>
     <ul>${p.ingredienti.map(i => `<li><span>${esc(i.nome)}</span><b>${num(i.quantita)} ${esc(i.unita)}</b></li>`).join("")}</ul>${p.nota ? `<p class="nota">${esc(p.nota)}</p>` : ""}</article>`;
 }
 
@@ -124,7 +126,7 @@ function vSpesa() {
   const chiave = `spesa:${S.piano.id}:${fam ? "famiglia" : persona().id}`, presi = new Set(leggi(chiave, []));
   const reparti = {}; voci.forEach(v => (reparti[v.reparto || "Altro"] ||= []).push(v));
   const incasa = v => casa.includes(v.nome.toLowerCase());
-  const costo = voci.filter(v => !incasa(v)).reduce((a, v) => a + (v.costo || 0), 0), bud = S.piano.preferenze?.budget_settimanale;
+  const costo = voci.filter(v => !incasa(v)).reduce((a, v) => a + (v.costo || 0), 0), bud = fam || S.piano.persone.length === 1 ? S.piano.preferenze?.budget_settimanale : null;
   const haCosti = voci.some(v => v.costo);
   const bloccoBudget = haCosti ? `<div class="scheda budget"><div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><b>Spesa stimata ${euro(costo)}</b>${bud ? `<span class="mu">budget ${euro(bud)}</span>` : ""}</div>${bud ? `<div class="barra ${costo > bud ? "sopra" : ""}"><i style="width:${Math.min(100, costo / bud * 100)}%"></i></div><span class="piccolo ${costo > bud ? "ko" : "ok"}">${costo > bud ? `${euro(costo - bud)} oltre il budget` : `${euro(bud - costo)} sotto il budget`}</span>` : ""}</div>` : "";
   mostra(`<div class="intest"><h2>Lista della spesa</h2><span class="mu">${voci.length} prodotti</span></div>
@@ -173,9 +175,9 @@ function vRegole() {
   const conta = tag => pe.giorni.reduce((n, g) => n + g.pasti.filter(x => (x.tag || []).includes(tag)).length, 0);
   const fre = Object.entries(pr.frequenze || {});
   mostra(`<div class="intest"><h2>Regole del piano</h2></div>
-    <div class="cifre"><div class="cifra"><b>${pr.giorni ?? pe.giorni.length}</b><span>giorni</span></div><div class="cifra"><b>${(pr.pasti || []).length || "—"}</b><span>pasti al giorno</span></div><div class="cifra"><b>${pr.minuti_per_pasto ?? "—"}</b><span>minuti per pasto</span></div><div class="cifra"><b>${pr.budget_settimanale ? euro(pr.budget_settimanale) : "—"}</b><span>budget settimanale</span></div></div>
+    <div class="cifre"><div class="cifra"><b>${esc(pr.giorni ?? pe.giorni.length)}</b><span>giorni</span></div><div class="cifra"><b>${(pr.pasti || []).length || "—"}</b><span>pasti al giorno</span></div><div class="cifra"><b>${esc(pr.minuti_per_pasto ?? "—")}</b><span>minuti per pasto</span></div><div class="cifra"><b>${pr.budget_settimanale ? euro(pr.budget_settimanale) : "—"}</b><span>budget settimanale</span></div></div>
     <div class="griglia"><article class="scheda"><h3>Quali pasti</h3><div class="chips">${(pr.pasti || []).map(x => `<span class="chip" style="text-transform:capitalize">${esc(x)}</span>`).join("")}</div></article>
-    <article class="scheda"><h3>Quante volte a settimana</h3>${fre.length ? fre.map(([k, v]) => { const n = conta(k), ok = n >= v; return `<div class="freq"><b>${esc(k)}</b><span class="esito ${ok ? "ok" : "ko"}">${n} su ${v} ${ok ? "✓" : ""}</span></div>`; }).join("") + `<p class="piccolo mu" style="margin-top:8px">${pr.tassativo ? "Frequenze tassative." : "Frequenze indicative."} Conteggio per ${esc(pe.nome)}.</p>` : `<p class="mu">Nessuna frequenza indicata.</p>`}</article>
+    <article class="scheda"><h3>Quante volte a settimana</h3>${fre.length ? fre.map(([k, v]) => { const n = conta(k), ok = n >= v; return `<div class="freq"><b>${esc(k)}</b><span class="esito ${ok ? "ok" : "ko"}">${n} su ${esc(v)} ${ok ? "✓" : ""}</span></div>`; }).join("") + `<p class="piccolo mu" style="margin-top:8px">${pr.tassativo ? "Frequenze tassative." : "Frequenze indicative."} Conteggio per ${esc(pe.nome)}.</p>` : `<p class="mu">Nessuna frequenza indicata.</p>`}</article>
     ${pr.pasti_fissi?.length ? `<article class="scheda"><h3>Pasti fissi</h3><div class="chips">${pr.pasti_fissi.map(x => `<span class="chip neutro">${esc(typeof x === "string" ? x : x.piatto)}</span>`).join("")}</div></article>` : ""}
     ${p.note ? `<article class="scheda"><h3>Note del piano</h3><p>${esc(p.note)}</p></article>` : ""}</div>`);
 }
