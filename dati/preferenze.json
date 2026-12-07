@@ -6,13 +6,71 @@
  ],
  "giorni": 7,
  "minuti_per_pasto": 30,
- "budget_settimanale": null,
- "frequenze": {},
+ "budget_settimanale": 70,
+ "frequenze": {
+  "manzo": {
+   "min": 2,
+   "max": 2
+  },
+  "pollo": {
+   "min": 2,
+   "max": 2
+  },
+  "maiale": {
+   "min": 1,
+   "max": 1
+  },
+  "uova": {
+   "min": 2,
+   "max": 2
+  },
+  "legumi": {
+   "min": 3,
+   "max": 3
+  },
+  "pesce": {
+   "min": 1,
+   "max": 1
+  },
+  "formaggio": {
+   "min": 3,
+   "max": 3
+  }
+ },
  "tassativo": false,
- "solo_stagione": false,
+ "solo_stagione": true,
  "zona": "",
  "in_casa": [],
  "prodotti_abituali": [],
- "pasti_fissi": [],
+ "pasti_fissi": [
+  {
+   "tipo": "colazione",
+   "piatto": "Pane burro marmellata",
+   "giorni": [
+    "lunedì"
+   ]
+  },
+  {
+   "tipo": "colazione",
+   "piatto": "Pane burro marmellata",
+   "giorni": [
+    "martedì"
+   ]
+  },
+  {
+   "tipo": "colazione",
+   "piatto": "Pane burro marmellata",
+   "giorni": [
+    "mercoledì"
+   ]
+  },
+  {
+   "tipo": "colazione",
+   "piatto": "Pane burro marmellata",
+   "giorni": [
+    "giovedì"
+   ]
+  }
+ ],
  "note": ""
 }
