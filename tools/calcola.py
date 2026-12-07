@@ -83,6 +83,13 @@ def come_lista(x):
     return [s for s in (x if isinstance(x, list) else []) if isinstance(s, str)]
 
 
+def carica_preferenze():
+    try:
+        p = json.loads((RADICE / "dati/preferenze.json").read_text(encoding="utf-8"))
+        return p if isinstance(p, dict) else {}
+    except (OSError, ValueError): return {}
+
+
 def carica_famiglia():
     try: lista = json.loads((RADICE / "dati/famiglia.json").read_text(encoding="utf-8")).get("persone", [])
     except (OSError, ValueError): return {}
@@ -102,10 +109,19 @@ def trovato_alias(alim, nome):
     return [k for k, (n, _) in alim.items() if n == nome]
 
 
+def costo_di(i, v, g):
+    """prezzo al chilo (solidi) o al litro (liquidi) per la quantità indicata"""
+    u = i["unita"]
+    vol = i["quantita"] * 1000 if u == "l" else i["quantita"] if u == "ml" else None
+    return round(v["euro_kg"] * (vol if vol is not None else g) / 1000, 2)
+
+
 def grammi(i, v):
     u = i["unita"]
     if u == "g": return i["quantita"]
+    if u == "kg": return i["quantita"] * 1000
     if u == "ml": return i["quantita"] * v.get("densita", 1)
+    if u == "l": return i["quantita"] * 1000 * v.get("densita", 1)
     if u == "pz" and v.get("peso_pz"): return i["quantita"] * v["peso_pz"]
     return None
 
@@ -113,7 +129,8 @@ def grammi(i, v):
 def completa(p):
     """Riempie kcal, macro, costi, spesa e avvisi. Ritorna (piano, errori)."""
     alim, err, famiglia = carica_alimenti(), [], carica_famiglia()
-    pref = p.setdefault("preferenze", {})
+    pref = {**carica_preferenze(), **(p.get("preferenze") or {})}  # il piano ha la precedenza sulle preferenze del sito
+    p["preferenze"] = pref
     casa = {x.lower() for x in pref.get("in_casa", [])}
     stag = p.get("stagione")
     contatori = {}
@@ -146,7 +163,7 @@ def completa(p):
                     nome, v = trovato; g = grammi(i, v)
                     if g is None: err.append(f"«{nome}»: unità '{i['unita']}' non convertibile (usa g, ml, oppure pz se l'alimento ha peso_pz)"); continue
                     i["nome"] = nome; i["reparto"] = v["reparto"]
-                    i["costo"] = round(v["euro_kg"] * (i["quantita"] if i["unita"] == "ml" else g) / 1000, 2)  # ml: prezzo al litro
+                    i["costo"] = costo_di(i, v, g)
                     s["kcal"] += v["kcal"] * g / 100; s["proteine"] += v["p"] * g / 100; s["carboidrati"] += v["c"] * g / 100; s["grassi"] += v["g"] * g / 100
                     tag |= set(v.get("tag", [])); eti.append((nome, v, trovato_alias(alim, nome)))
                     if v.get("stagione") and stag and stag not in v["stagione"]: cont["stagione"].add(nome)
@@ -189,6 +206,12 @@ def completa(p):
         for gg in pe.get("giorni", []):
             mancano = [t for t in richiesti if t not in [x["tipo"] for x in gg["pasti"]]]
             if mancano: av.append(("attenzione", f"{gg['giorno']}: mancano {', '.join(mancano)}"))
+        for fisso in pref.get("pasti_fissi", []):
+            if not isinstance(fisso, dict) or not fisso.get("piatto"): continue
+            for gg in pe.get("giorni", []):
+                if fisso.get("giorni") and norm(gg.get("giorno", "")) not in [norm(x) for x in fisso["giorni"]]: continue
+                trovato = any(norm(fisso["piatto"]) in norm(pa["piatto"]) and (not fisso.get("tipo") or pa["tipo"] == fisso["tipo"]) for pa in gg.get("pasti", []))
+                if not trovato: av.append(("attenzione", f"Pasto fisso mancante ({gg['giorno']}): {fisso.get('tipo', '')} {fisso['piatto']}".replace("  ", " "))); break
         m = pref.get("minuti_per_pasto")
         if m:
             lenti = sorted({pa["piatto"] for gg in pe.get("giorni", []) for pa in gg["pasti"] if pa.get("minuti", 0) > m})
@@ -206,7 +229,16 @@ def completa(p):
                     t["quantita"] += i["quantita"]; t["costo"] += i["costo"]
                 pa.pop("_eti", None)
     p["spesa"] = [dict(v, costo=round(v["costo"], 2)) for v in sorted(tot.values(), key=lambda x: (x["reparto"], x["nome"]))]
-    p["costo_stimato"] = round(sum(v["costo"] for v in p["spesa"] if v["nome"].lower() not in casa), 2)
+    for prod in pref.get("prodotti_abituali", []):  # prodotti da comprare sempre, oltre agli ingredienti del piano
+        if not isinstance(prod, dict) or not prod.get("nome"): continue
+        voce = {"nome": str(prod["nome"]), "quantita": prod.get("quantita") or 1, "unita": prod.get("unita") or "pz", "reparto": "Prodotti abituali", "extra": True}
+        trovato = alim.get(voce["nome"].strip().lower())
+        if trovato:
+            nome, v = trovato; g = grammi(voce, v)
+            voce.update(nome=nome, reparto=v["reparto"])
+            if g is not None: voce["costo"] = costo_di(voce, v, g)
+        p["spesa"].append(voce)
+    p["costo_stimato"] = round(sum(v.get("costo", 0) for v in p["spesa"] if v["nome"].lower() not in casa), 2)
     b = pref.get("budget_settimanale")
     for pe in p.get("persone", []):
         av = contatori[pe.get("id", pe.get("nome", "?"))]["avvisi"]

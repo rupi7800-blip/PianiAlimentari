@@ -1,0 +1,18 @@
+{
+ "pasti": [
+  "colazione",
+  "pranzo",
+  "cena"
+ ],
+ "giorni": 7,
+ "minuti_per_pasto": 30,
+ "budget_settimanale": null,
+ "frequenze": {},
+ "tassativo": false,
+ "solo_stagione": false,
+ "zona": "",
+ "in_casa": [],
+ "prodotti_abituali": [],
+ "pasti_fissi": [],
+ "note": ""
+}
