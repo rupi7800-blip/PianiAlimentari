@@ -20,6 +20,7 @@
   --c-colazione:#e5b94f;--c-spuntino:#a8c552;--c-pranzo:#62bf8a;--c-merenda:#e08a63;--c-cena:#8fa3e8;color-scheme:dark}}
 
 *{box-sizing:border-box}
+[hidden]{display:none!important}
 html{scroll-padding-top:84px}
 body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.55 var(--sans);-webkit-text-size-adjust:100%;
   padding-bottom:calc(76px + env(safe-area-inset-bottom,0px))}
