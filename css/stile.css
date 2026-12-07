@@ -185,3 +185,13 @@ dl.dati dt{color:var(--mu)} dl.dati dd{margin:0;font-weight:600;text-align:right
   .scheda,.pasto,.cifra,.piano-riga{box-shadow:none;break-inside:avoid}
   .pasti{grid-template-columns:1fr 1fr}
 }
+
+/* carica */
+.campo{display:flex;flex-direction:column;gap:6px;margin:12px 0;font-size:.9rem;color:var(--mu)}
+.campo input,.campo textarea{font:inherit;color:var(--fg);background:var(--sf);border:1px solid var(--line2);border-radius:12px;padding:10px 12px;width:100%}
+.campo textarea{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.82rem}
+.campo input:focus,.campo textarea:focus{outline:2px solid var(--ac);border-color:var(--ac)}
+.tasto:disabled{opacity:.45;cursor:not-allowed}
+#registro{margin-top:12px}
+code{background:var(--sf2);border:1px solid var(--line);border-radius:6px;padding:0 6px}
+@media (max-width:480px){.menu a{font-size:.64rem;padding:6px 0}.menu{gap:0;padding-left:2px;padding-right:2px}}

@@ -15,10 +15,12 @@ const ICONE = {
   famiglia: '<circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.4"/><path d="M3 20c0-3.5 2.7-6 6-6s6 2.5 6 6M15 14.5c3 0 6 1.5 6 5.5"/>',
   dispensa: '<path d="M12 21c-4 0-7-3-7-7 0-5 5-8 7-11 2 3 7 6 7 11 0 4-3 7-7 7z"/><path d="M12 21V11"/>',
   regole: '<path d="M5 4h14v16H5zM9 9h6M9 13h6M9 17h3"/>',
-  archivio: '<path d="M3 7h18v4H3zM5 11v9h14v-9M10 15h4"/>'
+  archivio: '<path d="M3 7h18v4H3zM5 11v9h14v-9M10 15h4"/>',
+  carica: '<path d="M12 16V4M7 9l5-5 5 5M4 16v4h16v-4"/>'
 };
-const SEZIONI = [["piano", "Piano"], ["spesa", "Spesa"], ["famiglia", "Famiglia"], ["dispensa", "Dispensa"], ["regole", "Regole"], ["archivio", "Archivio"]];
+const SEZIONI = [["piano", "Piano"], ["spesa", "Spesa"], ["famiglia", "Famiglia"], ["dispensa", "Dispensa"], ["regole", "Regole"], ["archivio", "Archivio"], ["carica", "Carica"]];
 const PASTI = ["colazione", "spuntino", "pranzo", "merenda", "cena"];
+const CFG = { repo: null, ramo: "main" };
 const S = { indice: null, piano: null, persona: null, giorno: 0, modo: leggi("modo", "giorno"), scope: leggi("scope", "persona") };
 
 /* ---------- caricamento ---------- */
@@ -34,6 +36,7 @@ async function avvia() {
     const scuro = getComputedStyle(document.documentElement).colorScheme === "dark";
     const t = scuro ? "chiaro" : "scuro"; document.documentElement.dataset.tema = t; salva("tema", t);
   };
+  try { Object.assign(CFG, await json("dati/config.json")); } catch {}
   try { S.indice = await json("dati/index.json"); }
   catch (e) { return mostra(`<div class="vuoto"><h3>Non riesco a leggere i piani</h3><p>${esc(e.message)}</p><p class="piccolo">Se apri il file direttamente dal computer, usa l'indirizzo online del sito.</p></div>`); }
   const lista = S.indice.piani;
@@ -78,7 +81,7 @@ function disegna() {
     sp.innerHTML = S.piano.persone.map(p => `<button class="pillola" type="button" data-p="${esc(p.id)}" aria-pressed="${p.id === S.persona}"><span class="ini">${esc(iniz(p.nome))}</span>${esc(p.nome)}</button>`).join("");
     sp.querySelectorAll("button").forEach(b => b.onclick = () => { S.persona = b.dataset.p; disegna(); });
   }
-  ({ piano: vPiano, spesa: vSpesa, famiglia: vFamiglia, dispensa: vDispensa, regole: vRegole, archivio: vArchivio })[sez]();
+  ({ piano: vPiano, spesa: vSpesa, famiglia: vFamiglia, dispensa: vDispensa, regole: vRegole, archivio: vArchivio, carica: vCarica })[sez]();
 }
 
 /* ---------- Piano ---------- */
@@ -189,6 +192,87 @@ function vArchivio() {
     <div class="piano-riga ${v.id === S.piano.id ? "attuale" : ""}"><div><h3>${esc(v.titolo)}${v.esempio ? ' <span class="etic t">esempio</span>' : ""}</h3><span class="mu piccolo">${data(v.dal)} – ${data(v.al)} · ${v.persone.map(esc).join(", ")}${v.costo_stimato ? " · " + euro(v.costo_stimato) : ""}</span></div>
     <div class="formati"><button class="tasto ${v.id === S.piano.id ? "" : "pieno"}" type="button" data-apri="${esc(v.id)}">${v.id === S.piano.id ? "In consultazione" : "Apri"}</button>${Object.entries(v.backup || {}).map(([f, u]) => `<a class="tasto" href="${esc(u)}" download>${nomi[f] || f}</a>`).join("")}</div></div>`).join("")}</div>`);
   document.querySelectorAll("[data-apri]").forEach(b => b.onclick = async () => { await caricaPiano(b.dataset.apri); location.hash = "#/piano"; });
+}
+
+/* ---------- Carica un piano (json -> inbox/ del repository, poi lo elabora GitHub) ---------- */
+const API = "https://api.github.com";
+const b64 = t => { const b = new TextEncoder().encode(t); let s = ""; b.forEach(c => s += String.fromCharCode(c)); return btoa(s); };
+const unb64 = t => new TextDecoder().decode(Uint8Array.from(atob(t.replace(/\s/g, "")), c => c.charCodeAt(0)));
+const attendi = ms => new Promise(r => setTimeout(r, ms));
+async function gh(metodo, percorso, corpo) {
+  const r = await fetch(`${API}/repos/${CFG.repo}/${percorso}`, { method: metodo, headers: { Authorization: "Bearer " + leggi("gh_token", ""), Accept: "application/vnd.github+json", ...(corpo ? { "Content-Type": "application/json" } : {}) }, body: corpo ? JSON.stringify(corpo) : undefined });
+  const dati = r.status === 204 ? null : await r.json().catch(() => null);
+  return { stato: r.status, dati };
+}
+function controllaPiano(p) {
+  const e = [];
+  if (!p || typeof p !== "object" || Array.isArray(p)) return ["Il file non contiene un piano (un oggetto json)."];
+  if (!/^[a-z0-9-]+$/.test(p.id || "")) e.push("«id»: solo minuscole, numeri e trattini (es. 2026-12-14-famiglia).");
+  for (const k of ["titolo", "dal", "al"]) if (!p[k]) e.push(`Manca «${k}».`);
+  if (!Array.isArray(p.persone) || !p.persone.length) e.push("Manca «persone».");
+  else p.persone.forEach((x, i) => { if (!x.nome) e.push(`Persona ${i + 1}: manca «nome».`); if (!Array.isArray(x.giorni) || !x.giorni.length) e.push(`${x.nome || "Persona " + (i + 1)}: mancano i «giorni».`); });
+  return e;
+}
+async function caricaUno(testo, nome, log) {
+  let p; try { p = JSON.parse(testo); } catch (e) { return log(`${nome}: non è un json valido (${e.message}).`, "grave"); }
+  const e = controllaPiano(p); if (e.length) return log(`${nome}: ${e.join(" ")}`, "grave");
+  const via = `inbox/${p.id}.json`, ramo = CFG.ramo;
+  const sostituisce = S.indice.piani.some(x => x.id === p.id);
+  log(`${p.titolo}: invio a GitHub…${sostituisce ? " (sostituisce il piano con lo stesso id)" : ""}`, "info");
+  const vecchioErr = await gh("GET", `contents/inbox/${p.id}.errori.txt?ref=${ramo}`);
+  if (vecchioErr.stato === 200) await gh("DELETE", `contents/inbox/${p.id}.errori.txt`, { message: "Toglie un vecchio errore", sha: vecchioErr.dati.sha, branch: ramo });
+  const esiste = await gh("GET", `contents/${via}?ref=${ramo}`);
+  const r = await gh("PUT", `contents/${via}`, { message: `Carica il piano ${p.id}`, content: b64(testo), branch: ramo, ...(esiste.stato === 200 ? { sha: esiste.dati.sha } : {}) });
+  if (r.stato === 401) return log("GitHub non riconosce il token: crealo di nuovo e salvalo.", "grave");
+  if (r.stato === 403 || r.stato === 404) return log("Il token non può scrivere in questo repository: serve il permesso «Contents: Read and write» sul repository dei piani.", "grave");
+  if (r.stato !== 200 && r.stato !== 201) return log(`GitHub ha risposto ${r.stato}: ${r.dati?.message || "errore"}`, "grave");
+  log(`${p.titolo}: caricato. GitHub lo sta elaborando…`, "info");
+  for (let i = 0; i < 24; i++) {
+    await attendi(8000);
+    const er = await gh("GET", `contents/inbox/${p.id}.errori.txt?ref=${ramo}`);
+    if (er.stato === 200) return log(`${p.titolo}: NON pubblicato.\n${unb64(er.dati.content)}`, "grave");
+    const f = await gh("GET", `contents/${via}?ref=${ramo}`);
+    if (f.stato === 404) return log(`${p.titolo}: pubblicato. Il sito si aggiorna in circa un minuto: poi tocca «Ricarica».`, "ok");
+  }
+  log(`${p.titolo}: ancora in attesa. Controlla la scheda Actions del repository: https://github.com/${CFG.repo}/actions`, "attenzione");
+}
+function vCarica() {
+  const token = leggi("gh_token", "");
+  mostra(`<div class="intest"><h2>Carica un piano</h2></div>
+    ${!CFG.repo ? '<div class="avviso grave">Manca <code>dati/config.json</code>: non so in quale repository caricare.</div>' : ""}
+    <p class="mu">Scegli il file json preparato dall'assistente (o incollalo): il sito lo invia a GitHub, che calcola calorie e spesa, controlla il piano, crea pdf ed excel e aggiorna il sito.</p>
+    <article class="scheda"><h3>1. Token di GitHub</h3>
+      ${token ? `<p class="ok">Token salvato su questo dispositivo.</p><div class="azioni"><button class="tasto" id="verifica" type="button">Verifica</button><button class="tasto" id="togli" type="button">Rimuovi il token</button></div>`
+      : `<p class="mu piccolo">Serve una sola volta. Su GitHub: <b>Settings → Developer settings → Personal access tokens → Fine-grained tokens → Generate new token</b>. Scegli <b>solo questo repository</b> (${esc(CFG.repo || "")}) e il permesso <b>Contents: Read and write</b>. Il token resta solo su questo dispositivo e viene inviato solo a GitHub. Chiunque usi il tuo telefono potrebbe usarlo: scegli una scadenza breve e rimuovilo se non ti serve.</p>
+      <p><a class="tasto" href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">Crea il token su GitHub</a></p>
+      <label class="campo">Incolla qui il token<input id="tk" type="password" autocomplete="off" placeholder="github_pat_…"></label>
+      <div class="azioni"><button class="tasto pieno" id="salvatk" type="button">Salva il token</button></div>`}
+      <p class="piccolo" id="esito-tk" role="status"></p></article>
+    <article class="scheda"><h3>2. Il piano</h3>
+      <label class="campo">Scegli uno o più file json<input id="file" type="file" accept=".json,application/json" multiple></label>
+      <label class="campo">Oppure incolla il testo<textarea id="testo" rows="6" spellcheck="false" placeholder='{"id": "...", "titolo": "...", ...}'></textarea></label>
+      <div class="azioni"><button class="tasto pieno" id="invia" type="button" ${token ? "" : "disabled"}>Carica il piano</button><button class="tasto" id="ricarica" type="button">Ricarica</button></div>
+      <div id="registro" role="log" aria-live="polite"></div></article>`);
+  const esito = (t, c = "") => { const e = $("#esito-tk"); e.textContent = t; e.className = "piccolo " + c; };
+  $("#salvatk")?.addEventListener("click", () => { const v = $("#tk").value.trim(); if (!v) return esito("Incolla il token.", "ko"); salva("gh_token", v); vCarica(); });
+  $("#togli")?.addEventListener("click", () => { salva("gh_token", ""); vCarica(); });
+  $("#verifica")?.addEventListener("click", async () => {
+    esito("Controllo…"); const r = await gh("GET", "").catch(() => ({ stato: 0 }));
+    esito(r.stato === 200 && r.dati?.permissions?.push ? "Il token funziona e può scrivere." : r.stato === 401 ? "Token non valido o scaduto." : "Il token non può scrivere in questo repository.", r.stato === 200 && r.dati?.permissions?.push ? "ok" : "ko");
+  });
+  $("#ricarica").onclick = () => location.reload();
+  $("#invia").onclick = async () => {
+    const reg = $("#registro"), btn = $("#invia"); reg.innerHTML = "";
+    const log = (t, c = "info") => { const d = document.createElement("div"); d.className = "avviso " + (c === "ok" ? "" : c); d.style.whiteSpace = "pre-wrap"; if (c === "ok") d.style.background = "var(--ac-soft)"; d.textContent = t; reg.appendChild(d); };
+    const lavori = [];
+    for (const f of $("#file").files) lavori.push([await f.text(), f.name]);
+    if ($("#testo").value.trim()) lavori.push([$("#testo").value, "testo incollato"]);
+    if (!lavori.length) return log("Scegli un file o incolla il testo.", "attenzione");
+    btn.disabled = true;
+    try { for (const [t, n] of lavori) await caricaUno(t, n, log); }
+    catch (e) { log("Errore di rete: " + e.message, "grave"); }
+    btn.disabled = false;
+  };
 }
 
 avvia();

@@ -72,7 +72,9 @@ Il sito legge solo questi file. Un piano = un file. Campi con `?` sono facoltati
 
 ## Pubblicare
 
-**Dal telefono, senza comandi:** su GitHub, nel repository, apri la cartella `inbox/` → *Add file* → *Upload files* →
+**Dal sito (consigliato):** scheda **Carica** → salva una volta il token di GitHub → scegli il json (o incollalo) → *Carica il piano*. Il sito segue l'elaborazione e dice se è pubblicato o quali errori ci sono. Il token si crea su GitHub (Fine-grained, solo questo repository, permesso *Contents: Read and write*) e resta solo sul dispositivo.
+
+**Da GitHub, senza il sito:** su GitHub, nel repository, apri la cartella `inbox/` → *Add file* → *Upload files* →
 carica il json → *Commit changes* sul ramo `main`. Dopo circa un minuto il piano è sul sito (scheda *Actions* per l'esito).
 Se c'è un problema il file resta in `inbox/` con accanto `<nome>.errori.txt`.
 
