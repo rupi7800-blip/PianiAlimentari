@@ -70,6 +70,27 @@
    "giorni": [
     "giovedì"
    ]
+  },
+  {
+   "tipo": "colazione",
+   "piatto": "Pane burro marmellata",
+   "giorni": [
+    "venerdì"
+   ]
+  },
+  {
+   "tipo": "colazione",
+   "piatto": "Pane burro marmellata",
+   "giorni": [
+    "sabato"
+   ]
+  },
+  {
+   "tipo": "colazione",
+   "piatto": "Pane burro marmellata",
+   "giorni": [
+    "domenica"
+   ]
   }
  ],
  "note": ""
