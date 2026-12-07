@@ -39,7 +39,7 @@ async function avvia() {
   window.addEventListener("hashchange", () => { if (location.hash.startsWith("#/") || !location.hash) disegna(); });
   document.querySelector(".salta").addEventListener("click", e => { e.preventDefault(); $("#contenuto").focus(); });
   try { Object.assign(CFG, await json("dati/config.json")); } catch {}
-  try { S.famiglia = await json("dati/famiglia.json"); } catch {}
+  try { S.famiglia = { persone: pulisciFamiglia((await json("dati/famiglia.json")).persone) }; } catch {}
   try { S.indice = await json("dati/index.json"); }
   catch (e) { S.indice = { piani: [] }; S.msg = `<div class="vuoto"><h3>Non riesco a leggere i piani</h3><p>${esc(e.message)}</p><p class="piccolo">Se apri il file direttamente dal computer, usa l'indirizzo online del sito.</p></div>`; return disegna(); }
   const lista = S.indice.piani;
@@ -161,10 +161,18 @@ const OBIETTIVI = ["dimagrire", "mantenere", "aumentare"];
 const DIETE = ["mediterranea", "vegetariana", "vegana", "low-carb", "chetogenica", "sportiva", "iperproteica"];
 /* stessa formula di tools/calcola.py (Mifflin-St Jeor): tienile allineate */
 const FATT = { sedentario: 1.2, leggera: 1.375, moderata: 1.55, intensa: 1.725, "molto-intensa": 1.9 }, OBM = { dimagrire: 0.85, mantenere: 1, aumentare: 1.1 };
+const SESSO = { uomo: 5, maschio: 5, m: 5, donna: -161, femmina: -161, f: -161 };
 function fabbisogno(pr) {
-  if (![pr.peso_kg, pr.altezza_cm, pr.eta].every(Number.isFinite) || !FATT[pr.attivita]) return null;
-  const base = 10 * pr.peso_kg + 6.25 * pr.altezza_cm - 5 * pr.eta + (pr.sesso === "uomo" ? 5 : -161);
-  return Math.round(base * FATT[pr.attivita] * (OBM[pr.obiettivo] || 1) / 50) * 50;
+  const sx = SESSO[String(pr.sesso ?? "").trim().toLowerCase()], ob = pr.obiettivo ?? "mantenere";
+  if (![pr.peso_kg, pr.altezza_cm, pr.eta].every(Number.isFinite) || !Object.hasOwn(FATT, pr.attivita) || !Object.hasOwn(OBM, ob) || sx === undefined) return null;
+  return Math.floor((10 * pr.peso_kg + 6.25 * pr.altezza_cm - 5 * pr.eta + sx) * FATT[pr.attivita] * OBM[ob] / 50 + 0.5) * 50;
+}
+/* il file può essere scritto a mano: si rimette in forma prima di usarlo */
+function pulisciFamiglia(l) {
+  return (Array.isArray(l) ? l : []).filter(x => x && typeof x === "object" && typeof x.id === "string").map(x => {
+    const pr = x.profilo && typeof x.profilo === "object" ? x.profilo : {};
+    return { ...x, nome: String(x.nome || x.id), profilo: { ...pr, salute: Array.isArray(pr.salute) ? pr.salute.map(String) : [], evita: Array.isArray(pr.evita) ? pr.evita.map(String) : [] } };
+  });
 }
 const slug = s => s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 const elenco = s => s.split(/[,;\n]/).map(x => x.trim()).filter(Boolean);
@@ -173,9 +181,10 @@ async function modificaFamiglia(cambia, messaggio) {
   if (!leggi("gh_token", "") || !CFG.repo) return { ok: false, testo: "Per salvare serve il token di GitHub: salvalo nella scheda Carica." };
   const cur = await gh("GET", `contents/${via}?ref=${ramo}`);
   let lista = [];
-  if (cur.stato === 200) { try { lista = JSON.parse(unb64(cur.dati.content)).persone || []; } catch { return { ok: false, testo: "Il file dei profili su GitHub non è leggibile." }; } }
+  if (cur.stato === 200) { try { lista = pulisciFamiglia(JSON.parse(unb64(cur.dati.content)).persone); } catch { return { ok: false, testo: "Il file dei profili su GitHub non è leggibile." }; } }
   else if (cur.stato !== 404) return { ok: false, testo: cur.stato === 401 ? "Token non valido o scaduto." : `GitHub ha risposto ${cur.stato}.` };
-  const nuova = cambia(lista);  // si applica alla versione di GitHub, non a quella vista sul telefono
+  let nuova;
+  try { nuova = cambia(lista); } catch (e) { return { ok: false, testo: e.message }; }  // si applica alla versione di GitHub, non a quella vista sul telefono
   const r = await gh("PUT", `contents/${via}`, { message: messaggio, content: b64(JSON.stringify({ persone: nuova }, null, 1) + "\n"), branch: ramo, ...(cur.stato === 200 ? { sha: cur.dati.sha } : {}) });
   if (r.stato === 200 || r.stato === 201) return { ok: true, lista: nuova };
   if (r.stato === 403 || r.stato === 404) return { ok: false, testo: "Il token non può scrivere in questo repository (serve «Contents: Read and write»)." };
@@ -255,8 +264,18 @@ function vFamiglia() {
     const { nome, ...profilo } = f;
     profilo.salute = [...document.querySelectorAll("#f-salute input:checked")].map(c => c.value).concat(elenco($("#f-altre").value));
     profilo.evita = elenco($("#f-evita").value);
-    const persona = { id, nome, profilo, ...($("#f-kcal").value ? { obiettivi: { kcal: kc } } : {}) };
-    fine(l => l.some(x => x.id === id) ? l.map(x => x.id === id ? persona : x) : [...l, persona], ed === "nuovo" ? `Aggiunge ${nome} ai profili` : `Aggiorna il profilo di ${nome}`);
+    const kcalScelte = $("#f-kcal").value ? kc : null;
+    const cambia = l => {
+      if (ed === "nuovo") {
+        if (l.some(x => x.id === id)) throw new Error("Su GitHub esiste già una persona con questo nome (forse aggiunta da un altro dispositivo): ricarica la pagina o cambia nome.");
+        return [...l, { id, nome, profilo, ...(kcalScelte ? { obiettivi: { kcal: kcalScelte } } : {}) }];
+      }
+      if (!l.some(x => x.id === id)) throw new Error("Questa persona non esiste più su GitHub (eliminata altrove): ricarica la pagina.");
+      return l.map(x => { if (x.id !== id) return x;  // si tengono i campi che il modulo non conosce (es. macro decise a mano)
+        const ob = { ...(x.obiettivi || {}) }; if (kcalScelte) ob.kcal = kcalScelte; else delete ob.kcal;
+        const { obiettivi, ...resto } = x; return { ...resto, nome, profilo: { ...(x.profilo || {}), ...profilo }, ...(Object.keys(ob).length ? { obiettivi: ob } : {}) }; });
+    };
+    fine(cambia, ed === "nuovo" ? `Aggiunge ${nome} ai profili` : `Aggiorna il profilo di ${nome}`);
   });
 }
 

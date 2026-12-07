@@ -4,7 +4,7 @@ Il modello sceglie piatti e grammature; qui si calcolano kcal, macro, costi,
 lista della spesa e si fanno i controlli (salute, gusti, frequenze, stagione, budget).
 Gli avvisi creati qui hanno "auto": true e vengono rifatti a ogni calcolo.
 """
-import json, pathlib, re, unicodedata
+import json, math, pathlib, re, unicodedata
 
 RADICE = pathlib.Path(__file__).resolve().parent.parent
 FATTORI = {"sedentario": 1.2, "leggera": 1.375, "moderata": 1.55, "intensa": 1.725, "molto-intensa": 1.9}
@@ -87,7 +87,7 @@ def fabbisogno(pr):
     """Mifflin-St Jeor x attività, ritoccato dall'obiettivo. None se mancano dati."""
     try:
         base = 10 * pr["peso_kg"] + 6.25 * pr["altezza_cm"] - 5 * pr["eta"] + {"uomo": 5, "maschio": 5, "m": 5, "donna": -161, "femmina": -161, "f": -161}[norm(pr["sesso"])]
-        return int(round(base * FATTORI[pr["attivita"]] * OBIETTIVO[pr.get("obiettivo", "mantenere")] / 50) * 50)
+        return int(math.floor(base * FATTORI[pr["attivita"]] * OBIETTIVO[pr.get("obiettivo", "mantenere")] / 50 + 0.5) * 50)  # .5 verso l'alto, come il sito
     except (KeyError, TypeError, AttributeError):
         return None
 
@@ -115,9 +115,13 @@ def completa(p):
         f = famiglia.get(pe.get("id"))
         if f:  # profilo dalla scheda Famiglia del sito; quello scritto nel piano ha la precedenza
             pe.setdefault("nome", f.get("nome", pe["id"]))
-            pe["profilo"] = {**f.get("profilo", {}), **pe.get("profilo", {})}
+            pf, pp = f.get("profilo") or {}, pe.get("profilo") or {}
+            pe["profilo"] = {**pf, **pp}
+            for k in ("salute", "evita"):  # unione: il piano non può togliere celiachia, allergie o cibi da evitare
+                u = [x for x in (pf.get(k) or []) + (pp.get(k) or []) if isinstance(x, str)]
+                pe["profilo"][k] = list(dict.fromkeys(u))
             if f.get("obiettivi") and not pe.get("obiettivi"): pe["obiettivi"] = dict(f["obiettivi"])
-        n = pe.get("nome", "?"); pr = pe.get("profilo", {}); ob = pe.setdefault("obiettivi", {})
+        n = pe.get("nome", "?"); pr = pe.get("profilo") or {}; ob = pe.setdefault("obiettivi", {})
         if not ob.get("kcal"):
             k = fabbisogno(pr)
             if k is None: err.append(f"{n}: manca obiettivi.kcal e il profilo è incompleto (sesso, eta, peso_kg, altezza_cm, attivita)")
