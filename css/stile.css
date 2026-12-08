@@ -204,3 +204,5 @@ code{background:var(--sf2);border:1px solid var(--line);border-radius:6px;paddin
 .riga-freq{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin:6px 0}
 .riga-freq .f-k{flex:1 1 140px;min-width:0}.riga-freq .f-n,.riga-freq .f-n2{width:64px}.riga-freq .f-x{padding:6px 10px}
 .riga-freq .f-k{flex:1 1 100%;width:auto}.riga-freq .f-m{flex:1 1 auto;width:auto;min-width:0}.riga-freq .f-n,.riga-freq .f-n2{flex:0 0 64px;width:64px}.riga-freq .f-x{flex:0 0 auto;width:auto}
+.esporta{margin-top:16px}.esporta summary{cursor:pointer;font-weight:600}.esporta[open] summary{margin-bottom:10px}
+@media print{.esporta{display:none}}

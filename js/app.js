@@ -114,7 +114,8 @@ function vPiano() {
   const sett = `<div class="intest"><h2>Settimana di ${esc(pe.nome)}</h2></div><div class="sc"><table class="sett"><thead><tr><th></th>${ordine.map(o => `<th>${o}</th>`).join("")}<th>kcal</th></tr></thead><tbody>${pe.giorni.map(x => `<tr><th>${esc(x.giorno)}</th>${ordine.map(o => { const q = x.pasti.find(z => z.tipo === o); return `<td>${q ? `${esc(q.piatto)}<small>${num(q.kcal)} kcal</small>` : "—"}</td>`; }).join("")}<td><b>${num(totaleGiorno(x).kcal)}</b></td></tr>`).join("")}</tbody></table></div>`;
   mostra(`<div class="segmenti" role="group" aria-label="Vista"><button type="button" data-m="giorno" aria-pressed="${S.modo === "giorno"}">Giorno</button><button type="button" data-m="settimana" aria-pressed="${S.modo === "settimana"}">Settimana</button></div>
     ${S.modo === "giorno" ? `<div class="giorni" role="group" aria-label="Giorni">${giorni}</div>${giorno}` : sett}
-    <div class="azioni"><button class="tasto" type="button" onclick="print()">Stampa</button></div>`);
+    <div class="azioni"><button class="tasto" type="button" onclick="print()">Stampa</button></div>${schedaEsporta("piano")}`);
+  leghiEsporta();
   document.querySelectorAll(".giorno").forEach(b => b.onclick = () => { S.giorno = +b.dataset.g; vPiano(); });
   document.querySelectorAll("[data-m]").forEach(b => b.onclick = () => { S.modo = b.dataset.m; salva("modo", S.modo); vPiano(); });
 }
@@ -123,6 +124,27 @@ function pasto(p) {
   return `<article class="pasto" ${colore(p.tipo)}><div class="tipo">${esc(p.tipo)}</div><h3>${esc(p.piatto)}</h3>
     <div class="meta"><span class="etic k">${num(p.kcal)} kcal</span>${[["P", p.proteine], ["C", p.carboidrati], ["G", p.grassi]].filter(x => x[1] != null).map(x => `<span class="etic">${x[0]} ${esc(num(x[1]))}</span>`).join("")}${p.minuti ? `<span class="etic">${esc(p.minuti)} min</span>` : ""}${tag}</div>
     <ul>${p.ingredienti.map(i => `<li><span>${esc(i.nome)}</span><b>${num(i.quantita)} ${esc(i.unita)}</b></li>`).join("")}</ul>${p.nota ? `<p class="nota">${esc(p.nota)}</p>` : ""}</article>`;
+}
+
+/* ---------- Esporta (PDF, Excel, Word, Markdown, JSON) ---------- */
+function schedaEsporta(cosa) {
+  const pers = S.piano.persone, molte = pers.length > 1, chi = cosa === "spesa" && S.scope === "famiglia" && molte ? "famiglia" : persona().id;
+  return `<details class="scheda esporta" id="esporta" ${S.esportaAperto ? "open" : ""}><summary>Esporta il piano e la spesa</summary>
+    <div class="griglia-campi"><label class="campo">Cosa<select id="e-cosa">${[["piano", "Il piano"], ["spesa", "La lista della spesa"], ["tutto", "Piano e lista della spesa"]].map(([v, n]) => `<option value="${v}" ${v === cosa ? "selected" : ""}>${n}</option>`).join("")}</select></label>
+    <label class="campo">Per chi<select id="e-chi">${pers.map(x => `<option value="${esc(x.id)}" ${x.id === chi ? "selected" : ""}>${esc(x.nome)}</option>`).join("")}${molte ? `<option value="famiglia" ${chi === "famiglia" ? "selected" : ""}>Tutta la famiglia</option>` : ""}</select></label></div>
+    <div class="azioni">${Object.entries(Esporta.FORMATI).map(([f, [n]]) => `<button class="tasto" type="button" data-e="${f}">${n}</button>`).join("")}</div>
+    <p class="piccolo" id="e-ris" role="status"></p></details>`;
+}
+function leghiEsporta() {
+  const det = $("#esporta"); if (!det) return;
+  det.addEventListener("toggle", () => { S.esportaAperto = det.open; });
+  det.querySelectorAll("[data-e]").forEach(b => b.onclick = () => {
+    const ris = $("#e-ris");
+    try {
+      const f = Esporta.crea(b.dataset.e, Esporta.modello(S.piano, { cosa: $("#e-cosa").value, chi: $("#e-chi").value }));
+      Esporta.scarica(f); ris.className = "piccolo ok"; ris.textContent = `Scaricato: ${f.nome}`;
+    } catch (e) { ris.className = "piccolo ko"; ris.textContent = "Esportazione non riuscita: " + e.message; }
+  });
 }
 
 /* ---------- Spesa ---------- */
@@ -151,7 +173,8 @@ function vSpesa() {
       const k = v.nome + "|" + v.unita, on = presi.has(k);
       return `<label class="voce ${on ? "preso" : ""} ${incasa(v) ? "casa" : ""}"><input type="checkbox" data-k="${esc(k)}" ${on ? "checked" : ""}><span class="n">${esc(v.nome)}</span><span class="q">${num(v.quantita)} ${esc(v.unita)}</span>${v.costo ? `<span class="e">${euro(v.costo)}</span>` : ""}</label>`;
     }).join("")}</section>`).join("")}
-    <div class="azioni"><button class="tasto" id="copia" type="button">Copia la lista</button><button class="tasto" type="button" onclick="print()">Stampa</button><button class="tasto" id="azzera" type="button">Togli le spunte</button></div><p class="mu piccolo" id="esito" role="status"></p>`);
+    <div class="azioni"><button class="tasto" id="copia" type="button">Copia la lista</button><button class="tasto" type="button" onclick="print()">Stampa</button><button class="tasto" id="azzera" type="button">Togli le spunte</button></div><p class="mu piccolo" id="esito" role="status"></p>${schedaEsporta("spesa")}`);
+  leghiEsporta();
   document.querySelectorAll("[data-s]").forEach(b => b.onclick = () => { S.scope = b.dataset.s; salva("scope", S.scope); disegna(); });
   document.querySelectorAll(".voce input").forEach(c => c.onchange = () => { c.checked ? presi.add(c.dataset.k) : presi.delete(c.dataset.k); salva(chiave, [...presi]); c.closest(".voce").classList.toggle("preso", c.checked); });
   $("#azzera").onclick = () => { salva(chiave, []); vSpesa(); };
