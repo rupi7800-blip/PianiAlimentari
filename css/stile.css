@@ -208,3 +208,5 @@ code{background:var(--sf2);border:1px solid var(--line);border-radius:6px;paddin
 .al-riga label{display:flex;align-items:center;gap:12px;flex:1;min-width:0;cursor:pointer}.al-riga input{width:22px;height:22px;accent-color:var(--ac);flex:0 0 auto}
 .al-riga .n{flex:1;min-width:0}.al-riga small{display:block;color:var(--mu)}.al-riga .q{color:var(--mu);white-space:nowrap;font-variant-numeric:tabular-nums}
 .al-riga.off .n{opacity:.55;text-decoration:line-through}.al-riga .tasto{padding:6px 12px}
+.esporta{margin-top:16px}.esporta summary{cursor:pointer;font-weight:600}.esporta[open] summary{margin-bottom:10px}
+@media print{.esporta{display:none}}
