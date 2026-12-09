@@ -2,7 +2,7 @@
    Strategia: prima la rete (così i piani sono sempre aggiornati), se manca la rete l'ultima copia salvata.
    Non tocca api.github.com (caricamenti, modifiche, eliminazioni) né le richieste che non sono GET.
    «VERSIONE» lo aggiorna tools/versione.py insieme ai numeri in index.html. */
-const VERSIONE = 9;
+const VERSIONE = 10;
 const CACHE = "piani-v" + VERSIONE;
 const BASE = ["./", "index.html", "css/stile.css", "js/app.js", "js/esporta.js", "manifest.webmanifest", "icone/icona-192.png", "icone/icona-512.png", "dati/config.json", "dati/index.json", "dati/famiglia.json", "dati/preferenze.json", "dati/alimenti.json"];
 

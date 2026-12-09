@@ -383,6 +383,10 @@ function vDispensa() {
     ${!haToken ? '<div class="avviso attenzione">Per salvare serve il token di GitHub: salvalo una volta nella scheda <a href="#/carica">Carica</a>.</div>' : ""}
     <p class="mu piccolo">Gli alimenti con la spunta si possono usare nei piani; il prezzo al kg serve per stimare la spesa. Le modifiche vanno su GitHub e finiscono nel pacchetto per l'IA. <b>${nUsa}</b> usabili su ${nomi.length}.</p>
     ${form}<p class="piccolo ok" id="a-msg" role="status">${esc(D.msg)}</p>
+    <details class="scheda esporta" id="a-esp" ${D.espAperto ? "open" : ""}><summary>Esporta gli alimenti</summary>
+      <label class="campo">Quali<select id="a-esp-quali"><option value="tutti">Tutti (${nomi.length})</option><option value="usabili">Solo quelli usabili nei piani (${nUsa})</option></select></label>
+      <div class="azioni">${Object.entries(Esporta.FORMATI).map(([f, [n]]) => `<button class="tasto" type="button" data-ea="${f}">${n}</button>`).join("")}</div>
+      <p class="piccolo" id="a-esp-ris" role="status"></p></details>
     <label class="campo"><input id="a-cerca" type="search" placeholder="Cerca un alimento…" value="${esc(D.cerca)}" aria-label="Cerca un alimento"></label>
     <div id="a-barra"></div><div id="a-elenco"></div>`);
   D.msg = "";
@@ -413,6 +417,14 @@ function vDispensa() {
     };
   };
   disegnaElenco(); barra();
+  $("#a-esp").addEventListener("toggle", () => { D.espAperto = $("#a-esp").open; });
+  document.querySelectorAll("[data-ea]").forEach(b => b.onclick = () => {
+    const ris = $("#a-esp-ris");
+    try {
+      const f = Esporta.crea(b.dataset.ea, Esporta.modelloAlimenti(S.alimenti, { quali: $("#a-esp-quali").value }));
+      Esporta.scarica(f); ris.className = "piccolo ok"; ris.textContent = `Scaricato: ${f.nome}${Object.keys(D.mod).length ? " (le modifiche non ancora salvate non sono incluse)" : ""}`;
+    } catch (e) { ris.className = "piccolo ko"; ris.textContent = "Esportazione non riuscita: " + e.message; }
+  });
   $("#a-cerca").oninput = e => { D.cerca = e.target.value; disegnaElenco(); };
   $("#a-nuovo").onclick = () => { D.form = "nuovo"; vDispensa(); $("#fa").scrollIntoView({ behavior: "smooth", block: "start" }); $("#a-nome").focus(); };
   if (!ed) return;
