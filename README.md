@@ -20,3 +20,6 @@ Il sito si può installare sul telefono come un'app e si consulta anche senza re
 
 File: `manifest.webmanifest` (nome, colori, icone), `sw.js` (uso senza rete: prima la rete, poi l'ultima copia salvata; non tocca le chiamate a GitHub), `icone/` (si rifanno con `python3 tools/icone.py`).
 `python3 tools/versione.py` aggiorna anche la versione della copia salvata in `sw.js`.
+
+## Alimenti, prezzi e Dispensa
+Nella scheda **Dispensa** si vedono tutti gli alimenti di `dati/alimenti.json`: si possono **aggiungere** (nome, prezzo al kg, reparto, valori per 100 g, allergeni, gruppo), **modificare** (anche il prezzo) e **attivare o disattivare** con la spunta «usabile nei piani». Le modifiche si salvano su GitHub dal sito (serve il token della scheda Carica). Gli alimenti disattivati non finiscono nel pacchetto per l'IA e fanno rifiutare i piani che li usano.

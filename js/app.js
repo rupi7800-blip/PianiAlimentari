@@ -21,7 +21,7 @@ const ICONE = {
 const SEZIONI = [["piano", "Piano"], ["spesa", "Spesa"], ["famiglia", "Famiglia"], ["dispensa", "Dispensa"], ["regole", "Regole"], ["archivio", "Archivio"], ["carica", "Carica"]];
 const PASTI = ["colazione", "spuntino", "pranzo", "merenda", "cena"];
 const CFG = { repo: null, ramo: "main" };
-const S = { famiglia: { persone: [] }, pref: pulisciPref({}), editaPref: false, edita: null, indice: null, piano: null, persona: null, giorno: 0, modo: leggi("modo", "giorno"), scope: leggi("scope", "persona") };
+const S = { alimenti: {}, dispensa: { cerca: "", form: null, mod: {}, msg: "" }, famiglia: { persone: [] }, pref: pulisciPref({}), editaPref: false, edita: null, indice: null, piano: null, persona: null, giorno: 0, modo: leggi("modo", "giorno"), scope: leggi("scope", "persona") };
 
 /* ---------- caricamento ---------- */
 async function json(url) {
@@ -41,7 +41,7 @@ async function avvia() {
   try { Object.assign(CFG, await json("dati/config.json")); } catch {}
   try { S.famiglia = { persone: pulisciFamiglia((await json("dati/famiglia.json")).persone) }; } catch {}
   try { S.pref = pulisciPref(await json("dati/preferenze.json")); } catch {}
-  try { const a = (await json("dati/alimenti.json")).alimenti || {}; S.opzFreq = [...new Set([...Object.values(a).flatMap(v => v.tag || []), ...Object.keys(a)])].sort((x, y) => x.localeCompare(y, "it")); } catch {}
+  try { S.alimenti = (await json("dati/alimenti.json")).alimenti || {}; aggiornaOpzFreq(); } catch {}
   try { S.indice = await json("dati/index.json"); }
   catch (e) { S.indice = { piani: [] }; S.msg = `<div class="vuoto"><h3>Non riesco a leggere i piani</h3><p>${esc(e.message)}</p><p class="piccolo">Se apri il file direttamente dal computer, usa l'indirizzo online del sito.</p></div>`; return disegna(); }
   const lista = S.indice.piani;
@@ -79,7 +79,7 @@ function disegna() {
   if (!S.piano) {  // nessun piano: la scheda Carica funziona lo stesso
     document.querySelectorAll("#menu a").forEach(a => a.dataset.id === sez ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"));
     $("#scelta-persona").hidden = true; $("#avviso-esempio").hidden = true;
-    const v = { carica: vCarica, famiglia: vFamiglia, archivio: vArchivio, regole: vRegole }[sez];
+    const v = { carica: vCarica, famiglia: vFamiglia, archivio: vArchivio, regole: vRegole, dispensa: vDispensa }[sez];
     return v ? v() : mostra(S.msg || '<p class="caricamento">Carico i piani…</p>');
   }
   document.querySelectorAll("#menu a").forEach(a => a.dataset.id === sez ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"));
@@ -287,11 +287,133 @@ function vFamiglia() {
 }
 
 /* ---------- Dispensa ---------- */
+/* ---------- Dispensa: alimenti, prezzi al kg e quali usare nei piani (dati/alimenti.json) ---------- */
+const REPARTI = ["Frutta e verdura", "Carne e pesce", "Latticini e uova", "Dispensa", "Panetteria", "Surgelati"];
+const CATEGORIE = ["vegetale", "cereali", "legumi", "carne", "pesce", "latticini", "uova", "animale", "altro"];
+const ALLERGENI = ["glutine", "lattosio", "uova", "frutta a guscio", "pesce", "crostacei", "soia", "arachidi"];
+const usabile = v => v && v.usabile !== false;
+const virgola = n => String(n).replace(".", ",");
+const leggiNum = s => { s = String(s ?? "").trim().replace(",", "."); return s !== "" && /^\d+(\.\d+)?$/.test(s) ? +s : NaN; };
+function aggiornaOpzFreq() {
+  const a = Object.entries(S.alimenti).filter(([, v]) => usabile(v));
+  S.opzFreq = [...new Set([...a.flatMap(([, v]) => v.tag || []), ...a.map(([k]) => k)])].sort((x, y) => x.localeCompare(y, "it"));
+}
+/* Applica la modifica alla versione di GitHub (non a quella vista sul telefono): cambia(alimenti) cambia l'oggetto o lancia un errore */
+async function modificaAlimenti(cambia, messaggio) {
+  const via = "dati/alimenti.json", ramo = CFG.ramo;
+  if (!leggi("gh_token", "") || !CFG.repo) return { ok: false, testo: "Per salvare serve il token di GitHub: salvalo nella scheda Carica." };
+  const cur = await gh("GET", `contents/${via}?ref=${ramo}`);
+  if (cur.stato === 401) return { ok: false, testo: "Token non valido o scaduto." };
+  if (cur.stato !== 200) return { ok: false, testo: `Non riesco a leggere gli alimenti su GitHub (${cur.stato}).` };
+  let file; try { file = JSON.parse(unb64(cur.dati.content)); } catch { return { ok: false, testo: "Il file degli alimenti su GitHub non è leggibile." }; }
+  if (!file || typeof file !== "object" || !file.alimenti || typeof file.alimenti !== "object") return { ok: false, testo: "Il file degli alimenti su GitHub non è nel formato atteso." };
+  try { cambia(file.alimenti); } catch (e) { return { ok: false, testo: e.message }; }
+  const r = await gh("PUT", `contents/${via}`, { message: messaggio, content: b64(JSON.stringify(file, null, 1) + "\n"), branch: ramo, sha: cur.dati.sha });
+  if (r.stato === 200 || r.stato === 201) return { ok: true, alimenti: file.alimenti };
+  if (r.stato === 403 || r.stato === 404) return { ok: false, testo: "Il token non può scrivere in questo repository (serve «Contents: Read and write»)." };
+  if (r.stato === 409 || r.stato === 422) return { ok: false, testo: "Nel frattempo il file è cambiato: riprova." };
+  return { ok: false, testo: `GitHub ha risposto ${r.stato}: ${r.dati?.message || "errore"}` };
+}
+const trovaNome = (alim, nome, tranne = "") => Object.entries(alim).find(([k, v]) => k !== tranne && [k, ...(v.alias || [])].some(x => nrm(x) === nrm(nome)));
+function leggiFormAlimento(nuovo, nomeOrig) {
+  const err = [], nome = $("#a-nome").value.trim().toLowerCase().replace(/\s+/g, " ");
+  if (!nome) err.push("Scrivi il nome dell'alimento."); else if (nome.length > 60) err.push("Il nome è troppo lungo.");
+  const euro_kg = leggiNum($("#a-prezzo").value), kcal = leggiNum($("#a-kcal").value), p = leggiNum($("#a-p").value), c = leggiNum($("#a-c").value), g = leggiNum($("#a-g").value), pz = $("#a-pz").value.trim() ? leggiNum($("#a-pz").value) : null;
+  if (!(euro_kg >= 0 && euro_kg <= 500)) err.push("Il prezzo al kg è un numero da 0 a 500 (per i liquidi, al litro).");
+  if (!(kcal >= 0 && kcal <= 900)) err.push("Le kcal per 100 g vanno da 0 a 900.");
+  if (![p, c, g].every(x => x >= 0 && x <= 100)) err.push("Proteine, carboidrati e grassi per 100 g vanno da 0 a 100.");
+  else if (p + c + g > 101) err.push("Proteine, carboidrati e grassi insieme non possono superare 100 g su 100 g.");
+  if (pz !== null && !(pz > 0 && pz <= 5000)) err.push("Il peso di un pezzo è in grammi (da 1 a 5000), oppure lascialo vuoto.");
+  const alias = elenco($("#a-alias").value).map(x => x.toLowerCase()), tag = elenco($("#a-tag").value).map(x => x.toLowerCase());
+  const voce = { kcal, p, c, g, euro_kg, reparto: $("#a-rep").value, categoria: $("#a-cat").value };
+  const contiene = [...document.querySelectorAll("#a-all input:checked")].map(x => x.value);
+  if (contiene.length) voce.contiene = contiene; if (tag.length) voce.tag = tag; if (alias.length) voce.alias = alias; if (pz) voce.peso_pz = pz;
+  if (!$("#a-usa").checked) voce.usabile = false;
+  return { err, nome, voce, alias };
+}
+const CAMPI_FORM = ["contiene", "tag", "alias", "peso_pz", "usabile"];  // campi che il modulo gestisce da solo: si tolgono prima di rimettere quelli nuovi
 function vDispensa() {
-  const p = S.piano, pr = p.preferenze || {};
+  const p = S.piano || {}, pr = p.preferenze || {}, D = S.dispensa, haToken = !!leggi("gh_token", ""), ed = D.form;
   const lista = (t, a, cl = "") => `<article class="scheda"><h3>${t}</h3>${a?.length ? `<div class="chips">${a.map(x => `<span class="chip ${cl}">${esc(x)}</span>`).join("")}</div>` : `<p class="mu">Niente da mostrare.</p>`}</article>`;
+  const nomi = Object.keys(S.alimenti), nUsa = nomi.filter(k => usabile(S.alimenti[k])).length;
+  const v0 = ed && ed !== "nuovo" ? S.alimenti[ed] : null, vv = v0 || {};
+  const opz = (a, sel) => a.map(x => `<option ${x === sel ? "selected" : ""}>${esc(x)}</option>`).join("");
+  const form = !ed ? "" : `<form class="scheda" id="fa" style="border-color:var(--ac);border-width:2px" novalidate><h3>${v0 ? "Modifica " + esc(ed) : "Nuovo alimento"}</h3>
+    <label class="campo">Nome<input id="a-nome" value="${esc(v0 ? ed : "")}" ${v0 ? "readonly" : ""} placeholder="es. petto di tacchino" maxlength="60"></label>
+    <div class="griglia-campi"><label class="campo">Prezzo al kg (€)<input id="a-prezzo" inputmode="decimal" value="${esc(vv.euro_kg != null ? virgola(vv.euro_kg) : "")}" placeholder="es. 9,50"></label>
+      <label class="campo">Reparto<select id="a-rep">${opz([...new Set([...REPARTI, vv.reparto].filter(Boolean))], vv.reparto || "Dispensa")}</select></label></div>
+    <p class="mu piccolo" style="margin:0 0 4px">Valori nutrizionali per 100 g (dall'etichetta): servono per calcolare le calorie dei piani.</p>
+    <div class="griglia-campi"><label class="campo">kcal<input id="a-kcal" inputmode="decimal" value="${esc(vv.kcal != null ? virgola(vv.kcal) : "")}"></label><label class="campo">Proteine (g)<input id="a-p" inputmode="decimal" value="${esc(vv.p != null ? virgola(vv.p) : "")}"></label>
+      <label class="campo">Carboidrati (g)<input id="a-c" inputmode="decimal" value="${esc(vv.c != null ? virgola(vv.c) : "")}"></label><label class="campo">Grassi (g)<input id="a-g" inputmode="decimal" value="${esc(vv.g != null ? virgola(vv.g) : "")}"></label></div>
+    <div class="griglia-campi"><label class="campo">Categoria<select id="a-cat">${opz([...new Set([...CATEGORIE, vv.categoria].filter(Boolean))], vv.categoria || "altro")}</select></label>
+      <label class="campo">Peso di un pezzo (g, facoltativo)<input id="a-pz" inputmode="decimal" value="${esc(vv.peso_pz != null ? virgola(vv.peso_pz) : "")}" placeholder="per usarlo a pezzi"></label></div>
+    <p class="mu piccolo" style="margin:0 0 4px">Contiene (allergeni)</p><div class="chips" id="a-all">${[...new Set([...ALLERGENI, ...(vv.contiene || [])])].map(x => `<label class="chip neutro" style="cursor:pointer"><input type="checkbox" value="${esc(x)}" ${(vv.contiene || []).includes(x) ? "checked" : ""}> ${esc(x)}</label>`).join("")}</div>
+    <label class="campo">Gruppo per le frequenze (separati da virgola, facoltativo)<input id="a-tag" list="dl-fre" value="${esc((vv.tag || []).join(", "))}" placeholder="es. pesce, legumi, carne bianca"></label>
+    <datalist id="dl-fre">${(S.opzFreq || []).map(x => `<option value="${esc(x)}">`).join("")}</datalist>
+    <label class="campo">Altri nomi (facoltativo)<input id="a-alias" value="${esc((vv.alias || []).join(", "))}" placeholder="es. tacchino"></label>
+    <div class="chips"><label class="chip neutro" style="cursor:pointer"><input type="checkbox" id="a-usa" ${usabile(vv) ? "checked" : ""}> usabile nei piani</label></div>
+    <p class="av-err" id="a-err" role="alert"></p>
+    <div class="azioni"><button class="tasto pieno" type="submit" id="a-salva">Salva su GitHub</button><button class="tasto" type="button" id="a-annulla">Annulla</button>${v0 && v0.personale ? '<button class="tasto" type="button" id="a-elimina">Elimina</button>' : ""}</div></form>`;
   mostra(`<div class="intest"><h2>Dispensa e stagione</h2><span class="mu" style="text-transform:capitalize">${esc(p.stagione || "")}${p.zona ? " · " + esc(p.zona) : ""}</span></div>
-    <div class="griglia">${lista("Di stagione adesso", p.di_stagione)}${lista("Già in casa", pr.in_casa, "neutro")}</div>`);
+    <div class="griglia">${lista("Di stagione adesso", p.di_stagione)}${lista("Già in casa", pr.in_casa, "neutro")}</div>
+    <div class="intest" style="margin-top:28px"><h2>Alimenti</h2><div class="azioni" style="margin:0"><button class="tasto pieno" type="button" id="a-nuovo" ${ed ? "disabled" : ""}>Aggiungi</button></div></div>
+    ${!haToken ? '<div class="avviso attenzione">Per salvare serve il token di GitHub: salvalo una volta nella scheda <a href="#/carica">Carica</a>.</div>' : ""}
+    <p class="mu piccolo">Gli alimenti con la spunta si possono usare nei piani; il prezzo al kg serve per stimare la spesa. Le modifiche vanno su GitHub e finiscono nel pacchetto per l'IA. <b>${nUsa}</b> usabili su ${nomi.length}.</p>
+    ${form}<p class="piccolo ok" id="a-msg" role="status">${esc(D.msg)}</p>
+    <label class="campo"><input id="a-cerca" type="search" placeholder="Cerca un alimento…" value="${esc(D.cerca)}" aria-label="Cerca un alimento"></label>
+    <div id="a-barra"></div><div id="a-elenco"></div>`);
+  D.msg = "";
+  const disegnaElenco = () => {
+    const q = nrm($("#a-cerca").value), rep = {};
+    nomi.filter(k => !q || [k, ...(S.alimenti[k].alias || []), ...(S.alimenti[k].tag || [])].some(x => nrm(x).includes(q))).forEach(k => (rep[S.alimenti[k].reparto || "Altro"] ||= []).push(k));
+    const prima = Object.keys(D.mod).length, attiva = k => k in D.mod ? D.mod[k] : usabile(S.alimenti[k]);
+    $("#a-elenco").innerHTML = Object.keys(rep).sort().map(r => `<section class="reparto"><h3>${esc(r)} <small>${rep[r].length}</small></h3>${rep[r].sort((a, b) => a.localeCompare(b, "it")).map(k => {
+      const v = S.alimenti[k], on = attiva(k);
+      return `<div class="al-riga ${on ? "" : "off"}"><label><input type="checkbox" data-u="${esc(k)}" ${on ? "checked" : ""} aria-label="Usabile nei piani: ${esc(k)}"><span class="n">${esc(k)}${v.personale ? ' <span class="etic t">tuo</span>' : ""}<small>${v.kcal != null ? num(v.kcal) + " kcal/100 g" : "valori mancanti"}</small></span></label><span class="q">${v.euro_kg != null ? euro(v.euro_kg) + "/kg" : "—"}</span><button class="tasto" type="button" data-m="${esc(k)}" ${ed ? "disabled" : ""}>Modifica</button></div>`;
+    }).join("")}</section>`).join("") || '<p class="mu">Nessun alimento trovato.</p>';
+    $("#a-elenco").querySelectorAll("[data-u]").forEach(c => c.onchange = () => {
+      const k = c.dataset.u, orig = usabile(S.alimenti[k]); if (c.checked === orig) delete D.mod[k]; else D.mod[k] = c.checked;
+      c.closest(".al-riga").classList.toggle("off", !c.checked); barra();
+    });
+    $("#a-elenco").querySelectorAll("[data-m]").forEach(b => b.onclick = () => { D.form = b.dataset.m; vDispensa(); $("#fa").scrollIntoView({ behavior: "smooth", block: "start" }); });
+  };
+  const barra = () => {
+    const n = Object.keys(D.mod).length;
+    $("#a-barra").innerHTML = n ? `<div class="scheda" style="border-color:var(--ac);display:flex;gap:10px;align-items:center;flex-wrap:wrap"><b style="flex:1">${n} ${n === 1 ? "modifica non salvata" : "modifiche non salvate"}</b><button class="tasto pieno" type="button" id="a-salva-u">Salva su GitHub</button><button class="tasto" type="button" id="a-annulla-u">Annulla</button></div>` : "";
+    if (!n) return;
+    $("#a-annulla-u").onclick = () => { D.mod = {}; vDispensa(); };
+    $("#a-salva-u").onclick = async () => {
+      const btn = $("#a-salva-u"); btn.disabled = true; btn.textContent = "Salvo…"; const scelte = { ...D.mod };
+      let r; try { r = await modificaAlimenti(al => { for (const [k, on] of Object.entries(scelte)) { if (!al[k]) continue; if (on) delete al[k].usabile; else al[k].usabile = false; } }, "Dispensa: aggiorna gli alimenti usabili nei piani"); } catch (e) { r = { ok: false, testo: "Errore di rete: " + e.message }; }
+      if (!r.ok) { btn.disabled = false; btn.textContent = "Salva su GitHub"; $("#a-msg").className = "piccolo ko"; $("#a-msg").textContent = r.testo; return; }
+      S.alimenti = r.alimenti; aggiornaOpzFreq(); D.mod = {}; D.msg = "Salvato su GitHub. Il sito online si aggiorna entro un minuto."; vDispensa();
+    };
+  };
+  disegnaElenco(); barra();
+  $("#a-cerca").oninput = e => { D.cerca = e.target.value; disegnaElenco(); };
+  $("#a-nuovo").onclick = () => { D.form = "nuovo"; vDispensa(); $("#fa").scrollIntoView({ behavior: "smooth", block: "start" }); $("#a-nome").focus(); };
+  if (!ed) return;
+  $("#a-annulla").onclick = () => { D.form = null; vDispensa(); };
+  if ($("#a-elimina")) $("#a-elimina").onclick = async () => {
+    if (!confirm(`Eliminare «${ed}» dagli alimenti? I piani già pubblicati non cambiano, ma i nuovi non potranno più usarlo.`)) return;
+    let r; try { r = await modificaAlimenti(al => { if (!al[ed]?.personale) throw new Error("Si possono eliminare solo gli alimenti aggiunti da te: gli altri si disattivano con la spunta."); delete al[ed]; }, `Dispensa: elimina ${ed}`); } catch (e) { r = { ok: false, testo: "Errore di rete: " + e.message }; }
+    if (!r.ok) return ($("#a-err").textContent = r.testo);
+    S.alimenti = r.alimenti; aggiornaOpzFreq(); delete D.mod[ed]; D.form = null; D.msg = `«${ed}» eliminato.`; vDispensa();
+  };
+  $("#fa").addEventListener("submit", async ev => {
+    ev.preventDefault(); const x = leggiFormAlimento(!v0, ed); if (x.err.length) return ($("#a-err").textContent = x.err.join(" "));
+    const btn = $("#a-salva"); btn.disabled = true; $("#a-err").textContent = "Salvo su GitHub…";
+    let r; try {
+      r = await modificaAlimenti(al => {  // controlli sulla versione di GitHub, non su quella vista
+        const dup = trovaNome(al, x.nome, v0 ? ed : ""); if (dup) throw new Error(`«${x.nome}» c'è già (${dup[0]}).`);
+        for (const a of x.alias) { const d = trovaNome(al, a, v0 ? ed : ""); if (d) throw new Error(`L'altro nome «${a}» è già di «${d[0]}».`); }
+        if (v0) { if (!al[ed]) throw new Error("L'alimento non esiste più su GitHub: ricarica la pagina."); const resto = Object.fromEntries(Object.entries(al[ed]).filter(([k]) => !CAMPI_FORM.includes(k))); al[ed] = { ...resto, ...x.voce }; }
+        else al[x.nome] = { ...x.voce, personale: true };
+      }, v0 ? `Dispensa: aggiorna ${ed}` : `Dispensa: aggiungi ${x.nome}`);
+    } catch (e) { r = { ok: false, testo: "Errore di rete: " + e.message }; }
+    if (!r.ok) { btn.disabled = false; return ($("#a-err").textContent = r.testo); }
+    S.alimenti = r.alimenti; aggiornaOpzFreq(); delete D.mod[v0 ? ed : x.nome]; D.form = null; D.msg = `«${v0 ? ed : x.nome}» salvato su GitHub. Il sito online si aggiorna entro un minuto.`; vDispensa();
+  });
 }
 
 /* ---------- Preferenze (dati/preferenze.json, modificabili dal sito) ---------- */
@@ -447,7 +569,8 @@ function prossimoLunedi() { const d = new Date(); d.setDate(d.getDate() + ((8 - 
 const leggiTesto = async u => { try { const r = await fetch(u, { cache: "no-cache" }); return r.ok ? await r.text() : null; } catch { return null; } };
 async function costruisciPacchetto(o) {
   const [esempio, alimTxt] = await Promise.all(["docs/esempio-grezzo.json", "dati/alimenti.json"].map(leggiTesto));
-  const alim = alimTxt ? JSON.parse(alimTxt).alimenti : {};
+  let tutti = S.alimenti; if (!Object.keys(tutti).length && alimTxt) { try { tutti = JSON.parse(alimTxt).alimenti || {}; } catch {} }
+  const alim = Object.fromEntries(Object.entries(tutti).filter(([, v]) => usabile(v)).map(([k, v]) => { const { usabile: _u, personale: _p, ...resto } = v; return [k, resto]; }));  // solo quelli attivi nella Dispensa
   const dal = new Date(o.dal + "T12:00"), al = new Date(dal); al.setDate(al.getDate() + o.giorni - 1);
   const stag = stagioneDi(dal);
   const persone = S.famiglia.persone.filter(x => o.persone.includes(x.id)).map(x => ({ ...x, kcal_consigliate: x.obiettivi?.kcal || fabbisogno(x.profilo) }));
@@ -461,7 +584,7 @@ async function costruisciPacchetto(o) {
     persone, preferenze: S.pref,
     di_stagione: Object.entries(alim).filter(([, v]) => (v.stagione || []).includes(stag)).map(([n]) => n),
     piani_recenti_da_non_ripetere: recenti,
-    ...(o.alimenti && alimTxt ? { alimenti_disponibili: alim } : {})
+    ...(o.alimenti && Object.keys(alim).length ? { alimenti_disponibili: alim } : {})
   };
   const conAlimenti = !!dati.alimenti_disponibili;
   const md = `# Pacchetto dati per creare un piano alimentare

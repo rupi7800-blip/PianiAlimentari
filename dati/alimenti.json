@@ -1,5 +1,5 @@
 {
- "_nota": "Valori per 100 g (kcal, p=proteine, c=carboidrati, g=grassi). euro_kg = prezzo medio indicativo al chilo o al litro: aggiornalo con i tuoi prezzi. unita ml: densita in g/ml. peso_pz: grammi di un pezzo. Per aggiungere un alimento copia una riga.",
+ "_nota": "Valori per 100 g (kcal, p=proteine, c=carboidrati, g=grassi). euro_kg = prezzo medio indicativo al chilo o al litro: aggiornalo con i tuoi prezzi. unita ml: densita in g/ml. peso_pz: grammi di un pezzo. Si gestiscono dalla scheda Dispensa del sito (aggiungere alimenti, prezzo al kg, spunta «usabile nei piani»); a mano: copia una riga. usabile: false = non utilizzabile nei piani; personale: true = aggiunto dal sito.",
  "alimenti": {
   "pasta integrale": {
    "kcal": 350,

@@ -6,7 +6,7 @@ Il modello (Claude, Gemini o altro) scrive **solo le scelte**: piatti, ingredien
 **Non scrive** calorie, macro, costi, tag, reparti, lista della spesa, avvisi: li calcola `tools/calcola.py`
 dalla tabella `dati/alimenti.json`.
 
-- Gli ingredienti devono avere il nome **esatto** di un alimento di `dati/alimenti.json` (o un suo alias).
+- Gli ingredienti devono avere il nome **esatto** di un alimento di `dati/alimenti.json` (o un suo alias). Un alimento con `"usabile": false` (spunta tolta nella scheda **Dispensa** del sito) fa rifiutare il piano.
   Se manca un alimento, si aggiunge alla tabella (copia una riga, con valori per 100 g).
 - Unità: `g`, `ml`, oppure `pz` (solo per alimenti con `peso_pz`, come le uova).
 - Se manca `obiettivi.kcal`, si calcola dal `profilo` (sesso, eta, peso_kg, altezza_cm, attivita, obiettivo).

@@ -204,3 +204,7 @@ code{background:var(--sf2);border:1px solid var(--line);border-radius:6px;paddin
 .riga-freq{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin:6px 0}
 .riga-freq .f-k{flex:1 1 140px;min-width:0}.riga-freq .f-n,.riga-freq .f-n2{width:64px}.riga-freq .f-x{padding:6px 10px}
 .riga-freq .f-k{flex:1 1 100%;width:auto}.riga-freq .f-m{flex:1 1 auto;width:auto;min-width:0}.riga-freq .f-n,.riga-freq .f-n2{flex:0 0 64px;width:64px}.riga-freq .f-x{flex:0 0 auto;width:auto}
+.al-riga{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--line)}
+.al-riga label{display:flex;align-items:center;gap:12px;flex:1;min-width:0;cursor:pointer}.al-riga input{width:22px;height:22px;accent-color:var(--ac);flex:0 0 auto}
+.al-riga .n{flex:1;min-width:0}.al-riga small{display:block;color:var(--mu)}.al-riga .q{color:var(--mu);white-space:nowrap;font-variant-numeric:tabular-nums}
+.al-riga.off .n{opacity:.55;text-decoration:line-through}.al-riga .tasto{padding:6px 12px}
