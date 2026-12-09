@@ -487,13 +487,13 @@
    "p": 19,
    "c": 0,
    "g": 14,
-   "euro_kg": 10,
+   "euro_kg": 14.9,
    "reparto": "Carne e pesce",
    "categoria": "pesce",
-   "tag": [
+   "contiene": [
     "pesce"
    ],
-   "contiene": [
+   "tag": [
     "pesce"
    ]
   },
