@@ -547,14 +547,14 @@
    "p": 18,
    "c": 1,
    "g": 1,
-   "euro_kg": 18,
+   "euro_kg": 24.9,
    "reparto": "Carne e pesce",
    "categoria": "pesce",
-   "tag": [
-    "pesce"
-   ],
    "contiene": [
     "crostacei"
+   ],
+   "tag": [
+    "pesce"
    ]
   },
   "uova": {
