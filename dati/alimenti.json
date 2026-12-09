@@ -1403,6 +1403,16 @@
     "glutine"
    ],
    "tag": []
+  },
+  "seppioline": {
+   "kcal": 87,
+   "p": 2.8,
+   "c": 0.4,
+   "g": 0.8,
+   "euro_kg": 19.9,
+   "reparto": "Dispensa",
+   "categoria": "pesce",
+   "personale": true
   }
  }
 }
