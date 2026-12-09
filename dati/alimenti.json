@@ -69,7 +69,7 @@
    "p": 15,
    "c": 64,
    "g": 2.5,
-   "euro_kg": 4.0,
+   "euro_kg": 4,
    "reparto": "Dispensa",
    "categoria": "cereali",
    "contiene": [
@@ -93,7 +93,7 @@
    "p": 12,
    "c": 73,
    "g": 1.5,
-   "euro_kg": 3.0,
+   "euro_kg": 3,
    "reparto": "Dispensa",
    "categoria": "cereali",
    "contiene": [
@@ -105,7 +105,7 @@
    "p": 14,
    "c": 64,
    "g": 6,
-   "euro_kg": 7.0,
+   "euro_kg": 7,
    "reparto": "Dispensa",
    "categoria": "cereali"
   },
@@ -114,7 +114,7 @@
    "p": 8,
    "c": 76,
    "g": 1.2,
-   "euro_kg": 2.0,
+   "euro_kg": 2,
    "reparto": "Dispensa",
    "categoria": "cereali"
   },
@@ -123,7 +123,7 @@
    "p": 9,
    "c": 45,
    "g": 3,
-   "euro_kg": 4.0,
+   "euro_kg": 4,
    "reparto": "Panetteria",
    "categoria": "cereali",
    "contiene": [
@@ -159,7 +159,7 @@
    "p": 8,
    "c": 82,
    "g": 1,
-   "euro_kg": 6.0,
+   "euro_kg": 6,
    "reparto": "Dispensa",
    "categoria": "cereali"
   },
@@ -214,7 +214,7 @@
    "p": 23,
    "c": 52,
    "g": 1.5,
-   "euro_kg": 4.0,
+   "euro_kg": 4,
    "reparto": "Dispensa",
    "categoria": "legumi",
    "tag": [
@@ -262,7 +262,7 @@
    "p": 5,
    "c": 12,
    "g": 0.4,
-   "euro_kg": 3.0,
+   "euro_kg": 3,
    "reparto": "Surgelati",
    "categoria": "legumi",
    "tag": [
@@ -274,7 +274,7 @@
    "p": 12,
    "c": 2,
    "g": 7,
-   "euro_kg": 9.0,
+   "euro_kg": 9,
    "reparto": "Latticini e uova",
    "categoria": "legumi",
    "tag": [
@@ -289,7 +289,7 @@
    "p": 8,
    "c": 14,
    "g": 18,
-   "euro_kg": 9.0,
+   "euro_kg": 9,
    "reparto": "Latticini e uova",
    "categoria": "legumi",
    "tag": [
@@ -313,7 +313,7 @@
    "p": 24,
    "c": 0,
    "g": 1,
-   "euro_kg": 10.0,
+   "euro_kg": 10,
    "reparto": "Carne e pesce",
    "categoria": "carne",
    "tag": [
@@ -325,7 +325,7 @@
    "p": 22,
    "c": 0,
    "g": 4,
-   "euro_kg": 16.0,
+   "euro_kg": 16,
    "reparto": "Carne e pesce",
    "categoria": "carne",
    "tag": [
@@ -337,7 +337,7 @@
    "p": 21,
    "c": 0,
    "g": 6,
-   "euro_kg": 12.0,
+   "euro_kg": 12,
    "reparto": "Carne e pesce",
    "categoria": "carne",
    "tag": [
@@ -349,7 +349,7 @@
    "p": 21,
    "c": 0,
    "g": 3,
-   "euro_kg": 20.0,
+   "euro_kg": 20,
    "reparto": "Carne e pesce",
    "categoria": "carne",
    "tag": [
@@ -361,7 +361,7 @@
    "p": 21,
    "c": 0,
    "g": 7,
-   "euro_kg": 9.0,
+   "euro_kg": 9,
    "reparto": "Carne e pesce",
    "categoria": "carne",
    "tag": [
@@ -373,7 +373,7 @@
    "p": 20,
    "c": 1,
    "g": 7,
-   "euro_kg": 16.0,
+   "euro_kg": 16,
    "reparto": "Carne e pesce",
    "categoria": "carne",
    "tag": [
@@ -385,7 +385,7 @@
    "p": 32,
    "c": 0,
    "g": 2,
-   "euro_kg": 32.0,
+   "euro_kg": 32,
    "reparto": "Carne e pesce",
    "categoria": "carne",
    "tag": [
@@ -397,13 +397,13 @@
    "p": 18,
    "c": 0,
    "g": 0.7,
-   "euro_kg": 14.0,
+   "euro_kg": 22.9,
    "reparto": "Carne e pesce",
    "categoria": "pesce",
-   "tag": [
+   "contiene": [
     "pesce"
    ],
-   "contiene": [
+   "tag": [
     "pesce"
    ]
   },
@@ -412,7 +412,7 @@
    "p": 20,
    "c": 0,
    "g": 13,
-   "euro_kg": 19.0,
+   "euro_kg": 19,
    "reparto": "Carne e pesce",
    "categoria": "pesce",
    "tag": [
@@ -427,7 +427,7 @@
    "p": 25,
    "c": 0,
    "g": 1,
-   "euro_kg": 14.0,
+   "euro_kg": 14,
    "reparto": "Carne e pesce",
    "categoria": "pesce",
    "tag": [
@@ -442,7 +442,7 @@
    "p": 23,
    "c": 0,
    "g": 5,
-   "euro_kg": 28.0,
+   "euro_kg": 28,
    "reparto": "Carne e pesce",
    "categoria": "pesce",
    "tag": [
@@ -457,7 +457,7 @@
    "p": 19,
    "c": 0,
    "g": 2.5,
-   "euro_kg": 14.0,
+   "euro_kg": 14,
    "reparto": "Carne e pesce",
    "categoria": "pesce",
    "tag": [
@@ -472,7 +472,7 @@
    "p": 18,
    "c": 0,
    "g": 2.5,
-   "euro_kg": 15.0,
+   "euro_kg": 15,
    "reparto": "Carne e pesce",
    "categoria": "pesce",
    "tag": [
@@ -487,7 +487,7 @@
    "p": 19,
    "c": 0,
    "g": 14,
-   "euro_kg": 10.0,
+   "euro_kg": 10,
    "reparto": "Carne e pesce",
    "categoria": "pesce",
    "tag": [
@@ -502,7 +502,7 @@
    "p": 21,
    "c": 0,
    "g": 5,
-   "euro_kg": 8.0,
+   "euro_kg": 8,
    "reparto": "Carne e pesce",
    "categoria": "pesce",
    "tag": [
@@ -517,7 +517,7 @@
    "p": 20,
    "c": 0,
    "g": 4,
-   "euro_kg": 11.0,
+   "euro_kg": 11,
    "reparto": "Carne e pesce",
    "categoria": "pesce",
    "tag": [
@@ -532,7 +532,7 @@
    "p": 17,
    "c": 0,
    "g": 1.5,
-   "euro_kg": 13.0,
+   "euro_kg": 13,
    "reparto": "Carne e pesce",
    "categoria": "pesce",
    "tag": [
@@ -547,7 +547,7 @@
    "p": 18,
    "c": 1,
    "g": 1,
-   "euro_kg": 18.0,
+   "euro_kg": 18,
    "reparto": "Carne e pesce",
    "categoria": "pesce",
    "tag": [
@@ -562,7 +562,7 @@
    "p": 12.6,
    "c": 0.7,
    "g": 9.5,
-   "euro_kg": 5.0,
+   "euro_kg": 5,
    "reparto": "Latticini e uova",
    "categoria": "uova",
    "tag": [
@@ -581,7 +581,7 @@
    "p": 11,
    "c": 0.7,
    "g": 0.2,
-   "euro_kg": 6.0,
+   "euro_kg": 6,
    "reparto": "Latticini e uova",
    "categoria": "uova",
    "tag": [
@@ -660,7 +660,7 @@
    "p": 4,
    "c": 5,
    "g": 2,
-   "euro_kg": 3.0,
+   "euro_kg": 3,
    "reparto": "Latticini e uova",
    "categoria": "latticini",
    "contiene": [
@@ -672,7 +672,7 @@
    "p": 9,
    "c": 3.5,
    "g": 10.9,
-   "euro_kg": 7.0,
+   "euro_kg": 7,
    "reparto": "Latticini e uova",
    "categoria": "latticini",
    "contiene": [
@@ -684,7 +684,7 @@
    "p": 18,
    "c": 1,
    "g": 19,
-   "euro_kg": 9.0,
+   "euro_kg": 9,
    "reparto": "Latticini e uova",
    "categoria": "latticini",
    "contiene": [
@@ -696,7 +696,7 @@
    "p": 33,
    "c": 0,
    "g": 28,
-   "euro_kg": 20.0,
+   "euro_kg": 20,
    "reparto": "Latticini e uova",
    "categoria": "latticini",
    "alias": [
@@ -708,7 +708,7 @@
    "p": 27,
    "c": 0,
    "g": 31,
-   "euro_kg": 17.0,
+   "euro_kg": 17,
    "reparto": "Latticini e uova",
    "categoria": "latticini",
    "contiene": [
@@ -720,7 +720,7 @@
    "p": 12,
    "c": 3,
    "g": 4,
-   "euro_kg": 8.0,
+   "euro_kg": 8,
    "reparto": "Latticini e uova",
    "categoria": "latticini",
    "contiene": [
@@ -732,7 +732,7 @@
    "p": 0.8,
    "c": 0.1,
    "g": 83,
-   "euro_kg": 9.0,
+   "euro_kg": 9,
    "reparto": "Latticini e uova",
    "categoria": "latticini",
    "contiene": [
@@ -771,7 +771,7 @@
    "p": 1.1,
    "c": 23,
    "g": 0.3,
-   "euro_kg": 2.0,
+   "euro_kg": 2,
    "reparto": "Frutta e verdura",
    "categoria": "vegetale"
   },
@@ -806,7 +806,7 @@
    "p": 1.1,
    "c": 15,
    "g": 0.5,
-   "euro_kg": 3.0,
+   "euro_kg": 3,
    "reparto": "Frutta e verdura",
    "categoria": "vegetale",
    "stagione": [
@@ -843,7 +843,7 @@
    "p": 0.6,
    "c": 17,
    "g": 0.2,
-   "euro_kg": 3.0,
+   "euro_kg": 3,
    "reparto": "Frutta e verdura",
    "categoria": "vegetale",
    "stagione": [
@@ -856,7 +856,7 @@
    "p": 0.7,
    "c": 8,
    "g": 0.3,
-   "euro_kg": 6.0,
+   "euro_kg": 6,
    "reparto": "Frutta e verdura",
    "categoria": "vegetale",
    "stagione": [
@@ -869,7 +869,7 @@
    "p": 0.9,
    "c": 10,
    "g": 0.3,
-   "euro_kg": 3.0,
+   "euro_kg": 3,
    "reparto": "Frutta e verdura",
    "categoria": "vegetale",
    "stagione": [
@@ -893,7 +893,7 @@
    "p": 1.1,
    "c": 16,
    "g": 0.2,
-   "euro_kg": 7.0,
+   "euro_kg": 7,
    "reparto": "Frutta e verdura",
    "categoria": "vegetale",
    "stagione": [
@@ -930,7 +930,7 @@
    "p": 0.8,
    "c": 19,
    "g": 0.3,
-   "euro_kg": 6.0,
+   "euro_kg": 6,
    "reparto": "Frutta e verdura",
    "categoria": "vegetale",
    "stagione": [
@@ -952,7 +952,7 @@
    "p": 2,
    "c": 4,
    "g": 0.3,
-   "euro_kg": 3.0,
+   "euro_kg": 3,
    "reparto": "Surgelati",
    "categoria": "vegetale",
    "alias": [
@@ -964,7 +964,7 @@
    "p": 2.9,
    "c": 3.6,
    "g": 0.4,
-   "euro_kg": 4.0,
+   "euro_kg": 4,
    "reparto": "Frutta e verdura",
    "categoria": "vegetale",
    "stagione": [
@@ -991,7 +991,7 @@
    "p": 2,
    "c": 5,
    "g": 0.3,
-   "euro_kg": 2.0,
+   "euro_kg": 2,
    "reparto": "Frutta e verdura",
    "categoria": "vegetale",
    "stagione": [
@@ -1017,7 +1017,7 @@
    "p": 1.4,
    "c": 4.5,
    "g": 0.1,
-   "euro_kg": 3.0,
+   "euro_kg": 3,
    "reparto": "Frutta e verdura",
    "categoria": "vegetale",
    "stagione": [
@@ -1030,7 +1030,7 @@
    "p": 1.2,
    "c": 7,
    "g": 0.2,
-   "euro_kg": 2.0,
+   "euro_kg": 2,
    "reparto": "Frutta e verdura",
    "categoria": "vegetale",
    "stagione": [
@@ -1056,7 +1056,7 @@
    "p": 3,
    "c": 11,
    "g": 0.2,
-   "euro_kg": 4.0,
+   "euro_kg": 4,
    "reparto": "Frutta e verdura",
    "categoria": "vegetale",
    "stagione": [
@@ -1069,7 +1069,7 @@
    "p": 2.2,
    "c": 3.9,
    "g": 0.1,
-   "euro_kg": 7.0,
+   "euro_kg": 7,
    "reparto": "Frutta e verdura",
    "categoria": "vegetale",
    "stagione": [
@@ -1094,7 +1094,7 @@
    "p": 1.6,
    "c": 10,
    "g": 0.2,
-   "euro_kg": 2.0,
+   "euro_kg": 2,
    "reparto": "Frutta e verdura",
    "categoria": "vegetale",
    "stagione": [
@@ -1107,7 +1107,7 @@
    "p": 1.2,
    "c": 3.1,
    "g": 0.3,
-   "euro_kg": 2.0,
+   "euro_kg": 2,
    "reparto": "Frutta e verdura",
    "categoria": "vegetale",
    "stagione": [
@@ -1131,7 +1131,7 @@
    "p": 1,
    "c": 6,
    "g": 0.3,
-   "euro_kg": 3.0,
+   "euro_kg": 3,
    "reparto": "Frutta e verdura",
    "categoria": "vegetale",
    "stagione": [
@@ -1143,7 +1143,7 @@
    "p": 0.9,
    "c": 3.9,
    "g": 0.2,
-   "euro_kg": 3.0,
+   "euro_kg": 3,
    "reparto": "Frutta e verdura",
    "categoria": "vegetale",
    "stagione": [
@@ -1167,7 +1167,7 @@
    "p": 1.8,
    "c": 7,
    "g": 0.2,
-   "euro_kg": 3.0,
+   "euro_kg": 3,
    "reparto": "Frutta e verdura",
    "categoria": "vegetale",
    "stagione": [
@@ -1179,7 +1179,7 @@
    "p": 1.4,
    "c": 2,
    "g": 0.2,
-   "euro_kg": 3.0,
+   "euro_kg": 3,
    "reparto": "Frutta e verdura",
    "categoria": "vegetale",
    "stagione": [
@@ -1193,7 +1193,7 @@
    "p": 2.6,
    "c": 3.7,
    "g": 0.7,
-   "euro_kg": 8.0,
+   "euro_kg": 8,
    "reparto": "Frutta e verdura",
    "categoria": "vegetale"
   },
@@ -1211,7 +1211,7 @@
    "p": 0.7,
    "c": 3,
    "g": 0.2,
-   "euro_kg": 2.0,
+   "euro_kg": 2,
    "reparto": "Frutta e verdura",
    "categoria": "vegetale"
   },
@@ -1229,7 +1229,7 @@
    "p": 3,
    "c": 3,
    "g": 0.3,
-   "euro_kg": 6.0,
+   "euro_kg": 6,
    "reparto": "Frutta e verdura",
    "categoria": "vegetale"
   },
@@ -1247,7 +1247,7 @@
    "p": 15,
    "c": 14,
    "g": 65,
-   "euro_kg": 14.0,
+   "euro_kg": 14,
    "reparto": "Dispensa",
    "categoria": "altro",
    "tag": [
@@ -1262,7 +1262,7 @@
    "p": 21,
    "c": 22,
    "g": 53,
-   "euro_kg": 14.0,
+   "euro_kg": 14,
    "reparto": "Dispensa",
    "categoria": "altro",
    "tag": [
@@ -1277,7 +1277,7 @@
    "p": 15,
    "c": 17,
    "g": 61,
-   "euro_kg": 16.0,
+   "euro_kg": 16,
    "reparto": "Dispensa",
    "categoria": "altro",
    "tag": [
@@ -1292,7 +1292,7 @@
    "p": 14,
    "c": 13,
    "g": 68,
-   "euro_kg": 60.0,
+   "euro_kg": 60,
    "reparto": "Dispensa",
    "categoria": "altro",
    "tag": [
@@ -1307,7 +1307,7 @@
    "p": 25,
    "c": 20,
    "g": 50,
-   "euro_kg": 9.0,
+   "euro_kg": 9,
    "reparto": "Dispensa",
    "categoria": "altro",
    "contiene": [
@@ -1319,7 +1319,7 @@
    "p": 17,
    "c": 42,
    "g": 31,
-   "euro_kg": 16.0,
+   "euro_kg": 16,
    "reparto": "Dispensa",
    "categoria": "altro"
   },
@@ -1328,7 +1328,7 @@
    "p": 18,
    "c": 29,
    "g": 42,
-   "euro_kg": 8.0,
+   "euro_kg": 8,
    "reparto": "Dispensa",
    "categoria": "altro"
   },
@@ -1337,7 +1337,7 @@
    "p": 3,
    "c": 79,
    "g": 0.5,
-   "euro_kg": 8.0,
+   "euro_kg": 8,
    "reparto": "Dispensa",
    "categoria": "altro"
   },
@@ -1346,7 +1346,7 @@
    "p": 0,
    "c": 0,
    "g": 100,
-   "euro_kg": 9.0,
+   "euro_kg": 9,
    "reparto": "Dispensa",
    "categoria": "altro",
    "densita": 0.92,
@@ -1360,7 +1360,7 @@
    "p": 0.3,
    "c": 82,
    "g": 0,
-   "euro_kg": 10.0,
+   "euro_kg": 10,
    "reparto": "Dispensa",
    "categoria": "animale"
   },
@@ -1378,7 +1378,7 @@
    "p": 0.5,
    "c": 60,
    "g": 0,
-   "euro_kg": 6.0,
+   "euro_kg": 6,
    "reparto": "Dispensa",
    "categoria": "altro"
   },
@@ -1387,7 +1387,7 @@
    "p": 7,
    "c": 34,
    "g": 40,
-   "euro_kg": 18.0,
+   "euro_kg": 18,
    "reparto": "Dispensa",
    "categoria": "altro"
   },
@@ -1396,7 +1396,7 @@
    "p": 24,
    "c": 4,
    "g": 2,
-   "euro_kg": 14.0,
+   "euro_kg": 14,
    "reparto": "Latticini e uova",
    "categoria": "vegetale",
    "contiene": [
