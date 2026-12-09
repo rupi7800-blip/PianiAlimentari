@@ -562,19 +562,19 @@
    "p": 12.6,
    "c": 0.7,
    "g": 9.5,
-   "euro_kg": 5,
+   "euro_kg": 10,
    "reparto": "Latticini e uova",
    "categoria": "uova",
-   "tag": [
-    "uova"
-   ],
    "contiene": [
     "uova"
    ],
-   "peso_pz": 60,
+   "tag": [
+    "uova"
+   ],
    "alias": [
     "uovo"
-   ]
+   ],
+   "peso_pz": 60
   },
   "albume": {
    "kcal": 50,
