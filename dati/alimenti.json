@@ -318,7 +318,8 @@
    "categoria": "carne",
    "tag": [
     "carne bianca"
-   ]
+   ],
+   "usabile": false
   },
   "manzo magro": {
    "kcal": 130,
@@ -354,7 +355,8 @@
    "categoria": "carne",
    "tag": [
     "carne rossa"
-   ]
+   ],
+   "usabile": false
   },
   "lonza di maiale": {
    "kcal": 150,
@@ -378,7 +380,8 @@
    "categoria": "carne",
    "tag": [
     "salumi"
-   ]
+   ],
+   "usabile": false
   },
   "bresaola": {
    "kcal": 150,
@@ -390,7 +393,8 @@
    "categoria": "carne",
    "tag": [
     "salumi"
-   ]
+   ],
+   "usabile": false
   },
   "merluzzo": {
    "kcal": 82,
@@ -420,7 +424,8 @@
    ],
    "contiene": [
     "pesce"
-   ]
+   ],
+   "usabile": false
   },
   "tonno al naturale": {
    "kcal": 110,
@@ -450,7 +455,8 @@
    ],
    "contiene": [
     "pesce"
-   ]
+   ],
+   "usabile": false
   },
   "orata": {
    "kcal": 100,
@@ -465,7 +471,8 @@
    ],
    "contiene": [
     "pesce"
-   ]
+   ],
+   "usabile": false
   },
   "branzino": {
    "kcal": 97,
@@ -480,7 +487,8 @@
    ],
    "contiene": [
     "pesce"
-   ]
+   ],
+   "usabile": false
   },
   "sgombro": {
    "kcal": 205,
@@ -540,7 +548,8 @@
    ],
    "contiene": [
     "pesce"
-   ]
+   ],
+   "usabile": false
   },
   "gamberi": {
    "kcal": 85,
