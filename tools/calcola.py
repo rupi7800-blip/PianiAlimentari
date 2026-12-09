@@ -126,7 +126,7 @@ def costo_di(i, v, g):
     """prezzo al chilo (solidi) o al litro (liquidi) per la quantità indicata"""
     u = i["unita"]
     vol = i["quantita"] * 1000 if u == "l" else i["quantita"] if u == "ml" else None
-    return round(v["euro_kg"] * (vol if vol is not None else g) / 1000, 2)
+    return round(v.get("euro_kg", 0) * (vol if vol is not None else g) / 1000, 2)
 
 
 def grammi(i, v):
@@ -173,11 +173,14 @@ def completa(p):
                 for i in pa.get("ingredienti", []):
                     trovato = alim.get(str(i.get("nome", "")).strip().lower())
                     if not trovato: err.append(f"alimento sconosciuto: «{i.get('nome')}» ({n}, {gg.get('giorno')}). Usa un nome di dati/alimenti.json o aggiungilo."); continue
-                    nome, v = trovato; g = grammi(i, v)
+                    nome, v = trovato
+                    if v.get("usabile") is False:  # disattivato dalla scheda Dispensa del sito
+                        err.append(f"«{nome}» è disattivato nella Dispensa (non usabile nei piani): scegli un altro alimento o riattivalo dal sito ({n}, {gg.get('giorno')})."); continue
+                    g = grammi(i, v)
                     if g is None: err.append(f"«{nome}»: unità '{i['unita']}' non convertibile (usa g, ml, oppure pz se l'alimento ha peso_pz)"); continue
-                    i["nome"] = nome; i["reparto"] = v["reparto"]
+                    i["nome"] = nome; i["reparto"] = v.get("reparto", "Altro")
                     i["costo"] = costo_di(i, v, g)
-                    s["kcal"] += v["kcal"] * g / 100; s["proteine"] += v["p"] * g / 100; s["carboidrati"] += v["c"] * g / 100; s["grassi"] += v["g"] * g / 100
+                    s["kcal"] += v.get("kcal", 0) * g / 100; s["proteine"] += v.get("p", 0) * g / 100; s["carboidrati"] += v.get("c", 0) * g / 100; s["grassi"] += v.get("g", 0) * g / 100
                     tag |= set(v.get("tag", [])); eti.append((nome, v, trovato_alias(alim, nome)))
                     if v.get("stagione") and stag and stag not in v["stagione"]: cont["stagione"].add(nome)
                 pa.update({k: round(x) for k, x in s.items()}); pa["tag"] = sorted(tag)
@@ -197,9 +200,9 @@ def completa(p):
                     dove = f"{gg['giorno']}, {pa['tipo']}"
                     for al in al_bloccati:
                         if al in v.get("contiene", []): gravi.add(f"{nome} contiene {al} — {dove}")
-                    if dieta in ("vegetariana", "vegana") and v["categoria"] in ("carne", "pesce"): gravi.add(f"{nome} non è compatibile con l'alimentazione {dieta} — {dove}")
-                    if dieta == "vegana" and v["categoria"] in ("latticini", "uova", "animale"): gravi.add(f"{nome} non è vegano — {dove}")
-                    chiavi = " | ".join(norm(x) for x in [nome, *alias, *v.get("contiene", []), *v.get("tag", []), v["categoria"]])
+                    if dieta in ("vegetariana", "vegana") and v.get("categoria") in ("carne", "pesce"): gravi.add(f"{nome} non è compatibile con l'alimentazione {dieta} — {dove}")
+                    if dieta == "vegana" and v.get("categoria") in ("latticini", "uova", "animale"): gravi.add(f"{nome} non è vegano — {dove}")
+                    chiavi = " | ".join(norm(x) for x in [nome, *alias, *v.get("contiene", []), *v.get("tag", []), v.get("categoria", "")])
                     for e in evita:
                         if norm(e) and richiama(e, chiavi): gravi.add(f"{nome} contiene «{e}», che è nella lista di cosa non mangiare — {dove}")
                 for e in evita:
@@ -253,7 +256,7 @@ def completa(p):
         trovato = alim.get(voce["nome"].strip().lower())
         if trovato:
             nome, v = trovato; g = grammi(voce, v)
-            voce.update(nome=nome, reparto=v["reparto"])
+            voce.update(nome=nome, reparto=v.get("reparto", "Altro"))
             if g is not None: voce["costo"] = costo_di(voce, v, g)
         p["spesa"].append(voce)
     p["costo_stimato"] = round(sum(v.get("costo", 0) for v in p["spesa"] if v["nome"].lower() not in casa), 2)
