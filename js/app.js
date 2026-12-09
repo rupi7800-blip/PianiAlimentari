@@ -354,6 +354,26 @@ function leggiFormAlimento(nuovo, nomeOrig) {
   if (!$("#a-usa").checked) voce.usabile = false;
   return { err, nome, voce, alias };
 }
+/* Ricerca dei valori nutrizionali su Open Food Facts (banca dati pubblica, senza chiave; si legge direttamente dal browser) */
+const ALLERGENI_OFF = { "en:gluten": "glutine", "en:milk": "lattosio", "en:eggs": "uova", "en:nuts": "frutta a guscio", "en:fish": "pesce", "en:crustaceans": "crostacei", "en:soybeans": "soia", "en:peanuts": "arachidi" };
+const nv = x => typeof x === "number" ? x : typeof x === "string" && x.trim() !== "" ? parseFloat(x) : NaN;
+const r1 = n => Math.round(n * 10) / 10;
+async function cercaValori(nome, segnale) {
+  const url = "https://it.openfoodfacts.org/cgi/search.pl?search_simple=1&action=process&json=1&page_size=30&fields=product_name,brands,quantity,nutriments,allergens_tags&search_terms=" + encodeURIComponent(nome);
+  const r = await fetch(url, { signal: segnale, headers: { Accept: "application/json" } });
+  if (!r.ok) throw new Error("risposta " + r.status);
+  const j = await r.json(), visti = new Set(), ok = [];
+  for (const pr of j.products || []) {
+    const n = pr.nutriments || {}; let kcal = nv(n["energy-kcal_100g"]); if (!Number.isFinite(kcal)) { const kj = nv(n.energy_100g); kcal = Number.isFinite(kj) ? kj / 4.184 : NaN; }
+    const v = { kcal: r1(kcal), p: r1(nv(n.proteins_100g)), c: r1(nv(n.carbohydrates_100g)), g: r1(nv(n.fat_100g)) };
+    if (!Object.values(v).every(Number.isFinite) || v.kcal < 0 || v.kcal > 900 || [v.p, v.c, v.g].some(x => x < 0 || x > 100) || v.p + v.c + v.g > 101) continue;
+    const nomeP = String(pr.product_name || "").trim(); if (!nomeP) continue;
+    const chiave = nrm(nomeP) + "|" + v.kcal + "|" + v.p + "|" + v.c + "|" + v.g; if (visti.has(chiave)) continue; visti.add(chiave);
+    ok.push({ nome: nomeP, marca: String(pr.brands || "").split(",")[0].trim(), ...v, contiene: [...new Set((pr.allergens_tags || []).map(a => ALLERGENI_OFF[a]).filter(Boolean))] });
+    if (ok.length >= 8) break;
+  }
+  return ok;
+}
 const CAMPI_FORM = ["contiene", "tag", "alias", "peso_pz", "usabile"];  // campi che il modulo gestisce da solo: si tolgono prima di rimettere quelli nuovi
 function vDispensa() {
   const p = S.piano || {}, pr = p.preferenze || {}, D = S.dispensa, haToken = !!leggi("gh_token", ""), ed = D.form;
@@ -363,6 +383,9 @@ function vDispensa() {
   const opz = (a, sel) => a.map(x => `<option ${x === sel ? "selected" : ""}>${esc(x)}</option>`).join("");
   const form = !ed ? "" : `<form class="scheda" id="fa" style="border-color:var(--ac);border-width:2px" novalidate><h3>${v0 ? "Modifica " + esc(ed) : "Nuovo alimento"}</h3>
     <label class="campo">Nome<input id="a-nome" value="${esc(v0 ? ed : "")}" ${v0 ? "readonly" : ""} placeholder="es. petto di tacchino" maxlength="60"></label>
+    <div class="azioni" style="margin:0 0 6px"><button class="tasto" type="button" id="a-cerca-val">Cerca i valori nutrizionali</button></div>
+    <div id="a-ris-val" role="status" aria-live="polite"></div>
+    <p class="mu piccolo" style="margin:0 0 10px">Cerca il nome nella banca dati pubblica Open Food Facts (solo il nome viene inviato) e compila i valori per 100 g: sono prodotti confezionati, scegli quello più simile e controlla.</p>
     <div class="griglia-campi"><label class="campo">Prezzo al kg (€)<input id="a-prezzo" inputmode="decimal" value="${esc(vv.euro_kg != null ? virgola(vv.euro_kg) : "")}" placeholder="es. 9,50"></label>
       <label class="campo">Reparto<select id="a-rep">${opz([...new Set([...REPARTI, vv.reparto].filter(Boolean))], vv.reparto || "Dispensa")}</select></label></div>
     <p class="mu piccolo" style="margin:0 0 4px">Valori nutrizionali per 100 g (dall'etichetta): servono per calcolare le calorie dei piani.</p>
@@ -417,6 +440,22 @@ function vDispensa() {
   $("#a-nuovo").onclick = () => { D.form = "nuovo"; vDispensa(); $("#fa").scrollIntoView({ behavior: "smooth", block: "start" }); $("#a-nome").focus(); };
   if (!ed) return;
   $("#a-annulla").onclick = () => { D.form = null; vDispensa(); };
+  $("#a-cerca-val").onclick = async () => {
+    const q = $("#a-nome").value.trim(), box = $("#a-ris-val"), btn = $("#a-cerca-val");
+    if (!q) { box.innerHTML = '<p class="piccolo ko">Scrivi prima il nome dell\'alimento.</p>'; return $("#a-nome").focus(); }
+    D.ctl?.abort(); const ctl = D.ctl = new AbortController(), tempo = setTimeout(() => ctl.abort(), 12000);
+    btn.disabled = true; box.innerHTML = '<p class="piccolo mu">Cerco…</p>';
+    let ris; try { ris = await cercaValori(q, ctl.signal); }
+    catch (e) { clearTimeout(tempo); btn.disabled = false; return (box.innerHTML = `<p class="piccolo ko">Ricerca non riuscita (${ctl.signal.aborted ? "tempo scaduto" : "controlla la connessione"}). Puoi inserire i valori a mano.</p>`); }
+    clearTimeout(tempo); btn.disabled = false;
+    if (!ris.length) return (box.innerHTML = '<p class="piccolo mu">Nessun risultato con valori completi: prova con un nome più semplice (es. «tonno al naturale») o inserisci i valori a mano.</p>');
+    box.innerHTML = `<p class="piccolo mu" style="margin:0 0 4px">Tocca il risultato da usare (valori per 100 g):</p>${ris.map((x, i) => `<button type="button" class="ris-val" data-i="${i}"><b>${esc(x.nome)}</b>${x.marca ? ` <span class="mu">· ${esc(x.marca)}</span>` : ""}<small>${virgola(x.kcal)} kcal · P ${virgola(x.p)} · C ${virgola(x.c)} · G ${virgola(x.g)}${x.contiene.length ? " · " + esc(x.contiene.join(", ")) : ""}</small></button>`).join("")}`;
+    box.querySelectorAll(".ris-val").forEach(b => b.onclick = () => {
+      const x = ris[+b.dataset.i]; $("#a-kcal").value = virgola(x.kcal); $("#a-p").value = virgola(x.p); $("#a-c").value = virgola(x.c); $("#a-g").value = virgola(x.g);
+      document.querySelectorAll("#a-all input").forEach(c => { if (x.contiene.includes(c.value)) c.checked = true; });  // si aggiungono gli allergeni segnalati, non si toglie nulla
+      box.innerHTML = `<p class="piccolo ok">Compilato con i valori di «${esc(x.nome)}»${x.marca ? " (" + esc(x.marca) + ")" : ""}, da Open Food Facts.${x.contiene.length ? " Allergeni segnalati: " + esc(x.contiene.join(", ")) + "." : ""} Controlla i valori prima di salvare.</p>`;
+    });
+  };
   if ($("#a-elimina")) $("#a-elimina").onclick = async () => {
     if (!confirm(`Eliminare «${ed}» dagli alimenti? I piani già pubblicati non cambiano, ma i nuovi non potranno più usarlo.`)) return;
     let r; try { r = await modificaAlimenti(al => { if (!al[ed]?.personale) throw new Error("Si possono eliminare solo gli alimenti aggiunti da te: gli altri si disattivano con la spunta."); delete al[ed]; }, `Dispensa: elimina ${ed}`); } catch (e) { r = { ok: false, testo: "Errore di rete: " + e.message }; }

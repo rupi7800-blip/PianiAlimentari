@@ -210,3 +210,5 @@ code{background:var(--sf2);border:1px solid var(--line);border-radius:6px;paddin
 .al-riga.off .n{opacity:.55;text-decoration:line-through}.al-riga .tasto{padding:6px 12px}
 .esporta{margin-top:16px}.esporta summary{cursor:pointer;font-weight:600}.esporta[open] summary{margin-bottom:10px}
 @media print{.esporta{display:none}}
+.ris-val{display:block;width:100%;text-align:left;font:inherit;color:inherit;background:var(--sf2);border:1px solid var(--line2);border-radius:12px;padding:9px 12px;margin:0 0 6px;cursor:pointer}
+.ris-val:hover,.ris-val:focus-visible{border-color:var(--ac)}.ris-val small{display:block;color:var(--mu);margin-top:2px}
