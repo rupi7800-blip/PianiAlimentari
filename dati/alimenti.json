@@ -1441,6 +1441,16 @@
    "reparto": "Dispensa",
    "categoria": "pesce",
    "personale": true
+  },
+  "formaggio": {
+   "kcal": 396,
+   "p": 27,
+   "c": 0,
+   "g": 32,
+   "euro_kg": 16,
+   "reparto": "Dispensa",
+   "categoria": "altro",
+   "personale": true
   }
  }
 }
