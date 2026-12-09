@@ -609,13 +609,13 @@
    "p": 3.3,
    "c": 5,
    "g": 3.6,
-   "euro_kg": 1.6,
+   "euro_kg": 1,
    "reparto": "Latticini e uova",
    "categoria": "latticini",
+   "densita": 1.03,
    "contiene": [
     "lattosio"
-   ],
-   "densita": 1.03
+   ]
   },
   "latte senza lattosio": {
    "kcal": 46,
