@@ -980,7 +980,8 @@
    "categoria": "vegetale",
    "alias": [
     "verdure miste surgelate"
-   ]
+   ],
+   "usabile": false
   },
   "spinaci": {
    "kcal": 23,
