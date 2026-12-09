@@ -287,7 +287,8 @@
    ],
    "contiene": [
     "soia"
-   ]
+   ],
+   "usabile": false
   },
   "hummus": {
    "kcal": 230,
@@ -299,7 +300,8 @@
    "categoria": "legumi",
    "tag": [
     "legumi"
-   ]
+   ],
+   "usabile": false
   },
   "petto di pollo": {
    "kcal": 110,
@@ -603,7 +605,8 @@
    ],
    "contiene": [
     "uova"
-   ]
+   ],
+   "usabile": false
   },
   "latte parzialmente scremato": {
    "kcal": 46,
@@ -616,7 +619,8 @@
    "contiene": [
     "lattosio"
    ],
-   "densita": 1.03
+   "densita": 1.03,
+   "usabile": false
   },
   "latte intero": {
    "kcal": 64,
@@ -639,7 +643,8 @@
    "euro_kg": 1.9,
    "reparto": "Latticini e uova",
    "categoria": "latticini",
-   "densita": 1.03
+   "densita": 1.03,
+   "usabile": false
   },
   "latte di soia": {
    "kcal": 40,
@@ -652,7 +657,8 @@
    "densita": 1.03,
    "contiene": [
     "soia"
-   ]
+   ],
+   "usabile": false
   },
   "yogurt greco 0%": {
    "kcal": 57,
@@ -667,7 +673,8 @@
    ],
    "alias": [
     "yogurt greco"
-   ]
+   ],
+   "usabile": false
   },
   "yogurt bianco": {
    "kcal": 60,
@@ -727,7 +734,8 @@
    "categoria": "latticini",
    "contiene": [
     "lattosio"
-   ]
+   ],
+   "usabile": false
   },
   "fiocchi di latte": {
    "kcal": 100,
@@ -739,7 +747,8 @@
    "categoria": "latticini",
    "contiene": [
     "lattosio"
-   ]
+   ],
+   "usabile": false
   },
   "burro": {
    "kcal": 750,
@@ -1419,7 +1428,8 @@
    "contiene": [
     "glutine"
    ],
-   "tag": []
+   "tag": [],
+   "usabile": false
   },
   "seppioline": {
    "kcal": 87,
