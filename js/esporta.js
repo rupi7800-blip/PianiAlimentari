@@ -45,10 +45,30 @@
     return m;
   }
 
+  /* Gli alimenti della Dispensa. quali: "tutti" | "usabili" */
+  function modelloAlimenti(alim, o = {}) {
+    const quali = o.quali === "usabili" ? "usabili" : "tutti";
+    const voci = Object.entries(alim || {}).filter(([, v]) => quali === "tutti" || v.usabile !== false).map(([nome, v]) => ({ nome, reparto: v.reparto || "Altro", categoria: v.categoria || "", euro_kg: v.euro_kg ?? null,
+      kcal: v.kcal ?? null, proteine: v.p ?? null, carboidrati: v.c ?? null, grassi: v.g ?? null, contiene: v.contiene || [], gruppi: v.tag || [], altri_nomi: v.alias || [], peso_pezzo_g: v.peso_pz ?? null, usabile: v.usabile !== false, aggiunto_da_te: !!v.personale }));
+    const rep = {}; voci.forEach(v => (rep[v.reparto] ||= []).push(v));
+    return { titolo: "Alimenti della Dispensa", periodo: "", soggetto: "", cosa: "alimenti", quali, creato: new Date().toISOString().slice(0, 10),
+      totale: voci.length, usabili: voci.filter(v => v.usabile).length,
+      reparti: Object.keys(rep).sort((a, b) => a.localeCompare(b, "it")).map(n => ({ nome: n, alimenti: rep[n].sort((a, b) => a.nome.localeCompare(b.nome, "it")) })) };
+  }
+
   /* ---------- blocchi: una descrizione neutra che usano md, word e pdf ---------- */
   function blocchi(m) {
     const b = [{ t: "h", l: 1, x: m.titolo }, { t: "p", x: [m.periodo, m.soggetto].filter(Boolean).join(" · ") }];
     const qt = v => `${num(v.quantita)} ${v.unita}`;
+    if (m.reparti && m.cosa === "alimenti") {
+      b[1].x = `${m.totale} alimenti${m.quali === "usabili" ? " usabili nei piani" : ` (${m.usabili} usabili nei piani)`} · valori per 100 g · prezzo al kg`;
+      m.reparti.forEach(r => {
+        b.push({ t: "h", l: 3, x: r.nome });
+        r.alimenti.forEach((v, i) => b.push({ t: "al", prima: i === 0, nome: v.nome, prezzo: v.euro_kg != null ? eur(v.euro_kg) : "", kcal: v.kcal != null ? num(v.kcal) : "", p: v.proteine != null ? num(v.proteine) : "", c: v.carboidrati != null ? num(v.carboidrati) : "", g: v.grassi != null ? num(v.grassi) : "",
+          nota: [v.contiene.length ? "contiene: " + v.contiene.join(", ") : "", v.gruppi.length ? "gruppo: " + v.gruppi.join(", ") : "", v.altri_nomi.length ? "anche: " + v.altri_nomi.join(", ") : "", v.usabile ? "" : "non usabile nei piani", v.aggiunto_da_te ? "aggiunto da te" : ""].filter(Boolean).join(" · ") }));
+      });
+      return b;
+    }
     if (m.piano) {
       b.push({ t: "h", l: 2, x: "Piano alimentare" });
       const molte = m.piano.length > 1;
@@ -85,6 +105,7 @@
       else if (k.t === "pasto") out.push(`- **${k.tipo}** · ${k.piatto}${k.meta ? ` _(${k.meta})_` : ""}${k.ing ? `\n  - ${k.ing}` : ""}${k.nota ? `\n  - Nota: ${k.nota}` : ""}`);
       else if (k.t === "voce") out.push(`- [ ] ${k.nome}: ${k.q}${k.costo ? " · " + k.costo : ""}${k.casa ? " _(già in casa)_" : ""}`);
       else if (k.t === "tot") out.push(`\n**${k.x}: ${k.v}**`);
+      else if (k.t === "al") out.push(`- **${k.nome}**${k.prezzo ? ` · ${k.prezzo}/kg` : ""}${k.kcal ? ` · ${k.kcal} kcal` : ""} _(P ${k.p || 0} g · C ${k.c || 0} g · G ${k.g || 0} g)_${k.nota ? `\n  - ${k.nota}` : ""}`);
     });
     return out.join("\n").replace(/\n{3,}/g, "\n\n").trim() + "\n";
   }
@@ -127,6 +148,11 @@
   }
   function excel(m) {
     const H = t => ({ v: t, s: 1 }), fogli = [];
+    if (m.cosa === "alimenti") {
+      const r = [["Reparto", "Alimento", "Prezzo al kg (€)", "kcal (100 g)", "Proteine (g)", "Carboidrati (g)", "Grassi (g)", "Categoria", "Contiene", "Gruppi", "Altri nomi", "Peso di un pezzo (g)", "Usabile nei piani", "Aggiunto da te"].map(H)];
+      m.reparti.forEach(rp => rp.alimenti.forEach(v => r.push([rp.nome, v.nome, v.euro_kg != null ? { v: v.euro_kg, s: 2 } : null, v.kcal, v.proteine, v.carboidrati, v.grassi, v.categoria, v.contiene.join(", "), v.gruppi.join(", "), v.altri_nomi.join(", "), v.peso_pezzo_g, v.usabile ? "sì" : "no", v.aggiunto_da_te ? "sì" : ""])));
+      fogli.push(["Alimenti", foglio(r, [18, 30, 14, 12, 12, 14, 11, 12, 22, 18, 22, 16, 14, 12])]);
+    }
     if (m.piano) {
       const r = [["Persona", "Giorno", "Data", "Pasto", "Piatto", "Minuti", "kcal", "Proteine (g)", "Carboidrati (g)", "Grassi (g)", "Ingredienti", "Nota"].map(H)];
       m.piano.forEach(pe => pe.giorni.forEach(gg => gg.pasti.forEach(p => r.push([pe.nome, cap(gg.giorno || ""), gg.data, cap(p.tipo), { v: p.piatto, s: 3 }, p.minuti, p.kcal, p.proteine, p.carboidrati, p.grassi, { v: p.ingredienti.map(i => `${i.nome} ${num(i.quantita)} ${i.unita}`).join(", "), s: 3 }, { v: p.nota, s: 3 }]))));
@@ -166,10 +192,13 @@
     const run = (t, o = {}) => `<w:r><w:rPr>${o.b ? "<w:b/>" : ""}${o.col ? `<w:color w:val="${o.col}"/>` : ""}${o.sz ? `<w:sz w:val="${o.sz}"/>` : ""}</w:rPr><w:t xml:space="preserve">${xml(t)}</w:t></w:r>`;
     const par = (inner, o = {}) => `<w:p><w:pPr>${o.st ? `<w:pStyle w:val="${o.st}"/>` : ""}${o.keep ? "<w:keepNext/>" : ""}<w:spacing w:before="${o.prima ?? 0}" w:after="${o.dopo ?? 60}"/>${o.ind ? `<w:ind w:left="${o.ind}"/>` : ""}</w:pPr>${inner}</w:p>`;
     const cella = (t, w, o = {}) => `<w:tc><w:tcPr><w:tcW w:w="${w}" w:type="dxa"/></w:tcPr><w:p><w:pPr><w:spacing w:before="40" w:after="40"/>${o.dx ? '<w:jc w:val="right"/>' : ""}</w:pPr>${run(t, { col: o.col })}</w:p></w:tc>`;
-    const corpo = []; let tab = [];
+    const corpo = []; let tab = [], tabA = [];
+    const chiudiA = () => { if (!tabA.length) return; const w = [3638, 1500, 1100, 1100, 1100, 1200], dx = i => i > 0; const riga = (v, h) => `<w:tr><w:trPr><w:cantSplit/></w:trPr>${[v.nome, v.prezzo, v.kcal, v.p, v.c, v.g].map((x, i) => `<w:tc><w:tcPr><w:tcW w:w="${w[i]}" w:type="dxa"/>${h ? '<w:shd w:val="clear" w:color="auto" w:fill="E4EFE6"/>' : ""}</w:tcPr><w:p><w:pPr><w:spacing w:before="40" w:after="${v.nota && i === 0 ? 0 : 40}"/>${dx(i) ? '<w:jc w:val="right"/>' : ""}</w:pPr>${run(x ?? "", { b: h })}</w:p>${v.nota && i === 0 ? `<w:p><w:pPr><w:spacing w:before="0" w:after="40"/></w:pPr>${run(v.nota, { col: "68736B", sz: 16 })}</w:p>` : ""}</w:tc>`).join("")}</w:tr>`;
+      corpo.push(`<w:tbl><w:tblPr><w:tblW w:w="9638" w:type="dxa"/><w:tblBorders><w:bottom w:val="single" w:sz="4" w:color="E6DFCE"/><w:insideH w:val="single" w:sz="4" w:color="E6DFCE"/></w:tblBorders><w:tblLayout w:type="fixed"/></w:tblPr><w:tblGrid>${w.map(x => `<w:gridCol w:w="${x}"/>`).join("")}</w:tblGrid>${riga({ nome: "Alimento", prezzo: "€/kg", kcal: "kcal", p: "P g", c: "C g", g: "G g" }, true)}${tabA.map(v => riga({ ...v, prezzo: v.prezzo }, false)).join("")}</w:tbl>${par("", { dopo: 0 })}`); tabA = []; };
     const chiudi = () => { if (!tab.length) return; corpo.push(`<w:tbl><w:tblPr><w:tblW w:w="9638" w:type="dxa"/><w:tblBorders><w:bottom w:val="single" w:sz="4" w:color="E6DFCE"/><w:insideH w:val="single" w:sz="4" w:color="E6DFCE"/></w:tblBorders><w:tblLayout w:type="fixed"/></w:tblPr><w:tblGrid><w:gridCol w:w="500"/><w:gridCol w:w="5238"/><w:gridCol w:w="2200"/><w:gridCol w:w="1700"/></w:tblGrid>${tab.map(v => `<w:tr><w:trPr><w:cantSplit/></w:trPr>${cella("☐", 500)}${cella(v.nome + (v.casa ? " (già in casa)" : ""), 5238, { col: v.casa ? "68736B" : "" })}${cella(v.q, 2200, { dx: 1 })}${cella(v.costo, 1700, { dx: 1 })}</w:tr>`).join("")}</w:tbl>${par("", { dopo: 0 })}`); tab = []; };
     blocchi(m).forEach(k => {
       if (k.t !== "voce") chiudi();
+      if (k.t !== "al") chiudiA();
       if (k.t === "h") corpo.push(par(run(k.x), { st: "Heading" + k.l, keep: 1, prima: k.l === 1 ? 0 : k.l === 2 ? 320 : 200 }));
       else if (k.t === "p") corpo.push(par(run(k.x, { col: "68736B" }), { keep: 1 }));
       else if (k.t === "pasto") {
@@ -178,9 +207,10 @@
         if (k.ing) corpo.push(par(run(k.ing, { sz: 19 }), { ind: 240, dopo: 0 }));
         if (k.nota) corpo.push(par(run("Nota: " + k.nota, { col: "68736B", sz: 18 }), { ind: 240, dopo: 0 }));
       } else if (k.t === "voce") tab.push(k);
+      else if (k.t === "al") tabA.push(k);
       else if (k.t === "tot") corpo.push(par(run(k.x + ": " + k.v, { b: 1 }), { prima: 160 }));
     });
-    chiudi();
+    chiudi(); chiudiA();
     const stile = (id, nome, sz, col, extra = "") => `<w:style w:type="paragraph" w:styleId="${id}"><w:name w:val="${nome}"/><w:basedOn w:val="Normal"/><w:next w:val="Normal"/><w:qFormat/><w:rPr><w:rFonts w:ascii="Georgia" w:hAnsi="Georgia"/><w:b/><w:color w:val="${col}"/><w:sz w:val="${sz}"/></w:rPr>${extra}</w:style>`;
     return zip([
       ["[Content_Types].xml", INT + `<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/><Override PartName="/word/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.styles+xml"/></Types>`],
@@ -245,6 +275,16 @@
         const yy = y + (r.length - 1) * 13.5; testo(W - MR - 70 - larg(k.q, false, 10), yy, k.q, { sz: 10 });
         if (k.costo) testo(W - MR - larg(k.costo, false, 10), yy, k.costo, { sz: 10, col: GRIGIO });
         y -= 3;
+      } else if (k.t === "al") {
+        const X = { kcal: W - MR - 190, p: W - MR - 145, c: W - MR - 100, g: W - MR - 55, prezzo: W - MR }, lw = X.kcal - 34 - ML, r = spezza(k.nome, false, 10, lw), nota = k.nota ? spezza(k.nota, false, 8, lw) : [];
+        servono((k.prima ? 16 : 0) + r.length * 13 + nota.length * 10.5 + 5);
+        if (k.prima) { y -= 12; for (const [c, s] of [["kcal", "kcal"], ["p", "P g"], ["c", "C g"], ["g", "G g"], ["prezzo", "€/kg"]]) testo(X[c] - larg(s, true, 7.8), y, s, { b: 1, sz: 7.8, col: GRIGIO }); testo(ML, y, "ALIMENTO", { b: 1, sz: 7.8, col: GRIGIO }); y -= 3; }
+        y -= 13; r.forEach((t, i) => { if (i) y -= 13; testo(ML, y, t, { sz: 10 }); });
+        const yy = y + (r.length - 1) * 13;
+        for (const c of ["kcal", "p", "c", "g"]) if (k[c] !== "") testo(X[c] - larg(k[c], false, 10), yy, k[c], { sz: 10 });
+        if (k.prezzo) testo(X.prezzo - larg(k.prezzo, false, 10), yy, k.prezzo, { sz: 10, col: GRIGIO });
+        nota.forEach(t => { y -= 10.5; testo(ML, y, t, { sz: 8, col: GRIGIO }); });
+        y -= 3;
       } else if (k.t === "tot") {
         servono(30); y -= 10; cur.push(`${LINEA} RG 0.8 w ${ML} ${y.toFixed(2)} m ${W - MR} ${y.toFixed(2)} l S`); y -= 14;
         testo(ML, y, k.x, { b: 1, sz: 10.5 }); testo(W - MR - larg(k.v, true, 10.5), y, k.v, { b: 1, sz: 10.5 });
@@ -277,12 +317,13 @@
     if (!FORMATI[formato]) throw new Error("Formato non previsto: " + formato);
     const byte = formato === "pdf" ? pdf(m) : formato === "xlsx" ? excel(m) : formato === "docx" ? word(m) : utf8(formato === "md" ? markdown(m) : JSON.stringify(m, null, 1) + "\n");
     const parte = { piano: "piano", spesa: "spesa", tutto: "piano-e-spesa" }[m.cosa];
-    return { nome: `${slug(m.id || m.titolo)}-${slug(m.soggetto)}-${parte}.${formato}`, tipo: FORMATI[formato][1], byte };
+    const base = m.cosa === "alimenti" ? `alimenti-dispensa${m.quali === "usabili" ? "-usabili" : ""}-${m.creato}` : `${slug(m.id || m.titolo)}-${slug(m.soggetto)}-${parte}`;
+    return { nome: `${base}.${formato}`, tipo: FORMATI[formato][1], byte };
   }
   function scarica(f) {
     const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([f.byte], { type: f.tipo })); a.download = f.nome; document.body.appendChild(a); a.click(); a.remove();
     setTimeout(() => URL.revokeObjectURL(a.href), 4000);
   }
-  const api = { modello, blocchi, crea, scarica, markdown, FORMATI };
+  const api = { modello, modelloAlimenti, blocchi, crea, scarica, markdown, FORMATI };
   g.Esporta = api; if (typeof module !== "undefined" && module.exports) module.exports = api;
 })(typeof globalThis !== "undefined" ? globalThis : this);
