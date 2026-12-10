@@ -525,7 +525,8 @@
    ],
    "contiene": [
     "pesce"
-   ]
+   ],
+   "usabile": false
   },
   "alici": {
    "kcal": 120,
@@ -540,7 +541,8 @@
    ],
    "contiene": [
     "pesce"
-   ]
+   ],
+   "usabile": false
   },
   "platessa": {
    "kcal": 90,
