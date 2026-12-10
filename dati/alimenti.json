@@ -725,6 +725,9 @@
    "euro_kg": 24,
    "reparto": "Latticini e uova",
    "categoria": "latticini",
+   "tag": [
+    "formaggio"
+   ],
    "alias": [
     "grana"
    ]
