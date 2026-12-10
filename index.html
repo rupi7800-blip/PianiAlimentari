@@ -14,7 +14,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Piani">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<link rel="stylesheet" href="css/stile.css?v=11">
+<link rel="stylesheet" href="css/stile.css?v=15">
 </head>
 <body>
 <a class="salta" href="#contenuto">Vai al contenuto</a>
@@ -26,6 +26,12 @@
   </div>
   <div class="strumenti">
     <label class="scelta-piano"><span class="sr">Piano</span><select id="sel-piano" aria-label="Scegli il piano"></select></label>
+    <a class="icona" id="nuovo-piano" href="#/nuovo" aria-label="Nuovo piano alimentare" title="Nuovo piano">
+      <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+    </a>
+    <button class="icona" id="ric" type="button" aria-label="Ricarica il sito" title="Ricarica">
+      <svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.6-5.9M20 4v5h-5"/></svg>
+    </button>
     <button class="icona" id="tema" type="button" aria-label="Cambia tema chiaro/scuro" title="Tema chiaro/scuro">
       <svg viewBox="0 0 24 24"><path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10z"/></svg>
     </button>
@@ -42,8 +48,8 @@
   </main>
 </div>
 
-<script src="js/esporta.js?v=11"></script>
-<script src="js/app.js?v=11"></script>
+<script src="js/esporta.js?v=15"></script>
+<script src="js/app.js?v=15"></script>
 <script>if ("serviceWorker" in navigator && location.protocol !== "file:") addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));</script>
 </body>
 </html>

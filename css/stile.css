@@ -212,3 +212,21 @@ code{background:var(--sf2);border:1px solid var(--line);border-radius:6px;paddin
 @media print{.esporta{display:none}}
 .ris-val{display:block;width:100%;text-align:left;font:inherit;color:inherit;background:var(--sf2);border:1px solid var(--line2);border-radius:12px;padding:9px 12px;margin:0 0 6px;cursor:pointer}
 .ris-val:hover,.ris-val:focus-visible{border-color:var(--ac)}.ris-val small{display:block;color:var(--mu);margin-top:2px}
+.icona{text-decoration:none;display:inline-grid;place-items:center}
+#ric.gira svg{animation:gira .8s linear infinite}@keyframes gira{to{transform:rotate(360deg)}}
+.passo{display:flex;align-items:center;gap:10px;margin:26px 0 10px}.passo span{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--ac);color:var(--ac-fg);font:600 .9rem/1 inherit}
+@media print{.strumenti .icona{display:none}}
+.icona{flex:0 0 auto}
+@media (max-width:640px){
+  .testata{flex-wrap:wrap;row-gap:8px;justify-content:flex-start}
+  .marchio{flex:1 1 auto}
+  .strumenti{display:contents}
+  .scelta-piano{order:5;flex:1 1 100%}
+  .scelta-piano select{width:100%;max-width:none}
+}
+@media (max-width:640px){
+  .testata{gap:6px}.marchio{flex:1 1 0;min-width:0}.marchio svg{width:34px;height:34px}
+  .marchio strong,.marchio span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .marchio strong{font-size:1.05rem}.icona{width:38px;height:38px}
+}
+.icona{color:var(--fg)}

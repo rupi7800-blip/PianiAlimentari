@@ -32,6 +32,11 @@ async function json(url) {
 async function avvia() {
   document.documentElement.dataset.tema = leggi("tema", "") || "";
   $("#menu").innerHTML = SEZIONI.map(([id, nome]) => `<a href="#/${id}" data-id="${id}"><svg viewBox="0 0 24 24" aria-hidden="true">${ICONE[id] || ICONE.piano}</svg><span>${nome}</span></a>`).join("");
+  $("#ric").onclick = async () => {  // anche nell'app installata, dove non c'è il tasto del browser: cerca la versione nuova del sito e ricarica
+    const b = $("#ric"); b.disabled = true; b.classList.add("gira");
+    try { const reg = await navigator.serviceWorker?.getRegistration(); await Promise.race([reg?.update(), attendi(4000)]); } catch {}
+    location.reload();
+  };
   $("#tema").onclick = () => {
     const scuro = getComputedStyle(document.documentElement).colorScheme === "dark";
     const t = scuro ? "chiaro" : "scuro"; document.documentElement.dataset.tema = t; salva("tema", t);
@@ -45,7 +50,7 @@ async function avvia() {
   try { S.indice = await json("dati/index.json"); }
   catch (e) { S.indice = { piani: [] }; S.msg = `<div class="vuoto"><h3>Non riesco a leggere i piani</h3><p>${esc(e.message)}</p><p class="piccolo">Se apri il file direttamente dal computer, usa l'indirizzo online del sito.</p></div>`; return disegna(); }
   const lista = S.indice.piani;
-  if (!lista.length) { S.msg = `<div class="vuoto"><h3>Ancora nessun piano</h3><p>Caricalo dalla scheda <a href="#/carica">Carica</a>.</p></div>`; return disegna(); }
+  if (!lista.length) { S.msg = `<div class="vuoto"><h3>Ancora nessun piano</h3><p>Crealo con <a href="#/nuovo">Nuovo piano</a> o caricalo dalla scheda <a href="#/carica">Carica</a>.</p></div>`; return disegna(); }
   $("#sel-piano").innerHTML = lista.map(p => `<option value="${esc(p.id)}">${esc(p.titolo)}${p.esempio ? " (esempio)" : ""}</option>`).join("");
   $("#sel-piano").onchange = e => caricaPiano(e.target.value);
   const voluto = new URLSearchParams(location.search).get("p");
@@ -68,7 +73,7 @@ async function caricaPiano(id) {
 /* ---------- dispositivi di supporto ---------- */
 const persona = () => S.piano.persone.find(p => p.id === S.persona) || S.piano.persone[0];
 const mostra = h => { $("#vista").innerHTML = h; };
-function sezione() { const h = (location.hash || "#/piano").slice(2); return SEZIONI.some(s => s[0] === h) ? h : "piano"; }
+function sezione() { const h = (location.hash || "#/piano").slice(2); return h === "nuovo" || SEZIONI.some(s => s[0] === h) ? h : "piano"; }
 const colore = t => `style="--cp:var(--c-${PASTI.includes(t) ? t : "x"},var(--ac))"`;
 const oggiLocale = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`; };
 const iniz = n => n.split(/\s+/).map(x => x[0]).join("").slice(0, 2).toUpperCase();
@@ -79,7 +84,7 @@ function disegna() {
   if (!S.piano) {  // nessun piano: la scheda Carica funziona lo stesso
     document.querySelectorAll("#menu a").forEach(a => a.dataset.id === sez ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"));
     $("#scelta-persona").hidden = true; $("#avviso-esempio").hidden = true;
-    const v = { carica: vCarica, famiglia: vFamiglia, archivio: vArchivio, regole: vRegole, dispensa: vDispensa }[sez];
+    const v = { carica: vCarica, famiglia: vFamiglia, archivio: vArchivio, regole: vRegole, dispensa: vDispensa, nuovo: vNuovo }[sez];
     return v ? v() : mostra(S.msg || '<p class="caricamento">Carico i piani…</p>');
   }
   document.querySelectorAll("#menu a").forEach(a => a.dataset.id === sez ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"));
@@ -93,7 +98,7 @@ function disegna() {
     sp.innerHTML = scelte.map(p => `<button class="pillola" type="button" data-p="${esc(p.id)}" aria-pressed="${p.id === attiva}"><span class="ini">${esc(iniz(p.nome))}</span>${esc(p.nome)}</button>`).join("");
     sp.querySelectorAll("button").forEach(b => b.onclick = () => { S.persona = b.dataset.p; disegna(); });
   }
-  ({ piano: vPiano, spesa: vSpesa, famiglia: vFamiglia, dispensa: vDispensa, regole: vRegole, archivio: vArchivio, carica: vCarica })[sez]();
+  ({ piano: vPiano, spesa: vSpesa, famiglia: vFamiglia, dispensa: vDispensa, regole: vRegole, archivio: vArchivio, carica: vCarica, nuovo: vNuovo })[sez]();
 }
 
 /* ---------- Piano ---------- */
@@ -114,7 +119,7 @@ function vPiano() {
   const sett = `<div class="intest"><h2>Settimana di ${esc(pe.nome)}</h2></div><div class="sc"><table class="sett"><thead><tr><th></th>${ordine.map(o => `<th>${o}</th>`).join("")}<th>kcal</th></tr></thead><tbody>${pe.giorni.map(x => `<tr><th>${esc(x.giorno)}</th>${ordine.map(o => { const q = x.pasti.find(z => z.tipo === o); return `<td>${q ? `${esc(q.piatto)}<small>${num(q.kcal)} kcal</small>` : "—"}</td>`; }).join("")}<td><b>${num(totaleGiorno(x).kcal)}</b></td></tr>`).join("")}</tbody></table></div>`;
   mostra(`<div class="segmenti" role="group" aria-label="Vista"><button type="button" data-m="giorno" aria-pressed="${S.modo === "giorno"}">Giorno</button><button type="button" data-m="settimana" aria-pressed="${S.modo === "settimana"}">Settimana</button></div>
     ${S.modo === "giorno" ? `<div class="giorni" role="group" aria-label="Giorni">${giorni}</div>${giorno}` : sett}
-    <div class="azioni"><button class="tasto" type="button" onclick="print()">Stampa</button></div>${schedaEsporta("piano")}`);
+    <div class="azioni"><a class="tasto pieno" href="#/nuovo">Nuovo piano</a><button class="tasto" type="button" onclick="print()">Stampa</button></div>${schedaEsporta("piano")}`);
   leghiEsporta();
   document.querySelectorAll(".giorno").forEach(b => b.onclick = () => { S.giorno = +b.dataset.g; vPiano(); });
   document.querySelectorAll("[data-m]").forEach(b => b.onclick = () => { S.modo = b.dataset.m; salva("modo", S.modo); vPiano(); });
@@ -702,9 +707,9 @@ ${JSON.stringify(dati, null, 1)}
   return { dati, md };
 }
 function scarica(nome, testo, tipo) { const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([testo], { type: tipo })); a.download = nome; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); }
-function vArchivio() {
-  const nomi = { json: "JSON", pdf: "PDF", xlsx: "Excel" }, fam = S.famiglia.persone, id = S.piano?.id;
-  mostra(`<article class="scheda"><h3>Pacchetto per l'IA</h3>
+function htmlPacchetto() {
+  const fam = S.famiglia.persone;
+  return `<article class="scheda"><h3>Pacchetto per l'IA</h3>
       <p class="mu piccolo">Un unico file con persone, preferenze, prodotti, alimenti e piani recenti, più le istruzioni: caricalo in una IA (Claude, Gemini, ChatGPT…) per farti creare il file del piano, poi caricalo dalla scheda <a href="#/carica">Carica</a>.</p>
       ${!fam.length ? '<div class="avviso attenzione">Non ci sono persone: aggiungile nella scheda <a href="#/famiglia">Famiglia</a>.</div>' : ""}
       <div class="griglia-campi"><label class="campo">Il piano inizia il<input id="x-dal" type="date" value="${prossimoLunedi()}"></label>
@@ -713,7 +718,24 @@ function vArchivio() {
       <div class="chips" style="margin-top:10px"><label class="chip neutro" style="cursor:pointer"><input type="checkbox" id="x-rec" checked> piani recenti (per variare)</label><label class="chip neutro" style="cursor:pointer"><input type="checkbox" id="x-ali" checked> tabella degli alimenti</label></div>
       <label class="campo">Note per questa settimana (facoltative)<textarea id="x-nota" rows="2" placeholder="es. sabato siamo a cena fuori"></textarea></label>
       <div class="azioni"><button class="tasto pieno" id="x-md" type="button">Scarica per l'IA (.md)</button><button class="tasto" id="x-json" type="button">Scarica i dati (.json)</button><button class="tasto" id="x-copia" type="button">Copia il testo</button></div>
-      <p class="piccolo" id="x-esito" role="status"></p></article>
+      <p class="piccolo" id="x-esito" role="status"></p></article>`;
+}
+function leghiPacchetto() {
+  const esito = (t, c = "") => { const e = $("#x-esito"); e.textContent = t; e.className = "piccolo " + c; };
+  const prepara = async () => {
+    const o = { dal: $("#x-dal").value, giorni: parseInt($("#x-gg").value, 10), persone: [...document.querySelectorAll("#x-pers input:checked")].map(c => c.value), recenti: $("#x-rec").checked, alimenti: $("#x-ali").checked, nota: $("#x-nota").value.trim() };
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(o.dal)) { esito("Scegli la data di inizio.", "ko"); return null; }
+    if (!o.persone.length) { esito("Scegli almeno una persona (si aggiungono dalla scheda Famiglia).", "ko"); return null; }
+    esito("Preparo il pacchetto…"); return costruisciPacchetto(o);
+  };
+  const nota = r => { const kb = Math.round(new TextEncoder().encode(r.md).length / 1024); return `Pronto: ${r.dati.persone.length} persone, ${S.pref.frequenze && Object.keys(S.pref.frequenze).length} frequenze, ${S.pref.prodotti_abituali.length} prodotti, ${Object.keys(r.dati.alimenti_disponibili || {}).length} alimenti, ${r.dati.piani_recenti_da_non_ripetere.length} piani recenti (${kb} KB).`; };
+  $("#x-md").onclick = async () => { const r = await prepara(); if (r) { scarica(`pacchetto-ia-${r.dati.piano_da_creare.dal}.md`, r.md, "text/markdown"); esito(nota(r), "ok"); } };
+  $("#x-json").onclick = async () => { const r = await prepara(); if (r) { scarica(`dati-ia-${r.dati.piano_da_creare.dal}.json`, JSON.stringify(r.dati, null, 1), "application/json"); esito(nota(r), "ok"); } };
+  $("#x-copia").onclick = async () => { const r = await prepara(); if (!r) return; try { await navigator.clipboard.writeText(r.md); esito("Copiato. " + nota(r), "ok"); } catch { esito("Copia non riuscita: usa «Scarica per l'IA».", "ko"); } };
+}
+function vArchivio() {
+  const nomi = { json: "JSON", pdf: "PDF", xlsx: "Excel" }, fam = S.famiglia.persone, id = S.piano?.id;
+  mostra(`${htmlPacchetto()}
     <div class="intest"><h2>Archivio dei piani</h2><span class="mu">${S.indice.piani.length} salvati</span></div>
     ${S.indice.piani.length ? `<div class="elenco-piani">${S.indice.piani.map(v => `
     <div class="piano-riga ${v.id === id ? "attuale" : ""}"><div><h3>${esc(v.titolo)}${v.esempio ? ' <span class="etic t">esempio</span>' : ""}</h3><span class="mu piccolo">${data(v.dal)} – ${data(v.al)} · ${v.persone.map(esc).join(", ")}${v.costo_stimato ? " · " + euro(v.costo_stimato) : ""}</span></div>
@@ -737,21 +759,11 @@ function vArchivio() {
     $("#sel-piano").innerHTML = lista.map(p => `<option value="${esc(p.id)}">${esc(p.titolo)}${p.esempio ? " (esempio)" : ""}</option>`).join("");
     if (S.piano?.id === v.id) {
       if (lista.length) await caricaPiano((lista.find(p => !p.esempio) || lista[0]).id);
-      else { S.piano = null; S.voce = null; S.msg = `<div class="vuoto"><h3>Ancora nessun piano</h3><p>Caricalo dalla scheda <a href="#/carica">Carica</a>.</p></div>`; $("#sottotitolo").textContent = ""; }
+      else { S.piano = null; S.voce = null; S.msg = `<div class="vuoto"><h3>Ancora nessun piano</h3><p>Crealo con <a href="#/nuovo">Nuovo piano</a> o caricalo dalla scheda <a href="#/carica">Carica</a>.</p></div>`; $("#sottotitolo").textContent = ""; }
     } else $("#sel-piano").value = S.piano?.id || "";
     disegna();
   });
-  const esito = (t, c = "") => { const e = $("#x-esito"); e.textContent = t; e.className = "piccolo " + c; };
-  const prepara = async () => {
-    const o = { dal: $("#x-dal").value, giorni: parseInt($("#x-gg").value, 10), persone: [...document.querySelectorAll("#x-pers input:checked")].map(c => c.value), recenti: $("#x-rec").checked, alimenti: $("#x-ali").checked, nota: $("#x-nota").value.trim() };
-    if (!/^\d{4}-\d{2}-\d{2}$/.test(o.dal)) { esito("Scegli la data di inizio.", "ko"); return null; }
-    if (!o.persone.length) { esito("Scegli almeno una persona (si aggiungono dalla scheda Famiglia).", "ko"); return null; }
-    esito("Preparo il pacchetto…"); return costruisciPacchetto(o);
-  };
-  const nota = r => { const kb = Math.round(new TextEncoder().encode(r.md).length / 1024); return `Pronto: ${r.dati.persone.length} persone, ${S.pref.frequenze && Object.keys(S.pref.frequenze).length} frequenze, ${S.pref.prodotti_abituali.length} prodotti, ${Object.keys(r.dati.alimenti_disponibili || {}).length} alimenti, ${r.dati.piani_recenti_da_non_ripetere.length} piani recenti (${kb} KB).`; };
-  $("#x-md").onclick = async () => { const r = await prepara(); if (r) { scarica(`pacchetto-ia-${r.dati.piano_da_creare.dal}.md`, r.md, "text/markdown"); esito(nota(r), "ok"); } };
-  $("#x-json").onclick = async () => { const r = await prepara(); if (r) { scarica(`dati-ia-${r.dati.piano_da_creare.dal}.json`, JSON.stringify(r.dati, null, 1), "application/json"); esito(nota(r), "ok"); } };
-  $("#x-copia").onclick = async () => { const r = await prepara(); if (!r) return; try { await navigator.clipboard.writeText(r.md); esito("Copiato. " + nota(r), "ok"); } catch { esito("Copia non riuscita: usa «Scarica per l'IA».", "ko"); } };
+  leghiPacchetto();
 }
 
 /* ---------- Carica un piano (json -> inbox/ del repository, poi lo elabora GitHub) ---------- */
@@ -836,26 +848,27 @@ async function caricaUno(testo, nome, log) {
   }
   log(`${p.titolo}: ancora in attesa. Controlla la scheda Actions del repository: https://github.com/${CFG.repo}/actions`, "attenzione");
 }
-function vCarica() {
+function htmlCarica(nuovo = false) {
   const token = leggi("gh_token", "");
-  mostra(`<div class="intest"><h2>Carica un piano</h2></div>
-    ${!CFG.repo ? '<div class="avviso grave">Manca <code>dati/config.json</code>: non so in quale repository caricare.</div>' : ""}
+  return `    ${!CFG.repo ? '<div class="avviso grave">Manca <code>dati/config.json</code>: non so in quale repository caricare.</div>' : ""}
     <p class="mu">Scegli il file json preparato dall'assistente (o incollalo): il sito lo invia a GitHub, che calcola calorie e spesa, controlla il piano, crea pdf ed excel e aggiorna il sito.</p>
-    <article class="scheda"><h3>1. Token di GitHub</h3>
+    <article class="scheda"><h3>${nuovo ? "" : "1. "}Token di GitHub</h3>
       ${token ? `<p class="ok">Token salvato su questo dispositivo.</p><div class="azioni"><button class="tasto" id="verifica" type="button">Verifica</button><button class="tasto" id="togli" type="button">Rimuovi il token</button></div>`
       : `<p class="mu piccolo">Serve una sola volta. Su GitHub: <b>Settings → Developer settings → Personal access tokens → Fine-grained tokens → Generate new token</b>. Scegli <b>solo questo repository</b> (${esc(CFG.repo || "")}) e il permesso <b>Contents: Read and write</b>. Il token resta solo su questo dispositivo e viene inviato solo a GitHub, ma vale per tutti i siti <code>github.io</code> del tuo account su questo browser. Chiunque usi il tuo telefono potrebbe usarlo: scegli una scadenza breve e rimuovilo se non ti serve.</p>
       <p><a class="tasto" href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">Crea il token su GitHub</a></p>
       <label class="campo">Incolla qui il token<input id="tk" type="password" autocomplete="off" placeholder="github_pat_…"></label>
       <div class="azioni"><button class="tasto pieno" id="salvatk" type="button">Salva il token</button></div>`}
       <p class="piccolo" id="esito-tk" role="status"></p></article>
-    <article class="scheda"><h3>2. Il piano</h3>
+    <article class="scheda"><h3>${nuovo ? "" : "2. "}Il file del piano</h3>
       <label class="campo">Scegli uno o più file json<input id="file" type="file" accept=".json,application/json" multiple></label>
       <label class="campo">Oppure incolla il testo<textarea id="testo" rows="6" spellcheck="false" placeholder='{"id": "...", "titolo": "...", ...}'></textarea></label>
       <div class="azioni"><button class="tasto pieno" id="invia" type="button" ${token && CFG.repo ? "" : "disabled"}>Carica il piano</button><button class="tasto" id="ricarica" type="button">Ricarica</button></div>
-      <div id="registro" role="log" aria-live="polite"></div></article>`);
+      <div id="registro" role="log" aria-live="polite"></div></article>`;
+}
+function leghiCarica(rida) {
   const esito = (t, c = "") => { const e = $("#esito-tk"); e.textContent = t; e.className = "piccolo " + c; };
-  $("#salvatk")?.addEventListener("click", () => { const v = $("#tk").value.trim(); if (!v) return esito("Incolla il token.", "ko"); salva("gh_token", v); vCarica(); });
-  $("#togli")?.addEventListener("click", () => { salva("gh_token", ""); vCarica(); });
+  $("#salvatk")?.addEventListener("click", () => { const v = $("#tk").value.trim(); if (!v) return esito("Incolla il token.", "ko"); salva("gh_token", v); rida(); });
+  $("#togli")?.addEventListener("click", () => { salva("gh_token", ""); rida(); });
   $("#verifica")?.addEventListener("click", async () => {
     esito("Controllo…"); const r = await gh("GET", "").catch(() => ({ stato: 0 }));
     esito(r.stato === 200 && r.dati?.permissions?.push ? "Il token funziona e può scrivere." : r.stato === 401 ? "Token non valido o scaduto." : "Il token non può scrivere in questo repository.", r.stato === 200 && r.dati?.permissions?.push ? "ok" : "ko");
@@ -873,6 +886,23 @@ function vCarica() {
     catch (e) { log("Errore di rete: " + e.message, "grave"); }
     btn.disabled = false;
   };
+}
+function vNuovo() {
+  const n = S.indice?.piani.filter(x => !x.esempio).length || 0;
+  mostra(`<div class="intest"><h2>Nuovo piano alimentare</h2></div>
+    <p class="mu">Tre passi: prepara i dati per l'IA, fai creare il piano, caricalo qui. ${n ? `Ci sono già ${n} ${n === 1 ? "piano" : "piani"} (si trovano nell'<a href="#/archivio">Archivio</a>).` : ""}</p>
+    <h3 class="passo"><span>1</span>Prepara i dati per l'IA</h3>${htmlPacchetto()}
+    <h3 class="passo"><span>2</span>Fai creare il piano all'IA</h3>
+    <article class="scheda"><p>Apri Claude, Gemini o ChatGPT (meglio un progetto con le istruzioni già inserite), allega il file scaricato oppure incolla il testo copiato, e invia. L'IA risponde con un file <b>.json</b>: salvalo sul telefono.</p>
+      <p class="mu piccolo">Se invece ti risponde con del testo, copialo e incollalo nel passo 3.</p></article>
+    <h3 class="passo"><span>3</span>Carica il piano</h3>${htmlCarica(true)}`);
+  leghiPacchetto(); leghiCarica(vNuovo);
+}
+function vCarica() {
+  const token = leggi("gh_token", "");
+  mostra(`<div class="intest"><h2>Carica un piano</h2></div>
+    ${htmlCarica()}`);
+  leghiCarica(vCarica);
 }
 
 avvia();
