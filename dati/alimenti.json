@@ -712,6 +712,9 @@
    "categoria": "latticini",
    "contiene": [
     "lattosio"
+   ],
+   "tag": [
+    "formaggio"
    ]
   },
   "parmigiano": {
