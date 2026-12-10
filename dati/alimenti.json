@@ -700,6 +700,9 @@
    "categoria": "latticini",
    "contiene": [
     "lattosio"
+   ],
+   "tag": [
+    "formaggio"
    ]
   },
   "mozzarella": {
