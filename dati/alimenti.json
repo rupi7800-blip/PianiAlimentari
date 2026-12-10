@@ -1453,6 +1453,19 @@
    "reparto": "Dispensa",
    "categoria": "altro",
    "personale": true
+  },
+  "manzo": {
+   "kcal": 126,
+   "p": 18,
+   "c": 0,
+   "g": 6,
+   "euro_kg": 14,
+   "reparto": "Dispensa",
+   "categoria": "altro",
+   "alias": [
+    "ossobuco"
+   ],
+   "personale": true
   }
  }
 }
