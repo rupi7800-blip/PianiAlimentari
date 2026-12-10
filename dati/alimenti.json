@@ -1466,6 +1466,19 @@
     "ossobuco"
    ],
    "personale": true
+  },
+  "biancostato": {
+   "kcal": 146,
+   "p": 21.1,
+   "c": 0,
+   "g": 6.2,
+   "euro_kg": 10,
+   "reparto": "Dispensa",
+   "categoria": "altro",
+   "tag": [
+    "manzo"
+   ],
+   "personale": true
   }
  }
 }
