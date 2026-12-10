@@ -1473,12 +1473,12 @@
    "c": 0,
    "g": 6.2,
    "euro_kg": 10,
-   "reparto": "Dispensa",
+   "reparto": "Carne e pesce",
    "categoria": "altro",
+   "personale": true,
    "tag": [
     "manzo"
-   ],
-   "personale": true
+   ]
   }
  }
 }
