@@ -1,0 +1,852 @@
+{
+ "id": "2026-12-14-famiglia",
+ "titolo": "Piano alimentare invernale famiglia (14-20 dicembre 2026)",
+ "dal": "2026-12-14",
+ "al": "2026-12-20",
+ "stagione": "inverno",
+ "persone": [
+  {
+   "id": "roberto",
+   "nome": "Roberto",
+   "giorni": [
+    {
+     "giorno": "lunedì",
+     "data": "2026-12-14",
+     "pasti": [
+      {
+       "tipo": "colazione",
+       "piatto": "Pane integrale con burro, marmellata, latte intero, cioccolato fondente e mela",
+       "minuti": 10,
+       "ingredienti": [
+        { "nome": "pane integrale", "quantita": 90, "unita": "g" },
+        { "nome": "burro", "quantita": 15, "unita": "g" },
+        { "nome": "marmellata", "quantita": 20, "unita": "g" },
+        { "nome": "latte intero", "quantita": 250, "unita": "ml" },
+        { "nome": "cioccolato fondente", "quantita": 15, "unita": "g" },
+        { "nome": "mela", "quantita": 150, "unita": "g" }
+       ]
+      },
+      {
+       "tipo": "spuntino",
+       "piatto": "Yogurt bianco con noci",
+       "minuti": 5,
+       "ingredienti": [
+        { "nome": "yogurt bianco", "quantita": 150, "unita": "g" },
+        { "nome": "noci", "quantita": 20, "unita": "g" }
+       ]
+      },
+      {
+       "tipo": "pranzo",
+       "piatto": "Ossobuco con risotto alla milanese e spinaci saltati",
+       "minuti": 30,
+       "ingredienti": [
+        { "nome": "ossobuco", "quantita": 250, "unita": "g" },
+        { "nome": "riso", "quantita": 100, "unita": "g" },
+        { "nome": "spinaci", "quantita": 200, "unita": "g" },
+        { "nome": "olio extravergine", "quantita": 20, "unita": "ml" }
+       ]
+      },
+      {
+       "tipo": "merenda",
+       "piatto": "Pera e mandorle",
+       "minuti": 5,
+       "ingredienti": [
+        { "nome": "pera", "quantita": 180, "unita": "g" },
+        { "nome": "mandorle", "quantita": 20, "unita": "g" }
+       ]
+      },
+      {
+       "tipo": "cena",
+       "piatto": "Vellutata di zucca con parmigiano, pane integrale e olio extravergine",
+       "minuti": 25,
+       "ingredienti": [
+        { "nome": "zucca", "quantita": 350, "unita": "g" },
+        { "nome": "parmigiano", "quantita": 30, "unita": "g" },
+        { "nome": "pane integrale", "quantita": 80, "unita": "g" },
+        { "nome": "olio extravergine", "quantita": 15, "unita": "ml" }
+       ]
+      }
+     ]
+    },
+    {
+     "giorno": "martedì",
+     "data": "2026-12-15",
+     "pasti": [
+      {
+       "tipo": "colazione",
+       "piatto": "Pane bianco con ricotta, miele, latte intero e arancia",
+       "minuti": 10,
+       "ingredienti": [
+        { "nome": "pane bianco", "quantita": 90, "unita": "g" },
+        { "nome": "ricotta", "quantita": 120, "unita": "g" },
+        { "nome": "miele", "quantita": 15, "unita": "g" },
+        { "nome": "latte intero", "quantita": 250, "unita": "ml" },
+        { "nome": "arancia", "quantita": 200, "unita": "g" }
+       ]
+      },
+      {
+       "tipo": "spuntino",
+       "piatto": "Mandarini e nocciole",
+       "minuti": 5,
+       "ingredienti": [
+        { "nome": "mandarini", "quantita": 200, "unita": "g" },
+        { "nome": "nocciole", "quantita": 20, "unita": "g" }
+       ]
+      },
+      {
+       "tipo": "pranzo",
+       "piatto": "Couscous con petto di pollo, broccoli e olio extravergine",
+       "minuti": 25,
+       "ingredienti": [
+        { "nome": "couscous", "quantita": 110, "unita": "g" },
+        { "nome": "petto di pollo", "quantita": 220, "unita": "g" },
+        { "nome": "broccoli", "quantita": 250, "unita": "g" },
+        { "nome": "olio extravergine", "quantita": 20, "unita": "ml" }
+       ]
+      },
+      {
+       "tipo": "merenda",
+       "piatto": "Yogurt bianco con kiwi",
+       "minuti": 5,
+       "ingredienti": [
+        { "nome": "yogurt bianco", "quantita": 180, "unita": "g" },
+        { "nome": "kiwi", "quantita": 150, "unita": "g" }
+       ]
+      },
+      {
+       "tipo": "cena",
+       "piatto": "Frittata di uova con carciofi, pane integrale e olio extravergine",
+       "minuti": 25,
+       "ingredienti": [
+        { "nome": "uova", "quantita": 3, "unita": "pz" },
+        { "nome": "carciofi", "quantita": 250, "unita": "g" },
+        { "nome": "pane integrale", "quantita": 90, "unita": "g" },
+        { "nome": "olio extravergine", "quantita": 15, "unita": "ml" }
+       ]
+      }
+     ]
+    },
+    {
+     "giorno": "mercoledì",
+     "data": "2026-12-16",
+     "pasti": [
+      {
+       "tipo": "colazione",
+       "piatto": "Pane integrale con burro, marmellata, latte intero, cioccolato fondente e pera",
+       "minuti": 10,
+       "ingredienti": [
+        { "nome": "pane integrale", "quantita": 90, "unita": "g" },
+        { "nome": "burro", "quantita": 15, "unita": "g" },
+        { "nome": "marmellata", "quantita": 20, "unita": "g" },
+        { "nome": "latte intero", "quantita": 250, "unita": "ml" },
+        { "nome": "cioccolato fondente", "quantita": 15, "unita": "g" },
+        { "nome": "pera", "quantita": 160, "unita": "g" }
+       ]
+      },
+      {
+       "tipo": "spuntino",
+       "piatto": "Pompelmo e mandorle",
+       "minuti": 5,
+       "ingredienti": [
+        { "nome": "pompelmo", "quantita": 200, "unita": "g" },
+        { "nome": "mandorle", "quantita": 20, "unita": "g" }
+       ]
+      },
+      {
+       "tipo": "pranzo",
+       "piatto": "Merluzzo in umido con passata di pomodoro, patate e cavolo verza",
+       "minuti": 30,
+       "ingredienti": [
+        { "nome": "merluzzo", "quantita": 260, "unita": "g" },
+        { "nome": "passata di pomodoro", "quantita": 150, "unita": "g" },
+        { "nome": "patate", "quantita": 300, "unita": "g" },
+        { "nome": "cavolo verza", "quantita": 200, "unita": "g" },
+        { "nome": "olio extravergine", "quantita": 20, "unita": "ml" }
+       ]
+      },
+      {
+       "tipo": "merenda",
+       "piatto": "Mela e noci",
+       "minuti": 5,
+       "ingredienti": [
+        { "nome": "mela", "quantita": 180, "unita": "g" },
+        { "nome": "noci", "quantita": 20, "unita": "g" }
+       ]
+      },
+      {
+       "tipo": "cena",
+       "piatto": "Zuppa di lenticchie cotte, cavolfiore, pane integrale e olio extravergine",
+       "minuti": 25,
+       "ingredienti": [
+        { "nome": "lenticchie cotte", "quantita": 220, "unita": "g" },
+        { "nome": "cavolfiore", "quantita": 250, "unita": "g" },
+        { "nome": "pane integrale", "quantita": 90, "unita": "g" },
+        { "nome": "olio extravergine", "quantita": 15, "unita": "ml" }
+       ]
+      }
+     ]
+    },
+    {
+     "giorno": "giovedì",
+     "data": "2026-12-17",
+     "pasti": [
+      {
+       "tipo": "colazione",
+       "piatto": "Pane bianco con burro, miele, latte intero e kiwi",
+       "minuti": 10,
+       "ingredienti": [
+        { "nome": "pane bianco", "quantita": 95, "unita": "g" },
+        { "nome": "burro", "quantita": 15, "unita": "g" },
+        { "nome": "miele", "quantita": 15, "unita": "g" },
+        { "nome": "latte intero", "quantita": 250, "unita": "ml" },
+        { "nome": "kiwi", "quantita": 180, "unita": "g" }
+       ]
+      },
+      {
+       "tipo": "spuntino",
+       "piatto": "Yogurt bianco con mandarini",
+       "minuti": 5,
+       "ingredienti": [
+        { "nome": "yogurt bianco", "quantita": 180, "unita": "g" },
+        { "nome": "mandarini", "quantita": 180, "unita": "g" }
+       ]
+      },
+      {
+       "tipo": "pranzo",
+       "piatto": "Pasta di semola con ceci cotti, radicchio e olio extravergine",
+       "minuti": 25,
+       "ingredienti": [
+        { "nome": "pasta di semola", "quantita": 120, "unita": "g" },
+        { "nome": "ceci cotti", "quantita": 200, "unita": "g" },
+        { "nome": "radicchio", "quantita": 200, "unita": "g" },
+        { "nome": "olio extravergine", "quantita": 20, "unita": "ml" }
+       ]
+      },
+      {
+       "tipo": "merenda",
+       "piatto": "Arancia e nocciole",
+       "minuti": 5,
+       "ingredienti": [
+        { "nome": "arancia", "quantita": 200, "unita": "g" },
+        { "nome": "nocciole", "quantita": 20, "unita": "g" }
+       ]
+      },
+      {
+       "tipo": "cena",
+       "piatto": "Insalata di finocchi, arancia, mozzarella e pane integrale (leggera pre-aperitivo)",
+       "minuti": 15,
+       "ingredienti": [
+        { "nome": "finocchi", "quantita": 250, "unita": "g" },
+        { "nome": "arancia", "quantita": 150, "unita": "g" },
+        { "nome": "mozzarella", "quantita": 100, "unita": "g" },
+        { "nome": "pane integrale", "quantita": 70, "unita": "g" },
+        { "nome": "olio extravergine", "quantita": 15, "unita": "ml" }
+       ]
+      }
+     ]
+    },
+    {
+     "giorno": "venerdì",
+     "data": "2026-12-18",
+     "pasti": [
+      {
+       "tipo": "colazione",
+       "piatto": "Pane integrale con burro, marmellata, latte intero, cioccolato fondente e mela",
+       "minuti": 10,
+       "ingredienti": [
+        { "nome": "pane integrale", "quantita": 95, "unita": "g" },
+        { "nome": "burro", "quantita": 15, "unita": "g" },
+        { "nome": "marmellata", "quantita": 20, "unita": "g" },
+        { "nome": "latte intero", "quantita": 250, "unita": "ml" },
+        { "nome": "cioccolato fondente", "quantita": 15, "unita": "g" },
+        { "nome": "mela", "quantita": 160, "unita": "g" }
+       ]
+      },
+      {
+       "tipo": "spuntino",
+       "piatto": "Pera e mandorle",
+       "minuti": 5,
+       "ingredienti": [
+        { "nome": "pera", "quantita": 180, "unita": "g" },
+        { "nome": "mandorle", "quantita": 20, "unita": "g" }
+       ]
+      },
+      {
+       "tipo": "pranzo",
+       "piatto": "Biancostato di manzo brasato con patate dolci e spinaci",
+       "minuti": 30,
+       "ingredienti": [
+        { "nome": "biancostato", "quantita": 240, "unita": "g" },
+        { "nome": "patate dolci", "quantita": 320, "unita": "g" },
+        { "nome": "spinaci", "quantita": 200, "unita": "g" },
+        { "nome": "olio extravergine", "quantita": 20, "unita": "ml" }
+       ]
+      },
+      {
+       "tipo": "merenda",
+       "piatto": "Kiwi e noci",
+       "minuti": 5,
+       "ingredienti": [
+        { "nome": "kiwi", "quantita": 180, "unita": "g" },
+        { "nome": "noci", "quantita": 20, "unita": "g" }
+       ]
+      },
+      {
+       "tipo": "cena",
+       "piatto": "Castellino con radicchio ai ferri e pane integrale (leggera pre-aperitivo)",
+       "minuti": 15,
+       "ingredienti": [
+        { "nome": "castellino", "quantita": 60, "unita": "g" },
+        { "nome": "radicchio", "quantita": 250, "unita": "g" },
+        { "nome": "pane integrale", "quantita": 70, "unita": "g" },
+        { "nome": "olio extravergine", "quantita": 15, "unita": "ml" }
+       ]
+      }
+     ]
+    },
+    {
+     "giorno": "sabato",
+     "data": "2026-12-19",
+     "pasti": [
+      {
+       "tipo": "colazione",
+       "piatto": "Pane bianco con ricotta, marmellata, latte intero e pompelmo",
+       "minuti": 10,
+       "ingredienti": [
+        { "nome": "pane bianco", "quantita": 95, "unita": "g" },
+        { "nome": "ricotta", "quantita": 120, "unita": "g" },
+        { "nome": "marmellata", "quantita": 20, "unita": "g" },
+        { "nome": "latte intero", "quantita": 250, "unita": "ml" },
+        { "nome": "pompelmo", "quantita": 200, "unita": "g" }
+       ]
+      },
+      {
+       "tipo": "spuntino",
+       "piatto": "Mandarini e nocciole",
+       "minuti": 5,
+       "ingredienti": [
+        { "nome": "mandarini", "quantita": 200, "unita": "g" },
+        { "nome": "nocciole", "quantita": 20, "unita": "g" }
+       ]
+      },
+      {
+       "tipo": "pranzo",
+       "piatto": "Lonza di maiale arrosto con zucca al forno, cavolo verza e pane integrale",
+       "minuti": 30,
+       "ingredienti": [
+        { "nome": "lonza di maiale", "quantita": 230, "unita": "g" },
+        { "nome": "zucca", "quantita": 350, "unita": "g" },
+        { "nome": "cavolo verza", "quantita": 200, "unita": "g" },
+        { "nome": "pane integrale", "quantita": 100, "unita": "g" },
+        { "nome": "olio extravergine", "quantita": 20, "unita": "ml" }
+       ]
+      },
+      {
+       "tipo": "merenda",
+       "piatto": "Yogurt bianco con pera e cioccolato fondente",
+       "minuti": 5,
+       "ingredienti": [
+        { "nome": "yogurt bianco", "quantita": 150, "unita": "g" },
+        { "nome": "pera", "quantita": 150, "unita": "g" },
+        { "nome": "cioccolato fondente", "quantita": 15, "unita": "g" }
+       ]
+      },
+      {
+       "tipo": "cena",
+       "piatto": "Uova strapazzate con broccoli, pane integrale e olio extravergine",
+       "minuti": 20,
+       "ingredienti": [
+        { "nome": "uova", "quantita": 3, "unita": "pz" },
+        { "nome": "broccoli", "quantita": 250, "unita": "g" },
+        { "nome": "pane integrale", "quantita": 90, "unita": "g" },
+        { "nome": "olio extravergine", "quantita": 15, "unita": "ml" }
+       ]
+      }
+     ]
+    },
+    {
+     "giorno": "domenica",
+     "data": "2026-12-20",
+     "pasti": [
+      {
+       "tipo": "colazione",
+       "piatto": "Pane integrale con burro, miele, latte intero, cioccolato fondente e arancia",
+       "minuti": 10,
+       "ingredienti": [
+        { "nome": "pane integrale", "quantita": 95, "unita": "g" },
+        { "nome": "burro", "quantita": 15, "unita": "g" },
+        { "nome": "miele", "quantita": 15, "unita": "g" },
+        { "nome": "latte intero", "quantita": 250, "unita": "ml" },
+        { "nome": "cioccolato fondente", "quantita": 15, "unita": "g" },
+        { "nome": "arancia", "quantita": 180, "unita": "g" }
+       ]
+      },
+      {
+       "tipo": "spuntino",
+       "piatto": "Mela e mandorle",
+       "minuti": 5,
+       "ingredienti": [
+        { "nome": "mela", "quantita": 180, "unita": "g" },
+        { "nome": "mandorle", "quantita": 20, "unita": "g" }
+       ]
+      },
+      {
+       "tipo": "pranzo",
+       "piatto": "Pollo alla cacciatora con passata di pomodoro, polenta e carciofi",
+       "minuti": 30,
+       "ingredienti": [
+        { "nome": "pollo", "quantita": 250, "unita": "g" },
+        { "nome": "passata di pomodoro", "quantita": 150, "unita": "g" },
+        { "nome": "polenta (farina di mais)", "quantita": 120, "unita": "g" },
+        { "nome": "carciofi", "quantita": 200, "unita": "g" },
+        { "nome": "olio extravergine", "quantita": 20, "unita": "ml" }
+       ]
+      },
+      {
+       "tipo": "merenda",
+       "piatto": "Kiwi e noci",
+       "minuti": 5,
+       "ingredienti": [
+        { "nome": "kiwi", "quantita": 180, "unita": "g" },
+        { "nome": "noci", "quantita": 20, "unita": "g" }
+       ]
+      },
+      {
+       "tipo": "cena",
+       "piatto": "Zuppa di fagioli cannellini cotti con finocchi, pane integrale e olio extravergine",
+       "minuti": 25,
+       "ingredienti": [
+        { "nome": "fagioli cannellini cotti", "quantita": 220, "unita": "g" },
+        { "nome": "finocchi", "quantita": 250, "unita": "g" },
+        { "nome": "pane integrale", "quantita": 80, "unita": "g" },
+        { "nome": "olio extravergine", "quantita": 15, "unita": "ml" }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "alice",
+   "nome": "Alice",
+   "giorni": [
+    {
+     "giorno": "lunedì",
+     "data": "2026-12-14",
+     "pasti": [
+      {
+       "tipo": "colazione",
+       "piatto": "Pane integrale con burro, marmellata, latte intero, cioccolato fondente e mela",
+       "minuti": 10,
+       "ingredienti": [
+        { "nome": "pane integrale", "quantita": 60, "unita": "g" },
+        { "nome": "burro", "quantita": 10, "unita": "g" },
+        { "nome": "marmellata", "quantita": 15, "unita": "g" },
+        { "nome": "latte intero", "quantita": 200, "unita": "ml" },
+        { "nome": "cioccolato fondente", "quantita": 10, "unita": "g" },
+        { "nome": "mela", "quantita": 120, "unita": "g" }
+       ]
+      },
+      {
+       "tipo": "spuntino",
+       "piatto": "Yogurt bianco con noci",
+       "minuti": 5,
+       "ingredienti": [
+        { "nome": "yogurt bianco", "quantita": 125, "unita": "g" },
+        { "nome": "noci", "quantita": 12, "unita": "g" }
+       ]
+      },
+      {
+       "tipo": "pranzo",
+       "piatto": "Ossobuco con risotto alla milanese e spinaci saltati",
+       "minuti": 30,
+       "ingredienti": [
+        { "nome": "ossobuco", "quantita": 180, "unita": "g" },
+        { "nome": "riso", "quantita": 70, "unita": "g" },
+        { "nome": "spinaci", "quantita": 180, "unita": "g" },
+        { "nome": "olio extravergine", "quantita": 15, "unita": "ml" }
+       ]
+      },
+      {
+       "tipo": "merenda",
+       "piatto": "Pera e mandorle",
+       "minuti": 5,
+       "ingredienti": [
+        { "nome": "pera", "quantita": 150, "unita": "g" },
+        { "nome": "mandorle", "quantita": 12, "unita": "g" }
+       ]
+      },
+      {
+       "tipo": "cena",
+       "piatto": "Vellutata di zucca con parmigiano, pane integrale e olio extravergine",
+       "minuti": 25,
+       "ingredienti": [
+        { "nome": "zucca", "quantita": 280, "unita": "g" },
+        { "nome": "parmigiano", "quantita": 25, "unita": "g" },
+        { "nome": "pane integrale", "quantita": 50, "unita": "g" },
+        { "nome": "olio extravergine", "quantita": 10, "unita": "ml" }
+       ]
+      }
+     ]
+    },
+    {
+     "giorno": "martedì",
+     "data": "2026-12-15",
+     "pasti": [
+      {
+       "tipo": "colazione",
+       "piatto": "Pane bianco con ricotta, miele, latte intero e arancia",
+       "minuti": 10,
+       "ingredienti": [
+        { "nome": "pane bianco", "quantita": 60, "unita": "g" },
+        { "nome": "ricotta", "quantita": 90, "unita": "g" },
+        { "nome": "miele", "quantita": 10, "unita": "g" },
+        { "nome": "latte intero", "quantita": 200, "unita": "ml" },
+        { "nome": "arancia", "quantita": 150, "unita": "g" }
+       ]
+      },
+      {
+       "tipo": "spuntino",
+       "piatto": "Mandarini e nocciole",
+       "minuti": 5,
+       "ingredienti": [
+        { "nome": "mandarini", "quantita": 150, "unita": "g" },
+        { "nome": "nocciole", "quantita": 12, "unita": "g" }
+       ]
+      },
+      {
+       "tipo": "pranzo",
+       "piatto": "Couscous con petto di pollo, broccoli e olio extravergine",
+       "minuti": 25,
+       "ingredienti": [
+        { "nome": "couscous", "quantita": 75, "unita": "g" },
+        { "nome": "petto di pollo", "quantita": 160, "unita": "g" },
+        { "nome": "broccoli", "quantita": 200, "unita": "g" },
+        { "nome": "olio extravergine", "quantita": 15, "unita": "ml" }
+       ]
+      },
+      {
+       "tipo": "merenda",
+       "piatto": "Yogurt bianco con kiwi",
+       "minuti": 5,
+       "ingredienti": [
+        { "nome": "yogurt bianco", "quantita": 150, "unita": "g" },
+        { "nome": "kiwi", "quantita": 120, "unita": "g" }
+       ]
+      },
+      {
+       "tipo": "cena",
+       "piatto": "Frittata di uova con carciofi, pane integrale e olio extravergine",
+       "minuti": 25,
+       "ingredienti": [
+        { "nome": "uova", "quantita": 2, "unita": "pz" },
+        { "nome": "carciofi", "quantita": 200, "unita": "g" },
+        { "nome": "pane integrale", "quantita": 60, "unita": "g" },
+        { "nome": "olio extravergine", "quantita": 12, "unita": "ml" }
+       ]
+      }
+     ]
+    },
+    {
+     "giorno": "mercoledì",
+     "data": "2026-12-16",
+     "pasti": [
+      {
+       "tipo": "colazione",
+       "piatto": "Pane integrale con burro, marmellata, latte intero, cioccolato fondente e pera",
+       "minuti": 10,
+       "ingredienti": [
+        { "nome": "pane integrale", "quantita": 60, "unita": "g" },
+        { "nome": "burro", "quantita": 10, "unita": "g" },
+        { "nome": "marmellata", "quantita": 15, "unita": "g" },
+        { "nome": "latte intero", "quantita": 200, "unita": "ml" },
+        { "nome": "cioccolato fondente", "quantita": 10, "unita": "g" },
+        { "nome": "pera", "quantita": 130, "unita": "g" }
+       ]
+      },
+      {
+       "tipo": "spuntino",
+       "piatto": "Pompelmo e mandorle",
+       "minuti": 5,
+       "ingredienti": [
+        { "nome": "pompelmo", "quantita": 150, "unita": "g" },
+        { "nome": "mandorle", "quantita": 12, "unita": "g" }
+       ]
+      },
+      {
+       "tipo": "pranzo",
+       "piatto": "Merluzzo in umido con passata di pomodoro, patate e cavolo verza",
+       "minuti": 30,
+       "ingredienti": [
+        { "nome": "merluzzo", "quantita": 200, "unita": "g" },
+        { "nome": "passata di pomodoro", "quantita": 120, "unita": "g" },
+        { "nome": "patate", "quantita": 200, "unita": "g" },
+        { "nome": "cavolo verza", "quantita": 180, "unita": "g" },
+        { "nome": "olio extravergine", "quantita": 15, "unita": "ml" }
+       ]
+      },
+      {
+       "tipo": "merenda",
+       "piatto": "Mela e noci",
+       "minuti": 5,
+       "ingredienti": [
+        { "nome": "mela", "quantita": 140, "unita": "g" },
+        { "nome": "noci", "quantita": 12, "unita": "g" }
+       ]
+      },
+      {
+       "tipo": "cena",
+       "piatto": "Zuppa di lenticchie cotte, cavolfiore, pane integrale e olio extravergine",
+       "minuti": 25,
+       "ingredienti": [
+        { "nome": "lenticchie cotte", "quantita": 160, "unita": "g" },
+        { "nome": "cavolfiore", "quantita": 200, "unita": "g" },
+        { "nome": "pane integrale", "quantita": 60, "unita": "g" },
+        { "nome": "olio extravergine", "quantita": 12, "unita": "ml" }
+       ]
+      }
+     ]
+    },
+    {
+     "giorno": "giovedì",
+     "data": "2026-12-17",
+     "pasti": [
+      {
+       "tipo": "colazione",
+       "piatto": "Pane bianco con burro, miele, latte intero e kiwi",
+       "minuti": 10,
+       "ingredienti": [
+        { "nome": "pane bianco", "quantita": 65, "unita": "g" },
+        { "nome": "burro", "quantita": 10, "unita": "g" },
+        { "nome": "miele", "quantita": 10, "unita": "g" },
+        { "nome": "latte intero", "quantita": 200, "unita": "ml" },
+        { "nome": "kiwi", "quantita": 140, "unita": "g" }
+       ]
+      },
+      {
+       "tipo": "spuntino",
+       "piatto": "Yogurt bianco con mandarini",
+       "minuti": 5,
+       "ingredienti": [
+        { "nome": "yogurt bianco", "quantita": 140, "unita": "g" },
+        { "nome": "mandarini", "quantita": 150, "unita": "g" }
+       ]
+      },
+      {
+       "tipo": "pranzo",
+       "piatto": "Pasta di semola con ceci cotti, radicchio e olio extravergine",
+       "minuti": 25,
+       "ingredienti": [
+        { "nome": "pasta di semola", "quantita": 80, "unita": "g" },
+        { "nome": "ceci cotti", "quantita": 150, "unita": "g" },
+        { "nome": "radicchio", "quantita": 180, "unita": "g" },
+        { "nome": "olio extravergine", "quantita": 15, "unita": "ml" }
+       ]
+      },
+      {
+       "tipo": "merenda",
+       "piatto": "Arancia e nocciole",
+       "minuti": 5,
+       "ingredienti": [
+        { "nome": "arancia", "quantita": 150, "unita": "g" },
+        { "nome": "nocciole", "quantita": 12, "unita": "g" }
+       ]
+      },
+      {
+       "tipo": "cena",
+       "piatto": "Insalata di finocchi, arancia, mozzarella e pane integrale (leggera pre-aperitivo)",
+       "minuti": 15,
+       "ingredienti": [
+        { "nome": "finocchi", "quantita": 200, "unita": "g" },
+        { "nome": "arancia", "quantita": 120, "unita": "g" },
+        { "nome": "mozzarella", "quantita": 80, "unita": "g" },
+        { "nome": "pane integrale", "quantita": 50, "unita": "g" },
+        { "nome": "olio extravergine", "quantita": 10, "unita": "ml" }
+       ]
+      }
+     ]
+    },
+    {
+     "giorno": "venerdì",
+     "data": "2026-12-18",
+     "pasti": [
+      {
+       "tipo": "colazione",
+       "piatto": "Pane integrale con burro, marmellata, latte intero, cioccolato fondente e mela",
+       "minuti": 10,
+       "ingredienti": [
+        { "nome": "pane integrale", "quantita": 65, "unita": "g" },
+        { "nome": "burro", "quantita": 10, "unita": "g" },
+        { "nome": "marmellata", "quantita": 15, "unita": "g" },
+        { "nome": "latte intero", "quantita": 200, "unita": "ml" },
+        { "nome": "cioccolato fondente", "quantita": 10, "unita": "g" },
+        { "nome": "mela", "quantita": 130, "unita": "g" }
+       ]
+      },
+      {
+       "tipo": "spuntino",
+       "piatto": "Pera e mandorle",
+       "minuti": 5,
+       "ingredienti": [
+        { "nome": "pera", "quantita": 140, "unita": "g" },
+        { "nome": "mandorle", "quantita": 12, "unita": "g" }
+       ]
+      },
+      {
+       "tipo": "pranzo",
+       "piatto": "Biancostato di manzo brasato con patate dolci e spinaci",
+       "minuti": 30,
+       "ingredienti": [
+        { "nome": "biancostato", "quantita": 180, "unita": "g" },
+        { "nome": "patate dolci", "quantita": 220, "unita": "g" },
+        { "nome": "spinaci", "quantita": 180, "unita": "g" },
+        { "nome": "olio extravergine", "quantita": 15, "unita": "ml" }
+       ]
+      },
+      {
+       "tipo": "merenda",
+       "piatto": "Kiwi e noci",
+       "minuti": 5,
+       "ingredienti": [
+        { "nome": "kiwi", "quantita": 140, "unita": "g" },
+        { "nome": "noci", "quantita": 12, "unita": "g" }
+       ]
+      },
+      {
+       "tipo": "cena",
+       "piatto": "Castellino con radicchio ai ferri e pane integrale (leggera pre-aperitivo)",
+       "minuti": 15,
+       "ingredienti": [
+        { "nome": "castellino", "quantita": 45, "unita": "g" },
+        { "nome": "radicchio", "quantita": 200, "unita": "g" },
+        { "nome": "pane integrale", "quantita": 50, "unita": "g" },
+        { "nome": "olio extravergine", "quantita": 10, "unita": "ml" }
+       ]
+      }
+     ]
+    },
+    {
+     "giorno": "sabato",
+     "data": "2026-12-19",
+     "pasti": [
+      {
+       "tipo": "colazione",
+       "piatto": "Pane bianco con ricotta, marmellata, latte intero e pompelmo",
+       "minuti": 10,
+       "ingredienti": [
+        { "nome": "pane bianco", "quantita": 65, "unita": "g" },
+        { "nome": "ricotta", "quantita": 90, "unita": "g" },
+        { "nome": "marmellata", "quantita": 15, "unita": "g" },
+        { "nome": "latte intero", "quantita": 200, "unita": "ml" },
+        { "nome": "pompelmo", "quantita": 150, "unita": "g" }
+       ]
+      },
+      {
+       "tipo": "spuntino",
+       "piatto": "Mandarini e nocciole",
+       "minuti": 5,
+       "ingredienti": [
+        { "nome": "mandarini", "quantita": 150, "unita": "g" },
+        { "nome": "nocciole", "quantita": 12, "unita": "g" }
+       ]
+      },
+      {
+       "tipo": "pranzo",
+       "piatto": "Lonza di maiale arrosto con zucca al forno, cavolo verza e pane integrale",
+       "minuti": 30,
+       "ingredienti": [
+        { "nome": "lonza di maiale", "quantita": 170, "unita": "g" },
+        { "nome": "zucca", "quantita": 260, "unita": "g" },
+        { "nome": "cavolo verza", "quantita": 180, "unita": "g" },
+        { "nome": "pane integrale", "quantita": 65, "unita": "g" },
+        { "nome": "olio extravergine", "quantita": 15, "unita": "ml" }
+       ]
+      },
+      {
+       "tipo": "merenda",
+       "piatto": "Yogurt bianco con pera e cioccolato fondente",
+       "minuti": 5,
+       "ingredienti": [
+        { "nome": "yogurt bianco", "quantita": 125, "unita": "g" },
+        { "nome": "pera", "quantita": 120, "unita": "g" },
+        { "nome": "cioccolato fondente", "quantita": 10, "unita": "g" }
+       ]
+      },
+      {
+       "tipo": "cena",
+       "piatto": "Uova strapazzate con broccoli, pane integrale e olio extravergine",
+       "minuti": 20,
+       "ingredienti": [
+        { "nome": "uova", "quantita": 2, "unita": "pz" },
+        { "nome": "broccoli", "quantita": 200, "unita": "g" },
+        { "nome": "pane integrale", "quantita": 60, "unita": "g" },
+        { "nome": "olio extravergine", "quantita": 12, "unita": "ml" }
+       ]
+      }
+     ]
+    },
+    {
+     "giorno": "domenica",
+     "data": "2026-12-20",
+     "pasti": [
+      {
+       "tipo": "colazione",
+       "piatto": "Pane integrale con burro, miele, latte intero, cioccolato fondente e arancia",
+       "minuti": 10,
+       "ingredienti": [
+        { "nome": "pane integrale", "quantita": 65, "unita": "g" },
+        { "nome": "burro", "quantita": 10, "unita": "g" },
+        { "nome": "miele", "quantita": 10, "unita": "g" },
+        { "nome": "latte intero", "quantita": 200, "unita": "ml" },
+        { "nome": "cioccolato fondente", "quantita": 10, "unita": "g" },
+        { "nome": "arancia", "quantita": 150, "unita": "g" }
+       ]
+      },
+      {
+       "tipo": "spuntino",
+       "piatto": "Mela e mandorle",
+       "minuti": 5,
+       "ingredienti": [
+        { "nome": "mela", "quantita": 140, "unita": "g" },
+        { "nome": "mandorle", "quantita": 12, "unita": "g" }
+       ]
+      },
+      {
+       "tipo": "pranzo",
+       "piatto": "Pollo alla cacciatora con passata di pomodoro, polenta e carciofi",
+       "minuti": 30,
+       "ingredienti": [
+        { "nome": "pollo", "quantita": 180, "unita": "g" },
+        { "nome": "passata di pomodoro", "quantita": 120, "unita": "g" },
+        { "nome": "polenta (farina di mais)", "quantita": 85, "unita": "g" },
+        { "nome": "carciofi", "quantita": 180, "unita": "g" },
+        { "nome": "olio extravergine", "quantita": 15, "unita": "ml" }
+       ]
+      },
+      {
+       "tipo": "merenda",
+       "piatto": "Kiwi e noci",
+       "minuti": 5,
+       "ingredienti": [
+        { "nome": "kiwi", "quantita": 140, "unita": "g" },
+        { "nome": "noci", "quantita": 12, "unita": "g" }
+       ]
+      },
+      {
+       "tipo": "cena",
+       "piatto": "Zuppa di fagioli cannellini cotti con finocchi, pane integrale e olio extravergine",
+       "minuti": 25,
+       "ingredienti": [
+        { "nome": "fagioli cannellini cotti", "quantita": 160, "unita": "g" },
+        { "nome": "finocchi", "quantita": 200, "unita": "g" },
+        { "nome": "pane integrale", "quantita": 55, "unita": "g" },
+        { "nome": "olio extravergine", "quantita": 12, "unita": "ml" }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
+
