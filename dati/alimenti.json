@@ -1440,9 +1440,12 @@
    "c": 0.4,
    "g": 0.8,
    "euro_kg": 19.9,
-   "reparto": "Dispensa",
+   "reparto": "Carne e pesce",
    "categoria": "pesce",
-   "personale": true
+   "personale": true,
+   "tag": [
+    "pesce"
+   ]
   },
   "biancostato": {
    "kcal": 146,
