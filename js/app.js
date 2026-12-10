@@ -272,7 +272,7 @@ function vFamiglia() {
     ${form}${fam.length ? `<div class="griglia">${fam.map(scheda).join("")}</div>` : (ed ? "" : '<div class="vuoto"><h3>Nessuna persona</h3><p>Aggiungi la prima persona: serviranno nome, età, peso, altezza e attività.</p></div>')}
     ${nelPiano}`);
   $("#agg").onclick = () => { S.edita = "nuovo"; vFamiglia(); $("#f-nome")?.focus(); };
-  document.querySelectorAll("[data-mod]").forEach(b => b.onclick = () => { S.edita = b.dataset.mod; vFamiglia(); $("#fp").scrollIntoView({ behavior: "smooth", block: "start" }); });
+  document.querySelectorAll("[data-mod]").forEach(b => b.onclick = () => { S.edita = b.dataset.mod; vFamiglia(); $("#fp").scrollIntoView({ block: "start" }); });
   if (!ed) return;
   const leggiForm = () => ({ nome: $("#f-nome").value.trim(), sesso: $("#f-sesso").value, eta: parseInt($("#f-eta").value, 10), peso_kg: parseFloat($("#f-peso").value), altezza_cm: parseInt($("#f-alt").value, 10), attivita: $("#f-att").value, obiettivo: $("#f-obi").value, alimentazione: $("#f-dieta").value });
   const anteprima = () => { const f = leggiForm(), k = fabbisogno(f), v = parseInt($("#f-kcal").value, 10); $("#f-prev").textContent = v ? `Userai ${v} kcal al giorno.` : k ? `Calcolo automatico: circa ${k} kcal al giorno.` : ""; };
@@ -387,7 +387,7 @@ function vDispensa() {
   const v0 = ed && ed !== "nuovo" ? S.alimenti[ed] : null, vv = v0 || {};
   const opz = (a, sel) => a.map(x => `<option ${x === sel ? "selected" : ""}>${esc(x)}</option>`).join("");
   const form = !ed ? "" : `<form class="scheda" id="fa" style="border-color:var(--ac);border-width:2px" novalidate><h3>${v0 ? "Modifica " + esc(ed) : "Nuovo alimento"}</h3>
-    <label class="campo">Nome<input id="a-nome" value="${esc(v0 ? ed : "")}" ${v0 ? "readonly" : ""} placeholder="es. petto di tacchino" maxlength="60"></label>
+    <label class="campo">Nome<input id="a-nome" value="${esc(v0 ? ed : "")}" autocomplete="off" placeholder="es. petto di tacchino" maxlength="60"></label>
     <div class="azioni" style="margin:0 0 6px"><button class="tasto" type="button" id="a-cerca-val">Cerca i valori nutrizionali</button></div>
     <div id="a-ris-val" role="status" aria-live="polite"></div>
     <p class="mu piccolo" style="margin:0 0 10px">Cerca il nome nella banca dati pubblica Open Food Facts (solo il nome viene inviato) e compila i valori per 100 g: sono prodotti confezionati, scegli quello più simile e controlla.</p>
@@ -430,7 +430,7 @@ function vDispensa() {
       const k = c.dataset.u, orig = usabile(S.alimenti[k]); if (c.checked === orig) delete D.mod[k]; else D.mod[k] = c.checked;
       c.closest(".al-riga").classList.toggle("off", !c.checked); barra();
     });
-    $("#a-elenco").querySelectorAll("[data-m]").forEach(b => b.onclick = () => { D.form = b.dataset.m; vDispensa(); $("#fa").scrollIntoView({ behavior: "smooth", block: "start" }); });
+    $("#a-elenco").querySelectorAll("[data-m]").forEach(b => b.onclick = () => { D.form = b.dataset.m; vDispensa(); $("#fa").scrollIntoView({ block: "start" }); });
   };
   const barra = () => {
     const n = Object.keys(D.mod).length;
@@ -454,7 +454,7 @@ function vDispensa() {
     } catch (e) { ris.className = "piccolo ko"; ris.textContent = "Esportazione non riuscita: " + e.message; }
   });
   $("#a-cerca").oninput = e => { D.cerca = e.target.value; disegnaElenco(); };
-  $("#a-nuovo").onclick = () => { D.form = "nuovo"; vDispensa(); $("#fa").scrollIntoView({ behavior: "smooth", block: "start" }); $("#a-nome").focus(); };
+  $("#a-nuovo").onclick = () => { D.form = "nuovo"; vDispensa(); $("#fa").scrollIntoView({ block: "start" }); $("#a-nome").focus(); };
   if (!ed) return;
   $("#a-annulla").onclick = () => { D.form = null; vDispensa(); };
   $("#a-cerca-val").onclick = async () => {
@@ -486,12 +486,18 @@ function vDispensa() {
       r = await modificaAlimenti(al => {  // controlli sulla versione di GitHub, non su quella vista
         const dup = trovaNome(al, x.nome, v0 ? ed : ""); if (dup) throw new Error(`«${x.nome}» c'è già (${dup[0]}).`);
         for (const a of x.alias) { const d = trovaNome(al, a, v0 ? ed : ""); if (d) throw new Error(`L'altro nome «${a}» è già di «${d[0]}».`); }
-        if (v0) { if (!al[ed]) throw new Error("L'alimento non esiste più su GitHub: ricarica la pagina."); const resto = Object.fromEntries(Object.entries(al[ed]).filter(([k]) => !CAMPI_FORM.includes(k))); al[ed] = { ...resto, ...x.voce }; }
+        if (v0) {
+          if (!al[ed]) throw new Error("L'alimento non esiste più su GitHub: ricarica la pagina.");
+          const resto = Object.fromEntries(Object.entries(al[ed]).filter(([k]) => !CAMPI_FORM.includes(k))), voce = { ...resto, ...x.voce };
+          if (x.nome !== ed) {  // rinomina: il vecchio nome resta come «altro nome», così i piani già fatti e l'IA lo riconoscono ancora
+            voce.alias = [...new Set([ed, ...(voce.alias || [])])].filter(a => nrm(a) !== nrm(x.nome)); delete al[ed]; al[x.nome] = voce;
+          } else { if (voce.alias && !voce.alias.length) delete voce.alias; al[ed] = voce; }
+        }
         else al[x.nome] = { ...x.voce, personale: true };
       }, v0 ? `Dispensa: aggiorna ${ed}` : `Dispensa: aggiungi ${x.nome}`);
     } catch (e) { r = { ok: false, testo: "Errore di rete: " + e.message }; }
     if (!r.ok) { btn.disabled = false; return ($("#a-err").textContent = r.testo); }
-    S.alimenti = r.alimenti; aggiornaOpzFreq(); delete D.mod[v0 ? ed : x.nome]; D.form = null; D.msg = `«${v0 ? ed : x.nome}» salvato su GitHub. Il sito online si aggiorna entro un minuto.`; vDispensa();
+    S.alimenti = r.alimenti; aggiornaOpzFreq(); delete D.mod[ed]; delete D.mod[x.nome]; D.form = null; D.msg = v0 && x.nome !== ed ? `«${ed}» rinominato in «${x.nome}» (il vecchio nome resta come altro nome) e salvato su GitHub. Il sito online si aggiorna entro un minuto.` : `«${x.nome}» salvato su GitHub. Il sito online si aggiorna entro un minuto.`; vDispensa();
   });
 }
 
@@ -616,7 +622,7 @@ function vRegole() {
     <article class="scheda"><h3>Stagione e zona</h3><p>${pr.solo_stagione ? "Solo frutta e verdura di stagione." : "Anche fuori stagione."} ${esc(ZONE.find(z => z[0] === pr.zona)?.[1] || "Tutta Italia")}.</p></article>
     ${pr.note ? `<article class="scheda"><h3>Note</h3><p>${esc(pr.note)}</p></article>` : ""}
     ${p?.note ? `<article class="scheda"><h3>Note del piano</h3><p>${esc(p.note)}</p></article>` : ""}</div>`);
-  $("#r-mod").onclick = () => { S.editaPref = true; vRegole(); $("#fr").scrollIntoView({ behavior: "smooth", block: "start" }); };
+  $("#r-mod").onclick = () => { S.editaPref = true; vRegole(); $("#fr").scrollIntoView({ block: "start" }); };
   if (!ed) return;
   $("#r-annulla").onclick = () => { S.editaPref = false; vRegole(); };
   const legaRiga = r => { r.querySelector(".f-x").onclick = () => r.remove(); r.querySelector(".f-m").onchange = e => { r.querySelector(".f-n2").hidden = e.target.value !== "tra"; }; };

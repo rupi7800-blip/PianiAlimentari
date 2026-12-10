@@ -230,3 +230,5 @@ code{background:var(--sf2);border:1px solid var(--line);border-radius:6px;paddin
   .marchio strong{font-size:1.05rem}.icona{width:38px;height:38px}
 }
 .icona{color:var(--fg)}
+#fp,#fr,#fa{scroll-margin-top:120px}
+#vista>form,#vista>details{animation:none}
