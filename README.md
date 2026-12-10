@@ -6,6 +6,7 @@ Sito di consultazione dei piani alimentari della famiglia (solo lettura, nessuna
 - **Sezioni:** Piano (giorno e settimana), Spesa (per persona o famiglia, con budget), Famiglia (profili modificabili: il salvataggio aggiorna il repository), Dispensa e stagione, Regole, Archivio (scarico json, pdf, excel e **pacchetto per l'IA** con tutti i dati), Carica (nuovo piano). Le Regole (preferenze, prodotti abituali, pasti fissi) si modificano dal sito come i profili.
 - **Struttura:** `index.html`, `css/`, `js/` il sito · `dati/` piani e indice · `backup/` copie json, pdf, xlsx · `tools/` pubblicazione · `docs/` schema e istruzioni.
 - **Pubblicare un piano:** scheda **Carica** del sito (serve un token GitHub personale, una volta), oppure json in `inbox/` da GitHub: GitHub calcola calorie, macro e spesa, controlla il piano e aggiorna il sito. Dettagli in `docs/SCHEMA.md`.
+- **Percentuali dei macronutrienti:** nella scheda Famiglia, modificando una persona, si scelgono proteine, carboidrati e grassi (automatiche, schemi pronti o personalizzate, somma 100); il calcolo le usa per i grammi e avvisa se il piano se ne discosta; le riceve anche l'IA nel pacchetto.
 - **Alimenti e prezzi:** `dati/alimenti.json` (valori per 100 g, prezzi indicativi da aggiornare).
 - **Mettere online:** GitHub → Settings → Pages → «Deploy from a branch» → `main`, cartella `/ (root)`.
 - **Provare in locale:** `python3 -m http.server` e aprire `http://localhost:8000`.
