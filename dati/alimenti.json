@@ -1504,6 +1504,19 @@
     "pollo"
    ],
    "personale": true
+  },
+  "castelletto": {
+   "kcal": 396,
+   "p": 27,
+   "c": 0,
+   "g": 32,
+   "euro_kg": 16,
+   "reparto": "Latticini e uova",
+   "categoria": "altro",
+   "tag": [
+    "formaggio"
+   ],
+   "personale": true
   }
  }
 }
