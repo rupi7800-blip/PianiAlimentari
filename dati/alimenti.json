@@ -1444,19 +1444,6 @@
    "categoria": "pesce",
    "personale": true
   },
-  "manzo": {
-   "kcal": 126,
-   "p": 18,
-   "c": 0,
-   "g": 6,
-   "euro_kg": 14,
-   "reparto": "Dispensa",
-   "categoria": "altro",
-   "alias": [
-    "ossobuco"
-   ],
-   "personale": true
-  },
   "biancostato": {
    "kcal": 146,
    "p": 21.1,
@@ -1484,6 +1471,22 @@
    ],
    "alias": [
     "formaggio"
+   ]
+  },
+  "ossobuco": {
+   "kcal": 126,
+   "p": 18,
+   "c": 0,
+   "g": 6,
+   "euro_kg": 14,
+   "reparto": "Carne e pesce",
+   "categoria": "altro",
+   "personale": true,
+   "tag": [
+    "manzo"
+   ],
+   "alias": [
+    "manzo"
    ]
   }
  }
