@@ -202,6 +202,15 @@ function fabbisogno(pr) {
   if (![pr.peso_kg, pr.altezza_cm, pr.eta].every(Number.isFinite) || !Object.hasOwn(FATT, pr.attivita) || !Object.hasOwn(OBM, ob) || sx === undefined) return null;
   return Math.floor((10 * pr.peso_kg + 6.25 * pr.altezza_cm - 5 * pr.eta + sx) * FATT[pr.attivita] * OBM[ob] / 50 + 0.5) * 50;
 }
+/* Percentuali dei macronutrienti sulle calorie (proteine, carboidrati, grassi): le stesse di tools/calcola.py, tienile allineate */
+const MACRO_DIETA = { mediterranea: [18, 52, 30], vegetariana: [16, 56, 28], vegana: [15, 58, 27], "low-carb": [25, 35, 40], chetogenica: [20, 5, 75], sportiva: [20, 55, 25], iperproteica: [28, 42, 30] };
+const macroDieta = d => MACRO_DIETA[d] || MACRO_DIETA[String(d || "").toLowerCase().replace(/\s+/g, "-")] || MACRO_DIETA.mediterranea;
+function macroPerc(pr) {  // {p, c, g, mano}: quelle scelte (se valide) oppure quelle dell'alimentazione
+  const m = pr?.macro_percentuali, v = m && typeof m === "object" ? [m.proteine, m.carboidrati, m.grassi].map(Number) : null;
+  if (v && v.every(x => Number.isFinite(x) && x >= 0) && Math.abs(v[0] + v[1] + v[2] - 100) <= 1) return { p: v[0], c: v[1], g: v[2], mano: true };
+  const d = macroDieta(pr?.alimentazione); return { p: d[0], c: d[1], g: d[2], mano: false };
+}
+const macroGrammi = (kcal, m) => kcal ? { proteine: Math.round(kcal * m.p / 400), carboidrati: Math.round(kcal * m.c / 400), grassi: Math.round(kcal * m.g / 900) } : null;
 /* il file può essere scritto a mano: si rimette in forma prima di usarlo */
 function pulisciFamiglia(l) {
   return (Array.isArray(l) ? l : []).filter(x => x && typeof x === "object" && (typeof x.id === "string" || typeof x.id === "number") && String(x.id)).map(x => {
@@ -233,6 +242,7 @@ function vFamiglia() {
     const dl = [["Sesso", pr.sesso], ["Età", pr.eta && pr.eta + " anni"], ["Peso", pr.peso_kg && num(pr.peso_kg) + " kg"], ["Altezza", pr.altezza_cm && pr.altezza_cm + " cm"], ["Attività", pr.attivita], ["Obiettivo", pr.obiettivo], ["Alimentazione", pr.alimentazione]].filter(x => x[1]);
     return `<article class="scheda"><div style="display:flex;align-items:center;gap:12px;margin-bottom:12px"><span class="pillola" style="padding:0;border:0;background:none"><span class="ini" style="width:46px;height:46px;font-size:1.1rem">${esc(iniz(pe.nome))}</span></span><div style="flex:1"><h3>${esc(pe.nome)}</h3><span class="mu piccolo">${kc ? num(kc) + " kcal al giorno" + (pe.obiettivi?.kcal ? " (decise da te)" : " (calcolate)") : "dati incompleti"}</span></div><button class="tasto" type="button" data-mod="${esc(pe.id)}">Modifica</button></div>
       <dl class="dati">${dl.map(([a, b]) => `<dt>${a}</dt><dd>${esc(b)}</dd>`).join("")}</dl>
+      ${(() => { const m = macroPerc(pr), g = macroGrammi(kc, m); return `<p class="mu piccolo" style="margin:12px 0 4px">Macronutrienti ${m.mano ? "(scelti da te)" : "(secondo l'alimentazione)"}</p><div class="chips"><span class="chip">Proteine ${num(m.p)}%</span><span class="chip">Carboidrati ${num(m.c)}%</span><span class="chip">Grassi ${num(m.g)}%</span></div>${g ? `<p class="mu piccolo" style="margin:6px 0 0">≈ ${g.proteine} g · ${g.carboidrati} g · ${g.grassi} g al giorno</p>` : ""}`; })()}
       ${pr.salute?.length ? `<p class="mu piccolo" style="margin:12px 0 4px">Salute</p><div class="chips">${pr.salute.map(x => `<span class="chip neutro">${esc(x)}</span>`).join("")}</div>` : ""}
       ${pr.evita?.length ? `<p class="mu piccolo" style="margin:12px 0 4px">Non voglio mangiare</p><div class="chips">${pr.evita.map(x => `<span class="chip no">${esc(x)}</span>`).join("")}</div>` : ""}</article>`;
   };
@@ -253,6 +263,13 @@ function vFamiglia() {
       </div>
       <label class="campo">Calorie decise da te (vuoto = calcolo automatico)<input id="f-kcal" type="number" inputmode="numeric" min="1000" max="5000" step="50" value="${esc(pe.obiettivi?.kcal ?? "")}"></label>
       <p class="piccolo ok" id="f-prev" aria-live="polite"></p>
+      <div class="campo"><span>Percentuali dei macronutrienti sulle calorie</span>
+        <select id="f-mpre" aria-label="Scelta delle percentuali"><option value="auto">Automatiche (secondo l'alimentazione)</option>${Object.entries(MACRO_DIETA).map(([k, v]) => `<option value="${k}">${esc(k)} · ${v.join(" / ")}</option>`).join("")}<option value="pers">Personalizzate</option></select></div>
+      <div class="griglia-campi" style="grid-template-columns:repeat(3,1fr)">
+        <label class="campo">Proteine %<input id="f-mp" type="number" inputmode="numeric" min="0" max="100" step="1"></label>
+        <label class="campo">Carboidrati %<input id="f-mc" type="number" inputmode="numeric" min="0" max="100" step="1"></label>
+        <label class="campo">Grassi %<input id="f-mg" type="number" inputmode="numeric" min="0" max="100" step="1"></label></div>
+      <p class="piccolo" id="f-mtot" aria-live="polite"></p>
       <p class="mu piccolo" style="margin:8px 0 4px">Condizioni di salute</p>
       <div class="chips" id="f-salute">${SALUTE.map(s => `<label class="chip neutro" style="cursor:pointer"><input type="checkbox" value="${esc(s)}" ${(pr.salute || []).includes(s) ? "checked" : ""}> ${esc(s)}</label>`).join("")}</div>
       <label class="campo">Altre condizioni o allergie (separate da virgola, es. «allergia alle uova»)<input id="f-altre" value="${esc(altre.join(", "))}"></label>
@@ -274,9 +291,30 @@ function vFamiglia() {
   $("#agg").onclick = () => { S.edita = "nuovo"; vFamiglia(); $("#f-nome")?.focus(); };
   document.querySelectorAll("[data-mod]").forEach(b => b.onclick = () => { S.edita = b.dataset.mod; vFamiglia(); $("#fp").scrollIntoView({ block: "start" }); });
   if (!ed) return;
+  const pe0 = ed === "nuovo" ? null : fam.find(x => x.id === ed) || null;
   const leggiForm = () => ({ nome: $("#f-nome").value.trim(), sesso: $("#f-sesso").value, eta: parseInt($("#f-eta").value, 10), peso_kg: parseFloat($("#f-peso").value), altezza_cm: parseInt($("#f-alt").value, 10), attivita: $("#f-att").value, obiettivo: $("#f-obi").value, alimentazione: $("#f-dieta").value });
   const anteprima = () => { const f = leggiForm(), k = fabbisogno(f), v = parseInt($("#f-kcal").value, 10); $("#f-prev").textContent = v ? `Userai ${v} kcal al giorno.` : k ? `Calcolo automatico: circa ${k} kcal al giorno.` : ""; };
   $("#fp").addEventListener("input", anteprima); anteprima();
+  /* percentuali dei macronutrienti */
+  const iniz0 = macroPerc(pe0?.profilo), preMatch = Object.entries(MACRO_DIETA).find(([, v]) => v[0] === iniz0.p && v[1] === iniz0.c && v[2] === iniz0.g)?.[0];
+  const MP = ["#f-mp", "#f-mc", "#f-mg"], valMacro = () => MP.map(s => $(s).value.trim() === "" ? NaN : +$(s).value);
+  const mostraMacro = () => {
+    const v = valMacro(), tot = v.reduce((a, x) => a + (Number.isFinite(x) ? x : 0), 0), kcal = parseInt($("#f-kcal").value, 10) || fabbisogno(leggiForm()), el = $("#f-mtot");
+    const g = kcal && v.every(Number.isFinite) ? macroGrammi(kcal, { p: v[0], c: v[1], g: v[2] }) : null;
+    el.className = "piccolo " + (tot === 100 ? "ok" : "ko");
+    el.textContent = tot === 100 ? `Totale 100 %${g ? ` · circa ${g.proteine} g di proteine, ${g.carboidrati} g di carboidrati, ${g.grassi} g di grassi al giorno` : ""}.` : `Totale ${tot} %: ${tot < 100 ? "mancano " + (100 - tot) : "sono " + (tot - 100) + " in più"} per arrivare a 100.`;
+  };
+  const applicaPre = () => {
+    const sel = $("#f-mpre").value, auto = sel === "auto", v = auto ? macroDieta($("#f-dieta").value) : MACRO_DIETA[sel];
+    if (v) MP.forEach((s, i) => { $(s).value = v[i]; });
+    MP.forEach(s => { $(s).readOnly = sel !== "pers"; });   // le impostazioni predefinite non si scrivono: per cambiarle si sceglie «Personalizzate»
+    mostraMacro();
+  };
+  $("#f-mpre").value = !iniz0.mano ? "auto" : (preMatch || "pers"); applicaPre();
+  $("#f-mpre").addEventListener("change", applicaPre);
+  $("#f-dieta").addEventListener("change", () => { if ($("#f-mpre").value === "auto") applicaPre(); });
+  $("#f-kcal").addEventListener("input", mostraMacro); ["#f-eta", "#f-peso", "#f-alt", "#f-sesso", "#f-att", "#f-obi"].forEach(s => $(s).addEventListener("input", mostraMacro));
+  MP.forEach(s => $(s).addEventListener("input", mostraMacro));
   $("#f-annulla").onclick = () => { S.edita = null; vFamiglia(); };
   const fine = async (cambia, msg, annulla) => {
     const btn = $("#f-salva"); btn.disabled = true; $("#f-err").textContent = "Salvo su GitHub…";
@@ -295,8 +333,20 @@ function vFamiglia() {
     if ($("#f-kcal").value && !(kc >= 1000 && kc <= 5000)) err.push("Calorie tra 1000 e 5000.");
     const id = ed === "nuovo" ? (slug(f.nome) || "persona") : ed;
     if (ed === "nuovo" && S.famiglia.persone.some(x => x.id === id)) err.push("Esiste già una persona con questo nome: aggiungi un cognome o un'iniziale.");
+    const modoMacro = $("#f-mpre").value, mv = valMacro();
+    if (modoMacro !== "auto") {
+      if (!mv.every(x => Number.isInteger(x) && x >= 0)) err.push("Le percentuali dei macronutrienti sono numeri interi.");
+      else {
+        if (mv[0] + mv[1] + mv[2] !== 100) err.push(`Le percentuali dei macronutrienti devono fare 100 (ora ${mv[0] + mv[1] + mv[2]}).`);
+        if (mv[0] < 10 || mv[0] > 40) err.push("Le proteine vanno dal 10% al 40% delle calorie.");
+        if (mv[1] > 75) err.push("I carboidrati non possono superare il 75% delle calorie.");
+        if (mv[2] < 15 || mv[2] > 80) err.push("I grassi vanno dal 15% all'80% delle calorie.");
+      }
+    }
     if (err.length) return ($("#f-err").textContent = err.join(" "));
     const { nome, ...profilo } = f;
+    const macroScelte = modoMacro === "auto" ? null : { proteine: mv[0], carboidrati: mv[1], grassi: mv[2] };
+    if (macroScelte) profilo.macro_percentuali = macroScelte;
     profilo.salute = [...document.querySelectorAll("#f-salute input:checked")].map(c => c.value).concat(elenco($("#f-altre").value));
     profilo.evita = elenco($("#f-evita").value);
     const kcalScelte = $("#f-kcal").value ? kc : null;
@@ -308,7 +358,8 @@ function vFamiglia() {
       if (!l.some(x => x.id === id)) throw new Error("Questa persona non esiste più su GitHub (eliminata altrove): ricarica la pagina.");
       return l.map(x => { if (x.id !== id) return x;  // si tengono i campi che il modulo non conosce (es. macro decise a mano)
         const ob = { ...(x.obiettivi || {}) }; if (kcalScelte) ob.kcal = kcalScelte; else delete ob.kcal;
-        const { obiettivi, ...resto } = x; return { ...resto, nome, profilo: { ...(x.profilo || {}), ...profilo }, ...(Object.keys(ob).length ? { obiettivi: ob } : {}) }; });
+        const { obiettivi, ...resto } = x, pf = { ...(x.profilo || {}), ...profilo }; if (!macroScelte) delete pf.macro_percentuali;  // «automatiche»: si toglie la scelta
+        return { ...resto, nome, profilo: pf, ...(Object.keys(ob).length ? { obiettivi: ob } : {}) }; });
     };
     fine(cambia, ed === "nuovo" ? `Aggiunge ${nome} ai profili` : `Aggiorna il profilo di ${nome}`);
   });
@@ -658,7 +709,7 @@ async function costruisciPacchetto(o) {
   const alim = Object.fromEntries(Object.entries(tutti).filter(([, v]) => usabile(v)).map(([k, v]) => { const { usabile: _u, personale: _p, ...resto } = v; return [k, resto]; }));  // solo quelli attivi nella Dispensa
   const dal = new Date(o.dal + "T12:00"), al = new Date(dal); al.setDate(al.getDate() + o.giorni - 1);
   const stag = stagioneDi(dal);
-  const persone = S.famiglia.persone.filter(x => o.persone.includes(x.id)).map(x => ({ ...x, kcal_consigliate: x.obiettivi?.kcal || fabbisogno(x.profilo) }));
+  const persone = S.famiglia.persone.filter(x => o.persone.includes(x.id)).map(x => { const kc = x.obiettivi?.kcal || fabbisogno(x.profilo), m = macroPerc(x.profilo); return { ...x, kcal_consigliate: kc, macro_percentuali_da_rispettare: { proteine: m.p, carboidrati: m.c, grassi: m.g }, macro_grammi_al_giorno: macroGrammi(kc, m) }; });
   const recenti = [];
   if (o.recenti) for (const v of S.indice.piani.filter(x => !x.esempio).slice(0, 3)) {
     try { const pi = await json(v.file); recenti.push({ titolo: pi.titolo, dal: pi.dal, al: pi.al, costo_stimato: pi.costo_stimato, persone: pi.persone.map(pe => ({ id: pe.id, piatti_per_giorno: Object.fromEntries(pe.giorni.map(g => [g.giorno, g.pasti.map(x => x.piatto)])) })) }); } catch {}
@@ -682,7 +733,7 @@ Sei il dietista-cuoco della famiglia. Scegli piatti e grammature: **calorie, mac
 
 1. Leggi i dati (sezione 3): persone, preferenze, prodotti da comprare sempre, piani recenti.
 2. ${conAlimenti ? "Usa **solo** alimenti di `alimenti_disponibili`, con il nome esatto (o un alias). Se te ne serve uno che manca, scegline un altro: i nomi sconosciuti fanno rifiutare il piano." : "La tabella degli alimenti non è allegata: usa nomi semplici e comuni (es. «petto di pollo», «pasta integrale»). I nomi sconosciuti verranno segnalati e andranno corretti."}
-3. Per ogni persona rispetta: salute (celiachia, lattosio, allergie), cosa non vuole mangiare (\`evita\`), tipo di alimentazione, calorie consigliate (entro il 10% ogni giorno), budget, minuti per pasto, frequenze (quante volte a settimana: un numero vale «almeno N», oppure \`{"min": a, "max": b}\` per un intervallo; si contano i pasti con quel gruppo o alimento), pasti fissi, stagione.
+3. Per ogni persona rispetta: salute (celiachia, lattosio, allergie), cosa non vuole mangiare (\`evita\`), tipo di alimentazione, calorie consigliate (entro il 10% ogni giorno), percentuali dei macronutrienti (\`macro_percentuali_da_rispettare\`, in % delle calorie con 4 kcal/g per proteine e carboidrati e 9 kcal/g per i grassi; indicativamente \`macro_grammi_al_giorno\`; scarto massimo 5 punti sulla media della settimana), budget, minuti per pasto, frequenze (quante volte a settimana: un numero vale «almeno N», oppure \`{"min": a, "max": b}\` per un intervallo; si contano i pasti con quel gruppo o alimento), pasti fissi, stagione.
 4. Non ripetere i piatti dei piani recenti. Varia durante la settimana; lo stesso piatto per più persone va bene, con grammature diverse.
 5. Rispondi con **un solo file json**, senza altro testo, nel formato della sezione 2.
 

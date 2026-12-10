@@ -37,6 +37,18 @@ def canon_dieta(s):
     return "low carb" if n in ("low carb", "lowcarb", "keto low carb") else ("chetogenica" if n == "keto" else n)
 
 
+def macro_percentuali(pr):
+    """(proteine %, carboidrati %, grassi %, scelte_a_mano). Le percentuali del profilo (scelte dal sito) valgono se sono tre numeri
+    non negativi che fanno 100 (tolleranza 1); altrimenti si usano quelle dell'alimentazione."""
+    m = pr.get("macro_percentuali")
+    if isinstance(m, dict):
+        try:
+            v = [float(m[k]) for k in ("proteine", "carboidrati", "grassi")]
+            if all(x >= 0 for x in v) and abs(sum(v) - 100) <= 1: return (*v, True)
+        except (KeyError, TypeError, ValueError): pass
+    return (*MACRO.get(canon_dieta(pr.get("alimentazione", "mediterranea")), MACRO["mediterranea"]), False)
+
+
 def varianti(termine):
     """Forme singolare/plurale della parola finale (uovo/uova, noce/noci, mela/mele, ...)."""
     w = norm(termine).split(); ult = w[-1]; pre = " ".join(w[:-1]); v = {ult}
@@ -162,9 +174,12 @@ def completa(p):
             k = fabbisogno(pr)
             if k is None: err.append(f"{n}: manca obiettivi.kcal e il profilo è incompleto (sesso, eta, peso_kg, altezza_cm, attivita)")
             else: ob["kcal"] = k
+        mp_p, mp_c, mp_g, a_mano = macro_percentuali(pr)  # nomi propri: «g» e «c» più sotto si riusano
+        if isinstance(pr.get("macro_percentuali"), dict) and not a_mano:
+            pe.setdefault("_macro_non_valide", True)  # percentuali scritte ma non valide: si usano quelle dell'alimentazione e si avvisa
+        ob["macro_percentuali"] = {"proteine": mp_p, "carboidrati": mp_c, "grassi": mp_g}
         if ob.get("kcal") and not ob.get("macro_g"):
-            a, c, g = MACRO.get(canon_dieta(pr.get("alimentazione", "mediterranea")), MACRO["mediterranea"])
-            ob["macro_g"] = {"proteine": round(ob["kcal"] * a / 400), "carboidrati": round(ob["kcal"] * c / 400), "grassi": round(ob["kcal"] * g / 900)}
+            ob["macro_g"] = {"proteine": round(ob["kcal"] * mp_p / 400), "carboidrati": round(ob["kcal"] * mp_c / 400), "grassi": round(ob["kcal"] * mp_g / 900)}
         pe["avvisi"] = [a for a in pe.get("avvisi", []) if not a.get("auto")]
         cont = contatori[pe.get("id", n)] = {"avvisi": [], "stagione": set(), "tag": {}}
         for gg in pe.get("giorni", []):
@@ -215,6 +230,15 @@ def completa(p):
                 t = sum(x["kcal"] for x in gg["pasti"])
                 if abs(t - ob["kcal"]) > ob["kcal"] * 0.10: fuori.append(f"{gg['giorno']} {t} kcal")
             if fuori: av.append(("attenzione", f"Calorie lontane più del 10% dall'obiettivo ({ob['kcal']}): " + ", ".join(fuori)))
+        if pe.pop("_macro_non_valide", False): av.append(("info", "Le percentuali dei macronutrienti del profilo non sono valide (devono fare 100): uso quelle dell'alimentazione."))
+        if a_mano:  # percentuali decise da te: confronto con quelle ottenute dal piano (media dei giorni)
+            P, C, G = (sum(pa.get(k, 0) for gg in pe.get("giorni", []) for pa in gg.get("pasti", [])) for k in ("proteine", "carboidrati", "grassi"))
+            kc = 4 * P + 4 * C + 9 * G
+            if kc > 0:
+                reali = {"proteine": 400 * P / kc, "carboidrati": 400 * C / kc, "grassi": 900 * G / kc}
+                voluti = {"proteine": mp_p, "carboidrati": mp_c, "grassi": mp_g}
+                fuori = [f"{k} {round(reali[k])}% invece di {round(voluti[k])}%" for k in reali if abs(reali[k] - voluti[k]) > 5]
+                if fuori: av.append(("attenzione", "Macronutrienti lontani dalle percentuali scelte (oltre 5 punti): " + ", ".join(fuori) + "."))
         ngg = len(pe.get("giorni", []))
         for t, regola in (pref.get("frequenze") if isinstance(pref.get("frequenze"), dict) else {}).items():
             lo, hi = limiti_frequenza(regola, ngg)

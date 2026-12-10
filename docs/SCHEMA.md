@@ -12,7 +12,8 @@ dalla tabella `dati/alimenti.json`.
 - Se manca `obiettivi.kcal`, si calcola dal `profilo` (sesso, eta, peso_kg, altezza_cm, attivita, obiettivo).
 - `evita` cerca parole intere: «latte» non blocca mozzarella o burro. Per escludere i latticini usa la voce `intolleranza-lattosio` in `salute`, oppure scrivi «latticini» in `evita`.
 - `persone[].profilo` serve per i controlli: `salute` (`celiachia`, `intolleranza-lattosio`, allergie come «allergia alle uova», `insufficienza-renale`…; una voce non riconosciuta genera un avviso),
-  `evita` (parole che non devono comparire: cercate anche in categorie e allergeni, es. «crostacei», «noci», «pesce»), `alimentazione` (`vegetariana`, `vegana`, `mediterranea`…).
+  `evita` (parole che non devono comparire: cercate anche in categorie e allergeni, es. «crostacei», «noci», «pesce»), `alimentazione` (`vegetariana`, `vegana`, `mediterranea`…),
+  `macro_percentuali?` ({"proteine":30,"carboidrati":40,"grassi":30}: interi che fanno 100; se manca o non è valido si usano le percentuali tipiche dell'alimentazione; si sceglie dalla scheda Famiglia). Il calcolo le scrive in `obiettivi.macro_percentuali`, ricava `macro_g` e avvisa se la media settimanale si discosta oltre 5 punti.
 
 Esempio minimo: `docs/esempio-grezzo.json`.
 
@@ -68,7 +69,7 @@ Il sito legge solo questi file. Un piano = un file. Campi con `?` sono facoltati
     "id": "roberto", "nome": "Roberto",
     "profilo?": {"sesso":"uomo","eta":47,"peso_kg":78,"altezza_cm":178,"attivita":"moderata",
                  "obiettivo":"mantenere","alimentazione":"mediterranea","salute":[],"evita":[]},
-    "obiettivi": {"kcal": 2300, "macro_g": {"proteine":104,"carboidrati":299,"grassi":77}},
+    "obiettivi": {"kcal": 2300, "macro_percentuali": {"proteine":18,"carboidrati":52,"grassi":30}, "macro_g": {"proteine":104,"carboidrati":299,"grassi":77}},
     "avvisi?": [{"livello":"info|attenzione|grave","testo":"..."}],
     "giorni": [{
       "giorno": "lunedì", "data": "2026-12-07",
