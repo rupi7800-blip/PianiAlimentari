@@ -1444,16 +1444,6 @@
    "categoria": "pesce",
    "personale": true
   },
-  "formaggio": {
-   "kcal": 396,
-   "p": 27,
-   "c": 0,
-   "g": 32,
-   "euro_kg": 16,
-   "reparto": "Dispensa",
-   "categoria": "altro",
-   "personale": true
-  },
   "manzo": {
    "kcal": 126,
    "p": 18,
@@ -1478,6 +1468,22 @@
    "personale": true,
    "tag": [
     "manzo"
+   ]
+  },
+  "castellino": {
+   "kcal": 396,
+   "p": 27,
+   "c": 0,
+   "g": 32,
+   "euro_kg": 16,
+   "reparto": "Latticini e uova",
+   "categoria": "altro",
+   "personale": true,
+   "tag": [
+    "formaggio"
+   ],
+   "alias": [
+    "formaggio"
    ]
   }
  }
