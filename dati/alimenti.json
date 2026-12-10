@@ -1488,6 +1488,19 @@
    "alias": [
     "manzo"
    ]
+  },
+  "pollo": {
+   "kcal": 150,
+   "p": 10,
+   "c": 13,
+   "g": 6,
+   "euro_kg": 10,
+   "reparto": "Carne e pesce",
+   "categoria": "altro",
+   "tag": [
+    "pollo"
+   ],
+   "personale": true
   }
  }
 }
