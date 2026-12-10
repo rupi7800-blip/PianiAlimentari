@@ -2,7 +2,7 @@
  "piani": [
   {
    "id": "2026-12-14-famiglia",
-   "titolo": "Piano alimentare invernale famiglia (14-20 dicembre 2026)",
+   "titolo": "Low carb",
    "dal": "2026-12-14",
    "al": "2026-12-20",
    "esempio": false,
@@ -10,7 +10,7 @@
     "Roberto",
     "Alice"
    ],
-   "costo_stimato": 132.89,
+   "costo_stimato": 154.0,
    "file": "dati/piani/2026-12-14-famiglia.json",
    "backup": {
     "json": "backup/2026-12-14-famiglia.json",
